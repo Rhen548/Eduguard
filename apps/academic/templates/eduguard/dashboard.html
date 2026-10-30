@@ -1,4 +1,4 @@
-{% extends "prototype/base.html" %}
+{% extends "eduguard/base.html" %}
 {% block heading_actions %}
 {% if role == 'guidance' %}
 <a href="{% url 'prototype:early_warning' %}?role={{ role }}" class="button button-light"><svg class="icon"><use href="#i-brain"></use></svg> Review alerts</a>

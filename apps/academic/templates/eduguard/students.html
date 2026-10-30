@@ -1,0 +1,154 @@
+{% extends "eduguard/base.html" %}
+
+{% block heading_actions %}
+  {% if role == "admin" %}
+    <a class="button button-primary" href="{% url 'admin:prototype_student_add' %}">
+      <svg class="icon"><use href="#i-plus"></use></svg>
+      Add student
+    </a>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="metric-grid metric-grid-three">
+    <div class="compact-metric">
+      <span class="compact-icon color-indigo"><svg class="icon"><use href="#i-users"></use></svg></span>
+      <div><small>Total Students<em>current school year · visible to your account</em></small><strong>{{ total_students }}</strong></div>
+    </div>
+    <div class="compact-metric">
+      <span class="compact-icon color-teal"><svg class="icon"><use href="#i-check"></use></svg></span>
+      <div><small>Regular Standing<em>Awaiting academic records</em></small><strong title="Not yet determined">—</strong></div>
+    </div>
+    <div class="compact-metric">
+      <span class="compact-icon color-amber"><svg class="icon"><use href="#i-alert"></use></svg></span>
+      <div><small>Needs Attention<em>Awaiting academic assessment</em></small><strong title="Not yet assessed">—</strong></div>
+    </div>
+  </div>
+
+  <div class="surface-card table-card">
+    <div class="card-header">
+      <div>
+        <h3>Student Records <span class="count-pill">{{ total_students }} registered</span></h3>
+        <p>
+          {% if active_school_year %}
+            School Year {{ active_school_year.name }} · Student records from MySQL.
+          {% else %}
+            No active school year is configured. An administrator can set one in school settings.
+          {% endif %}
+        </p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <label class="search-field">
+        <svg class="icon"><use href="#i-search"></use></svg>
+        <input data-filter-search="studentTable" placeholder="Search by student name or LRN..." aria-label="Search students">
+      </label>
+      <select class="select-input" data-filter-select="studentTable" data-filter-field="grade" aria-label="Filter grade level">
+        <option value="">All grade levels</option>
+        {% for grade in grade_levels %}
+          <option value="{{ grade.level_order }}">{{ grade.name }}</option>
+        {% endfor %}
+      </select>
+      <select class="select-input" aria-label="Filter academic risk (not yet available)" title="Academic risk filtering will be enabled after the Early Warning module is connected to validated assessments." disabled>
+        <option value="">All risk levels</option>
+        <option value="low">Low</option>
+        <option value="moderate">Moderate</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+
+    <div class="table-overflow">
+      <table class="data-table" id="studentTable">
+        <thead>
+          <tr>
+            <th>STUDENT</th>
+            <th>LRN</th>
+            <th>CLASS / SECTION</th>
+            <th>AVERAGE GRADE</th>
+            <th>ATTENDANCE</th>
+            <th>RISK LEVEL</th>
+            <th>DETAILS</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in student_records %}
+            {% with section=student.section %}
+              <tr data-grade="{{ section.grade_level.level_order }}"
+                  data-search="{{ student.first_name|lower }} {{ student.middle_name|lower }} {{ student.last_name|lower }} {{ student.lrn }} {{ section.name|lower }}">
+                <td>
+                  <span class="table-person">
+                    <span class="avatar avatar-{{ forloop.counter }}">{{ student.first_name|slice:':1' }}{{ student.last_name|slice:':1' }}</span>
+                    <strong>{{ student.first_name }} {% if student.middle_name %}{{ student.middle_name }} {% endif %}{{ student.last_name }}</strong>
+                  </span>
+                </td>
+                <td class="secondary-td">{{ student.lrn }}</td>
+                <td>{{ section.grade_level.name }} – {{ section.name }}</td>
+                <td class="secondary-td">—</td>
+                <td class="secondary-td">—</td>
+                <td><span class="status">Not assessed</span></td>
+                <td>
+                  <button type="button" class="button-link" data-profile
+                          data-name="{{ student.first_name }} {% if student.middle_name %}{{ student.middle_name }} {% endif %}{{ student.last_name }}"
+                          data-id="{{ student.lrn }}"
+                          data-class="{{ section.grade_level.name }} – {{ section.name }}"
+                          data-average="Not available"
+                          data-attendance="Not available"
+                          data-risk="Not assessed">
+                    View <span>→</span>
+                  </button>
+                </td>
+              </tr>
+            {% endwith %}
+          {% empty %}
+            <tr><td colspan="7" class="secondary-td">No student records found for the active school year and your assigned access.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="empty-state" data-empty-for="studentTable" hidden>No matching student records.</div>
+    </div>
+
+    <div class="table-bottom">
+      Showing <strong data-visible-count="studentTable">{{ student_records|length }}</strong> student records
+      <span>Grades, attendance, and risk assessments are not connected yet.</span>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="profileModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <div class="modal-header">
+        <h3 id="profileTitle">Student Profile</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close student profile">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-hero">
+          <span class="avatar avatar-large" id="profileAvatar">—</span>
+          <div><h3 id="profileName">Student name</h3><p id="profileId">LRN</p></div>
+        </div>
+        <div class="profile-details">
+          <div><small>Class / section</small><strong id="profileClass">—</strong></div>
+          <div><small>Grade average</small><strong id="profileAverage">Not available</strong></div>
+          <div><small>Attendance rate</small><strong id="profileAttendance">Not available</strong></div>
+          <div><small>Monitoring level</small><strong id="profileRisk">Not assessed</strong></div>
+        </div>
+        <p class="modal-tip">Student identity and grade/section assignment are from MySQL. Academic grades, attendance rates, and risk assessments will appear when their modules are implemented.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="button button-light" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script>
+    document.querySelectorAll('#studentTable [data-profile]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const average = document.getElementById('profileAverage');
+        const attendance = document.getElementById('profileAttendance');
+        if (average) average.textContent = 'Not available';
+        if (attendance) attendance.textContent = 'Not available';
+      });
+    });
+  </script>
+{% endblock %}

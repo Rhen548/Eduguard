@@ -1,0 +1,204 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="same-origin">
+    <title>Login · EduGuard</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'eduguard/css/app.css' %}?v=6"
+    >
+
+    <script
+        src="{% static 'eduguard/js/app.js' %}?v=6"
+        defer
+    ></script>
+</head>
+
+<body class="login-body">
+
+    <div class="login-layout">
+
+        <section class="login-showcase">
+            <div class="login-glow login-glow-a"></div>
+            <div class="login-glow login-glow-b"></div>
+
+            <div class="login-brand">
+                <span class="login-brand-icon">✧</span>
+                <strong>Edu<span>Guard</span></strong>
+            </div>
+
+            <div class="showcase-copy">
+                <div class="showcase-pill">
+                    ✦ A smarter view of student success
+                </div>
+
+                <h1>
+                    Every student deserves a
+                    <em>brighter future.</em>
+                </h1>
+
+                <p>
+                    Unify student performance, QR attendance,
+                    academic monitoring, and timely intervention
+                    in one thoughtful platform.
+                </p>
+
+                <div class="showcase-stats">
+                    <div>
+                        <strong>01</strong>
+                        <span>Unified Platform</span>
+                    </div>
+
+                    <div>
+                        <strong>02</strong>
+                        <span>Academic Monitoring</span>
+                    </div>
+
+                    <div>
+                        <strong>03</strong>
+                        <span>Role-Based Workspaces</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="showcase-foot">
+                Julio R. Hernandez Integrated School
+                <span>·</span>
+                A capstone system for better school operations
+            </div>
+        </section>
+
+        <section class="login-form-side">
+
+            <div class="login-form-wrap">
+
+                <h2>Welcome to EduGuard</h2>
+
+                <p class="login-desc">
+                    Sign in with your authorized school account
+                    to access your workspace.
+                </p>
+
+                <form
+                    id="eduguardLoginForm"
+                    action="{% url 'prototype:login' %}"
+                    method="post"
+                    autocomplete="on"
+                >
+                    {% csrf_token %}
+
+                    <div class="demo-login-fields">
+
+                        {% if login_error %}
+                            <div
+                                role="alert"
+                                aria-live="polite"
+                                style="padding:12px 14px;margin-bottom:16px;background:#fff1f2;color:#9f1239;border-radius:10px;"
+                            >
+                                {{ login_error }}
+                            </div>
+                        {% endif %}
+
+                        <label for="eduguardUsername">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="eduguardUsername"
+                            name="username"
+                            value="{{ username|default:'' }}"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            maxlength="150"
+                            spellcheck="false"
+                            required
+                            autofocus
+                        >
+
+                        <label for="eduguardPassword">
+                            Password
+                        </label>
+
+                        <div class="demo-password-wrap">
+
+                            <input
+                                type="password"
+                                id="eduguardPassword"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="demo-password-toggle"
+                                id="toggleEduguardPassword"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                        <div class="login-options">
+
+                            <label class="remember-me">
+                                <input
+                                    type="checkbox"
+                                    name="remember_me"
+                                    id="rememberMe"
+                                    {% if remember_me %}checked{% endif %}
+                                >
+                                <span>Remember me</span>
+                            </label>
+
+                            <a
+                                href="{% url 'prototype:forgot_password' %}"
+                                class="forgot-password"
+                            >
+                                Forgot password?
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="button button-primary login-enter"
+                    >
+                        Sign In
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </form>
+
+                <div class="login-note">
+                    <strong>ⓘ Authorized access</strong>
+
+                    <p>
+                        Use the account provided by your school
+                        administrator. Access to academic records
+                        is restricted according to your assigned role.
+                    </p>
+                </div>
+
+                <div class="login-bottom">
+                    Julio R. Hernandez Integrated School · EduGuard
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>
