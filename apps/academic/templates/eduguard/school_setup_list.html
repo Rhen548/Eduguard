@@ -1,0 +1,20 @@
+{% extends "eduguard/base.html" %}
+{% block heading_actions %}<a class="button button-light" href="{% url 'academic:admin_export' resource %}?q={{ search|urlencode }}">Export CSV</a><a class="button button-primary" href="{% url 'academic:school_setup_add' resource %}">Add {{ record_label }}</a>{% endblock %}
+{% block content %}
+{% for message in messages %}<p class="demo-banner{% if message.tags %} eg-message-{{ message.tags }}{% endif %}" role="status">{{ message }}</p>{% endfor %}
+<nav class="admin-setup-nav" aria-label="School setup sections">{% for key,title in setup_links %}<a href="{% url 'academic:school_setup' key %}"{% if resource == key %} aria-current="page"{% endif %}>{{ title }}</a>{% endfor %}</nav>
+{% if resource == 'school-years' %}<p class="modal-tip">Activating a school year makes it the current year for class assignments.</p>{% endif %}
+{% if resource == 'teaching-assignments' %}<p class="modal-tip">Assign teachers to their subjects and classes.</p>{% endif %}
+{% if invalid_assignment_count %}<p class="admin-note" role="status">{{ invalid_assignment_count }} existing teacher assignment{{ invalid_assignment_count|pluralize }} cannot be displayed because the linked section has a missing school year or grade level. These records have not been deleted. Repair the original references in School Setup before using them.</p>{% endif %}
+{% if resource == 'students' %}<p class="modal-tip">Manage student profiles and section assignments.</p>{% endif %}
+<div class="surface-card table-card">
+<div class="card-header"><div><h3>{{ page_title }}</h3><p>{{ record_page.paginator.count }} matching record{{ record_page.paginator.count|pluralize }}</p></div></div>
+<form method="get" class="toolbar"><label class="search-field"><input name="q" value="{{ search }}" maxlength="200" placeholder="Search records" aria-label="Search records"></label><button class="button button-primary" type="submit">Search</button><a class="button button-light" href="{% url 'academic:school_setup' resource %}">Clear</a></form>
+<div class="table-overflow" tabindex="0" role="region" aria-label="{{ page_title }} records"><table class="data-table"><caption class="admin-sr-only">{{ page_title }} records</caption><thead><tr>{% for header in headers %}<th scope="col">{{ header }}</th>{% endfor %}<th scope="col">ACTIONS</th></tr></thead><tbody>
+{% for obj,cells in rows %}<tr>{% for cell in cells %}<td>{{ cell }}</td>{% endfor %}<td><div class="admin-row-actions"><a class="button button-light" href="{% url 'academic:school_setup_edit' resource obj.pk %}" aria-label="Edit {{ obj }}">Edit</a>{% if resource == 'students' %}<a class="button button-light" href="{% url 'academic:student_profile' obj.pk %}">View profile</a>{% endif %}
+{% if resource == 'school-years' and not obj.is_active %}<form method="post" action="{% url 'academic:activate_school_year' obj.pk %}" data-confirm="Activate {{ obj.name }}? This changes current-year class access and deactivates the other school years.">{% csrf_token %}<button class="button button-primary" type="submit">Activate</button></form>{% endif %}</div></td></tr>
+{% empty %}<tr><td class="admin-empty-cell" colspan="{{ column_count }}">{% if search %}No records match “{{ search }}”. Clear your search or try another name.{% else %}No {{ page_title|lower }} yet. Use “Add {{ record_label }}” to create the first record.{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="table-bottom"><span>Page {{ record_page.number }} of {{ record_page.paginator.num_pages }}</span><span>{% if record_page.has_previous %}<a class="button button-light" href="?q={{ search|urlencode }}&amp;page={{ record_page.previous_page_number }}">Previous</a>{% endif %}{% if record_page.has_next %}<a class="button button-light" href="?q={{ search|urlencode }}&amp;page={{ record_page.next_page_number }}">Next</a>{% endif %}</span></div>
+</div>
+{% endblock %}

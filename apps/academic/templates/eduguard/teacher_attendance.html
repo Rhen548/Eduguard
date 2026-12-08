@@ -1,0 +1,24 @@
+{% extends "eduguard/base.html" %}{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'eduguard/css/attendance.css' %}?v=4"><script src="{% static 'eduguard/vendor/html5-qrcode/html5-qrcode.min.js' %}" defer></script><script src="{% static 'eduguard/js/teacher_attendance.js' %}?v=4" defer></script>{% endblock %}
+{% block heading_actions %}<a class="button button-light" href="{% url 'academic:attendance_review' %}{% if selected_section %}?section={{ selected_section.pk }}{% endif %}">Review daily attendance</a><a class="button button-light" href="{% url 'academic:attendance_qr_cards' %}{% if selected_section %}?section={{ selected_section.pk }}{% endif %}">Student QR cards</a>{% if selected_section and attendance_date %}<a class="button button-light" href="{% url 'academic:attendance_export' %}?section={{ selected_section.pk }}&amp;date={{ attendance_date|date:'Y-m-d' }}">Export CSV</a>{% endif %}{% endblock %}
+{% block content %}
+<div class="attendance-workspace" id="attendance-workspace" data-server-now="{{ server_now }}" data-live-url="{% url 'academic:attendance_live' %}" data-section="{{ selected_section.pk|default:'' }}" data-date="{{ attendance_date|date:'Y-m-d' }}">
+<div class="attendance-live-bar"><div><strong>Philippine time</strong><time id="attendance-clock" datetime="{{ server_now }}">Synchronizing clock?</time></div><span id="attendance-live-status" role="status">Saved records refresh automatically.</span></div>
+<div class="surface-card attendance-filter"><form method="get" class="attendance-filter-form">
+{% for field in filter_form %}<div class="admin-form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="admin-field-error" id="{{ field.auto_id }}_error">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
+<button class="button button-primary" type="submit">View records</button></form></div>
+{% if can_scan %}
+<section class="surface-card attendance-scanner" id="teacher-scanner" data-endpoint="{% url 'academic:attendance_scan' %}" data-section="{{ selected_section.pk }}" data-date="{{ attendance_date|date:'Y-m-d' }}">
+<h3>Scan student QR</h3><p>{{ selected_section }} · {{ attendance_date|date:'M d, Y' }} · Philippine time</p>
+<form id="attendance-scan-form">{% csrf_token %}<fieldset class="attendance-modes"><legend>Recording mode</legend><label><input type="radio" name="mode" value="time_in" checked> Time-in</label><label><input type="radio" name="mode" value="time_out"> Time-out</label></fieldset></form>
+<p class="small-muted">Select Time-in or Time-out before scanning. Remove the QR for two seconds before scanning again. A new Time-in after Time-out starts another visit.</p>
+<div class="attendance-camera-controls"><button class="button button-primary" id="attendance-start" type="button">Start camera</button><button class="button button-light" id="attendance-stop" type="button" disabled>Stop camera</button><label class="button button-light attendance-file-label">Scan QR image<input id="attendance-image" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Choose a student QR image"></label></div>
+<div id="attendance-reader" aria-label="QR camera preview"></div>
+<p class="small-muted">Camera access needs HTTPS or localhost, and browser permission. You may also scan a downloaded QR image. Verify the student's name after scanning.</p>
+<div id="attendance-feedback" class="attendance-feedback" role="status" aria-live="polite">Ready to scan. Select Time-in or Time-out.</div>
+<p><a class="button-link" href="?section={{ selected_section.pk }}&amp;date={{ attendance_date|date:'Y-m-d' }}">Refresh saved records</a></p>
+</section>
+{% elif selected_section %}<p class="admin-note">These daily time-in/out records are read-only. New Kindergarten gate movements are recorded in Gate Attendance by a designated operator.{% if can_operate_gate %} <a href="{% url 'academic:gate_attendance' %}">Open Gate Attendance</a>{% endif %}</p>{% else %}<p class="admin-note">No accessible class is selected. An administrator must assign your advisory class or teaching assignment in the active school year.</p>{% endif %}
+{% include "eduguard/includes/attendance_records.html" %}
+</div>
+{% endblock %}

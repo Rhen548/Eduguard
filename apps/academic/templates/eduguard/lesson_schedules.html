@@ -1,0 +1,20 @@
+{% extends "eduguard/base.html" %}
+{% block heading_actions %}
+<a class="button button-light" href="{% url 'academic:lesson_schedule_report_export' %}?{{ filter_query }}">Export monitoring CSV</a>
+<button class="button button-light" type="button" onclick="window.print()">Print current page</button>
+<a class="button button-light" href="{% url 'academic:lesson_plans' %}">Lesson plans</a>
+{% if role == 'admin' %}<a class="button button-primary" href="{% url 'academic:lesson_schedule_create' %}">Create schedule</a>{% endif %}
+{% endblock %}
+{% block content %}
+
+<form method="get" class="surface-card"><div class="heading-actions">{% for field in report_filter %}<div><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}<button class="button button-primary">Search</button><a class="button button-light" href="{% url 'academic:lesson_schedules' %}">Clear</a></div></form>
+<p class="interface-hint">Submission timing uses the first upload and schedule deadline.</p>
+<div class="surface-card table-card">
+<div class="card-header"><div><h3>Submission schedules</h3><p>All dates and deadlines are shown in Philippine time.</p></div></div>
+<div class="table-overflow" tabindex="0" role="region" aria-label="Submission schedules"><table class="data-table">
+<thead><tr><th scope="col">SCHEDULE</th><th scope="col">CLASS / SECTION</th><th scope="col">SUBJECT</th><th scope="col">DEADLINE / STATUS</th><th scope="col">ACTION</th></tr></thead>
+<tbody>{% for schedule in schedule_page %}<tr><td><strong>{{ schedule.title }}</strong><p>{{ schedule.coverage|default:'No coverage specified' }}</p></td><td>{{ schedule.section }}</td><td>{{ schedule.subject }}</td><td>{{ schedule.deadline|date:'M d, Y g:i A' }}<p><span class="status {% if schedule.is_cancelled %}status-review{% else %}status-approved{% endif %}">{% if schedule.is_cancelled %}Cancelled{% else %}Active{% endif %}</span></p></td><td><a class="button button-light" href="{% url 'academic:lesson_schedule_detail' schedule.pk %}">View schedule</a></td></tr>
+{% empty %}<tr><td colspan="5">No submission schedules available.</td></tr>{% endfor %}</tbody></table></div>
+<div class="table-bottom"><span>Page {{ schedule_page.number }} of {{ schedule_page.paginator.num_pages }}</span><span>{% if schedule_page.has_previous %}<a class="button button-light" href="?{{ filter_query }}&amp;page={{ schedule_page.previous_page_number }}">Previous</a>{% endif %}{% if schedule_page.has_next %}<a class="button button-light" href="?{{ filter_query }}&amp;page={{ schedule_page.next_page_number }}">Next</a>{% endif %}</span></div>
+</div>
+{% endblock %}

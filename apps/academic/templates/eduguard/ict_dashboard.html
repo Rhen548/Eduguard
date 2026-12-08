@@ -1,0 +1,39 @@
+{% extends 'eduguard/admin_overview.html' %}
+
+{% block page_heading %}
+<section class="ict-hero rc-campus-hero" aria-labelledby="ict-title">
+  <div class="ict-hero-copy"><p class="ict-eyebrow">EDUGUARD <span aria-hidden="true">&bull;</span> ACADEMIC MONITORING</p><h1 id="ict-title">{{ page_title }}</h1><p>Manage school records, staff access and account security.</p>
+    <div class="ict-active-year"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><strong>Active school year</strong>{% for year in active_years %}<span>{{ year.name }}</span>{% empty %}<span>No active school year</span>{% endfor %}</div>
+  </div>
+  <div class="heading-actions ict-hero-actions">{% block heading_actions %}{{ block.super }}{% endblock %}</div>
+</section>
+{% endblock %}
+
+{% block overview_summary %}
+<div class="ict-dashboard">
+  {% for message in messages %}<p class="demo-banner{% if message.tags %} eg-message-{{ message.tags }}{% endif %}" role="status">{{ message }}</p>{% endfor %}
+  {% if not active_years %}<p class="admin-note">Activate a school year in School Setup before assigning current-year classes.</p>{% elif active_years|length > 1 %}<p class="admin-note">Multiple school years are active. Use Activate in School Setup to select one.</p>{% endif %}
+  <section aria-labelledby="ict-summary-title"><div class="ict-section-heading"><h2 id="ict-summary-title">School administration at a glance</h2><p>Current account and security records.</p></div>
+    <dl class="ict-stat-strip">{% for label,value in statistics|slice:':4' %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>
+  </section>
+  <div class="ict-dashboard-layout">
+    <section class="surface-card ict-management" aria-labelledby="ict-management-title">
+      <header class="ict-panel-heading"><span class="ict-panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-clipboard"></use></svg></span><div><h2 id="ict-management-title">School management</h2><p>Organize school records and teaching assignments.</p></div></header>
+      <div class="ict-setup-list">{% for item in ict_setup_rows %}<article class="ict-setup-row"><span class="ict-row-icon" aria-hidden="true"><svg class="icon"><use href="#i-{{ item.icon }}"></use></svg></span><div class="ict-setup-copy"><h3>{{ item.title }} <span>{{ item.count }}</span></h3><p>{{ item.description }}</p></div><a class="button button-light" href="{% url 'academic:school_setup' item.key %}">Manage {{ item.title|lower }}</a></article>{% endfor %}</div>
+    </section>
+    <aside class="ict-access" aria-labelledby="ict-access-title">
+      <section class="surface-card"><header class="ict-panel-heading"><span class="ict-panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span><div><h2 id="ict-access-title">Access and security</h2><p>Support your school staff.</p></div></header>
+        <article class="ict-access-item"><h3>User accounts</h3><p>Manage Teacher and Guidance accounts, passwords and active status.</p><a class="button button-primary" href="{% url 'academic:admin_accounts' %}">Manage accounts</a></article>
+        <article class="ict-access-item"><h3>Login security</h3><p>Review failed sign-ins and reset an authorized staff lockout.</p><a class="button button-light" href="{% url 'academic:admin_login_security' %}">Open login security</a></article>
+      </section>
+      <section class="surface-card ict-more-records" aria-label="More school records"><h2>More school records</h2><dl>{% for label,value in statistics|slice:'4:' %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl></section>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block recent_administrator_activity %}
+<section class="surface-card table-card ict-audit" aria-labelledby="ict-recent-title"><div class="card-header"><div><h2 id="ict-recent-title">Recent administrator activity</h2><p>Account, school setup and login-security changes.</p></div></div>
+  <div class="table-overflow" tabindex="0" role="region" aria-label="Recent administrator activity"><table class="data-table ict-audit-table"><caption class="admin-sr-only">Recent account and school setup changes</caption><thead><tr><th scope="col">WHEN</th><th scope="col">ACCOUNT</th><th scope="col">RECORD</th><th scope="col">ACTION</th></tr></thead><tbody>{% include 'eduguard/includes/ict_activity_rows.html' %}</tbody></table></div>
+</section>
+{% endblock %}

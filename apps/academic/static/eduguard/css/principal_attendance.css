@@ -1,0 +1,27 @@
+.pa-workspace { display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; min-width: 0; }
+.pa-workspace > *, .pa-metrics > * { min-width: 0; }
+.pa-workspace p { font-size: 14px; line-height: 1.65; }
+.pa-note { padding: 16px 20px; background: #edf7f6; color: #245853; border-radius: 12px; }
+.pa-live-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 18px 22px; background: white; border: 1px solid #b7ded9; border-radius: 14px; }
+.pa-live-bar time { display: block; margin-top: 6px; color: #134e4a; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pa-live-status { font-size: 13px; color: #526477; }
+.pa-filters, .pa-history-summary { padding: 24px; }
+.pa-filters h3 { margin: 0 0 18px; }
+.pa-filter-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.pa-field label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.pa-field input, .pa-field select { width: 100%; min-height: 44px; font-size: 15px; }
+.pa-help { color: #526477; font-size: 13px !important; margin: 7px 0; }
+.pa-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.pa-error { padding: 10px 14px; margin-top: 8px; background: #fff1f2; color: #912037; border-radius: 8px; font-size: 14px; }
+.pa-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin-bottom: 20px; }
+.pa-metrics > div { display: flex; flex-direction: column; padding: 20px; gap: 10px; }
+.pa-metrics span { font-size: 14px; font-weight: 600; color: #334e68; }
+.pa-metrics strong { display: block; font-size: 32px; line-height: 1.2; color: #15314b; }
+.pa-metrics small { font-size: 12px; color: #526477; line-height: 1.5; }
+.pa-table { min-width: 1100px; }
+.pa-secondary { display: block; color: #526477; font-size: 13px; margin-top: 4px; }
+.pa-table-note { padding: 0 24px 16px; margin: 0; color: #526477; }
+.pa-history-table { min-width: 740px; }
+.pa-history-message { white-space: normal; overflow-wrap: anywhere; min-width: 280px; max-width: 650px; }
+@media(max-width:1100px) { .pa-filter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .pa-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .pa-filter-grid { grid-template-columns: minmax(0,1fr); } .pa-metrics { gap: 10px; } .pa-metrics > div { padding: 16px; } .pa-filters, .pa-history-summary { padding: 18px; } }

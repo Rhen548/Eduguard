@@ -1,0 +1,17 @@
+{% extends 'eduguard/base.html' %}
+{% block page_heading %}
+<section class="rc-campus-hero rc-guidance-hero" aria-labelledby="guidance-title"><div class="rc-hero-copy"><p class="rc-eyebrow">EDUGUARD <span aria-hidden="true">&bull;</span> ACADEMIC MONITORING</p><h1 id="guidance-title">{{ page_title }}</h1><p>{{ page_subtitle }}</p></div></section>
+{% endblock %}
+{% block content %}
+<section class="rc-glance" aria-labelledby="guidance-overview-title">
+<div class="rc-section-heading"><h2 id="guidance-overview-title">Case overview</h2></div>
+<dl class="rc-open-stats" aria-label="Your saved case and requirement totals">
+  <div><span class="rc-stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-clipboard"></use></svg></span><dt>Assigned for review</dt><dd>{{ open_count }}</dd></div>
+  <div><span class="rc-stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span><dt>Support in progress</dt><dd>{{ progress_count }}</dd></div>
+  <div><span class="rc-stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span><dt>Resolved cases</dt><dd>{{ resolved_count }}</dd></div>
+  <div><span class="rc-stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-file"></use></svg></span><dt>Missing requirement records</dt><dd>{{ missing_requirements }}</dd></div>
+</dl>
+</section>
+<section class="surface-card rc-referrals"><div class="card-header"><div><h3>Assigned academic referrals</h3><p>Review assigned cases and follow-ups.</p></div></div>
+{% include 'eduguard/includes/guidance_case_rows.html' %}</section>
+{% endblock %}

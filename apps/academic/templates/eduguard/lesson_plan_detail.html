@@ -1,0 +1,41 @@
+{% extends "eduguard/base.html" %}
+{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'eduguard/css/lesson_reviews.css' %}?v=1">{% endblock %}
+{% block heading_actions %}
+<a class="button button-light" href="{% url 'academic:lesson_plans' %}">Back to lesson plans</a>
+<a class="button button-light" href="{% url 'academic:lesson_plan_download' plan.pk %}">Download current file</a>
+{% if can_review %}<a class="button button-primary" href="{% url 'academic:lesson_plan_review' plan.pk %}">Review / update status</a>{% endif %}
+{% if can_revise %}<a class="button button-primary" href="{% url 'academic:lesson_plan_revision' plan.pk %}">Submit revised file</a>{% endif %}
+{% endblock %}
+{% block content %}
+{% for message in messages %}<p class="demo-banner{% if message.tags %} eg-message-{{ message.tags }}{% endif %}" role="status">{{ message }}</p>{% endfor %}
+<section class="surface-card lesson-workflow">
+    <div class="card-header"><div><h3>Current submission</h3><p>Version {{ plan.revision_number }} · {{ plan.get_status_display }}</p></div></div>
+    <dl class="lesson-review-summary">
+        {% if plan.schedule_assignment_id %}<div><dt>Submission schedule</dt><dd><a href="{% url 'academic:lesson_schedule_detail' plan.schedule_assignment.schedule_id %}">{{ plan.schedule_assignment.schedule.title }}</a> · {{ plan.schedule_assignment.timing_status }}</dd></div>{% endif %}
+        <div><dt>Submitted by</dt><dd>{{ plan.submitted_by }}</dd></div>
+        <div><dt>File</dt><dd>{{ plan.original_filename }} · {{ plan.file_size|filesizeformat }}</dd></div>
+        <div><dt>Original submission</dt><dd>{{ plan.submitted_at|date:'M d, Y g:i A' }}</dd></div>
+        <div><dt>Latest submission</dt><dd>{{ plan.last_submitted_at|default:plan.submitted_at|date:'M d, Y g:i A' }}</dd></div>
+        <div><dt>Coverage</dt><dd>{{ plan.coverage|default:'Not specified' }}</dd></div>
+        <div><dt>Last review update</dt><dd>{% if plan.reviewed_by %}{{ plan.reviewed_by }} · {{ plan.reviewed_at|date:'M d, Y g:i A' }}{% else %}Not yet reviewed for this version{% endif %}</dd></div>
+    </dl>
+    <div class="lesson-feedback"><h3>Feedback for this version</h3><p>{{ plan.review_comments|default:'No review comments recorded for this version.'|linebreaksbr }}</p></div>
+    {% if plan.status == 'NEEDS_REVISION' and not can_revise and role == 'teacher' and not plan.schedule_assignment.schedule.is_cancelled %}<p class="modal-tip">A revision was requested. {% if plan.schedule_assignment_id and not plan.schedule_assignment.is_required %}This schedule no longer requires a submission from you.{% else %}New uploads require access to this class in the active school year. Contact the Principal or ICT Coordinator if your class assignment has changed.{% endif %}</p>{% endif %}
+    {% if plan.schedule_assignment.schedule.is_cancelled %}<p class="modal-tip">The linked submission schedule has been cancelled. This document and its review history are retained; revised uploads are closed.</p>{% endif %}
+</section>
+<section class="surface-card table-card">
+    <div class="card-header"><div><h3>File versions</h3><p>Earlier documents are retained when a revised file is submitted.</p></div></div>
+    <div class="table-overflow" tabindex="0" role="region" aria-label="Lesson plan file versions"><table class="data-table"><thead><tr><th scope="col">VERSION</th><th scope="col">FILE</th><th scope="col">SUBMITTED BY</th><th scope="col">WHEN</th><th scope="col">ACTION</th></tr></thead><tbody>
+    {% for version in version_page %}<tr><td>{{ version.number }}</td><td>{{ version.original_filename }} · {{ version.file_size|filesizeformat }}</td><td>{{ version.submitted_by }}</td><td>{{ version.submitted_at|date:'M d, Y g:i A' }}</td><td><a class="button-link" href="{% url 'academic:lesson_plan_version_download' plan.pk version.number %}">Download version {{ version.number }}</a></td></tr>{% empty %}<tr><td colspan="5">No version history is available for this imported record. Use the current-file download above.</td></tr>{% endfor %}
+    </tbody></table></div>
+    <div class="table-bottom"><span>Version page {{ version_page.number }} of {{ version_page.paginator.num_pages }}</span><span>{% if version_page.has_previous %}<a class="button button-light" href="?versions_page={{ version_page.previous_page_number }}&amp;reviews_page={{ review_page.number }}">Previous versions</a>{% endif %}{% if version_page.has_next %}<a class="button button-light" href="?versions_page={{ version_page.next_page_number }}&amp;reviews_page={{ review_page.number }}">Older versions</a>{% endif %}</span></div>
+</section>
+<section class="surface-card table-card">
+    <div class="card-header"><div><h3>Review history</h3><p>Each recorded change identifies the reviewer and the document version reviewed.</p></div></div>
+    <div class="table-overflow" tabindex="0" role="region" aria-label="Lesson plan review history"><table class="data-table"><thead><tr><th scope="col">VERSION</th><th scope="col">PREVIOUS STATUS</th><th scope="col">RECORDED STATUS</th><th scope="col">COMMENTS</th><th scope="col">REVIEWER</th><th scope="col">WHEN</th></tr></thead><tbody>
+    {% for review in review_page %}<tr><td>{{ review.revision_number }}</td><td>{{ review.get_previous_status_display }}</td><td>{{ review.get_status_display }}</td><td>{{ review.comments|default:'No comments'|linebreaksbr }}</td><td>{{ review.reviewed_by }}</td><td>{{ review.reviewed_at|date:'M d, Y g:i A' }}</td></tr>{% empty %}<tr><td colspan="6">No reviews recorded yet.</td></tr>{% endfor %}
+    </tbody></table></div>
+    <div class="table-bottom"><span>Review page {{ review_page.number }} of {{ review_page.paginator.num_pages }}</span><span>{% if review_page.has_previous %}<a class="button button-light" href="?reviews_page={{ review_page.previous_page_number }}&amp;versions_page={{ version_page.number }}">Previous reviews</a>{% endif %}{% if review_page.has_next %}<a class="button button-light" href="?reviews_page={{ review_page.next_page_number }}&amp;versions_page={{ version_page.number }}">Older reviews</a>{% endif %}</span></div>
+</section>
+{% endblock %}

@@ -1,5 +1,4 @@
 
-from datetime import date
 from functools import wraps
 
 from django.contrib.auth import (
@@ -8,17 +7,17 @@ from django.contrib.auth import (
     logout as auth_logout,
 )
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.cache import never_cache
+from django.utils import timezone
 from django.http import HttpResponseForbidden
 from django.shortcuts import redirect, render
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_safe
 
-from .models import GradeLevel, SchoolYear, Student
+from .models import GradeLevel, SchoolYear, Student, LessonPlan
+from .access import teacher_section_access
 from .sample_data import (
     ATTENDANCE,
-    GRADEBOOK,
     INTERVENTIONS,
-    LESSON_PLANS,
-    REQUIREMENTS,
     STUDENTS,
     WARNINGS,
 )
@@ -26,8 +25,12 @@ from .sample_data import (
 
 ROLE_INFO = {
     "admin": {
-        "name": "Administrator",
+        "name": "Principal / Super Admin",
         "initials": "AD",
+    },
+    "ict": {
+        "name": "ICT Coordinator / System Admin",
+        "initials": "ICT",
     },
     "teacher": {
         "name": "Teacher",
@@ -41,15 +44,18 @@ ROLE_INFO = {
 
 
 PAGE_ROLES = {
-    "dashboard": {"admin", "teacher", "guidance"},
-    "students": {"admin", "teacher", "guidance"},
-    "attendance": {"admin", "teacher"},
+    "dashboard": {"admin", "ict", "teacher", "guidance"},
+    "students": {"admin", "ict", "teacher", "guidance"},
+    "attendance": {"admin", "teacher", "guidance"},
     "grades": {"admin", "teacher"},
     "lesson_plans": {"admin", "teacher"},
-    "requirements": {"admin", "teacher"},
+    "requirements": {"admin", "teacher", "guidance"},
+    "learning_materials": {"admin", "teacher"},
     "early_warning": {"admin", "teacher", "guidance"},
-    "interventions": {"admin", "guidance"},
-    "reports": {"admin", "teacher", "guidance"},
+    "interventions": {"admin", "teacher", "guidance"},
+    "reports": {"admin", "ict", "teacher", "guidance"},
+    "administration": {"admin", "ict"},
+    "principal_administration": {"admin"},
 }
 
 
@@ -62,10 +68,11 @@ def user_role(user):
 
 def authorized_page(page):
     def decorator(view):
-        @login_required(login_url="prototype:login")
+        @never_cache
+        @login_required(login_url="academic:login")
         @wraps(view)
         def wrapped(request, *args, **kwargs):
-            if user_role(request.user) not in PAGE_ROLES[page]:
+            if user_role(request.user) not in ROLE_INFO or user_role(request.user) not in PAGE_ROLES[page]:
                 return HttpResponseForbidden(
                     "You do not have permission to access this page."
                 )
@@ -79,6 +86,7 @@ def authorized_page(page):
 
 def _page(request, template, active, title, subtitle, **extra):
     role = user_role(request.user)
+    from .gate_services import is_gate_operator
 
     info = ROLE_INFO[role].copy()
 
@@ -89,12 +97,14 @@ def _page(request, template, active, title, subtitle, **extra):
 
     context = {
         "role": role,
+        "can_operate_gate": role == 'teacher' and is_gate_operator(request.user),
+        "is_admin_workspace": role in {"admin", "ict"},
+        "advanced_admin_active": role == "admin" and active in {"admin_advanced", "administration", "admin_accounts", "admin_security"},
         "role_info": info,
         "active": active,
         "page_title": title,
         "page_subtitle": subtitle,
-        "today": date.today(),
-        "demo": True,
+        "today": timezone.localdate(),
         **extra,
     }
 
@@ -105,16 +115,12 @@ def _page(request, template, active, title, subtitle, **extra):
     )
 
 
-def landing(request):
-    return render(
-        request,
-        "eduguard/landing.html",
-    )
-
-
+@never_cache
 def login(request):
     if request.user.is_authenticated:
-        return redirect("prototype:dashboard")
+        if user_role(request.user) not in ROLE_INFO:
+            return HttpResponseForbidden("Your account role is not authorized.")
+        return redirect("academic:dashboard")
 
     context = {
         "username": "",
@@ -150,15 +156,15 @@ def login(request):
                 password=password,
             )
 
-            if user is not None and user.is_active:
+            if user is not None and user.is_active and user_role(user) in ROLE_INFO:
                 auth_login(request, user)
 
                 request.session.set_expiry(
-                    1209600 if remember_me else 0
+                    28800 if remember_me else 0
                 )
 
                 return redirect(
-                    "prototype:dashboard"
+                    "academic:dashboard"
                 )
 
             context["login_error"] = (
@@ -173,18 +179,12 @@ def login(request):
 
 
 @require_POST
+@never_cache
 def logout(request):
     auth_logout(request)
 
     return redirect(
-        "prototype:login"
-    )
-
-
-def forgot_password(request):
-    return render(
-        request,
-        "eduguard/forgot_password.html",
+        "academic:login"
     )
 
 
@@ -221,48 +221,6 @@ DASHBOARD_CONFIG = {
                 "label": "Students at Risk",
                 "value": "28",
                 "detail": "Illustrative school-wide count",
-                "icon": "i-alert",
-                "color": "color-amber",
-            },
-        ],
-    },
-    "teacher": {
-        "title": "Teacher Dashboard",
-        "subtitle": (
-            "A classroom-focused preview of "
-            "learning activities and student progress."
-        ),
-        "metrics": [
-            {
-                "label": "Sample Student Profiles",
-                "value": str(len(STUDENTS)),
-                "detail": "Example records, not assigned students",
-                "icon": "i-users",
-                "color": "color-indigo",
-            },
-            {
-                "label": "Learning Requirements",
-                "value": str(len(REQUIREMENTS)),
-                "detail": "Sample activities being tracked",
-                "icon": "i-file",
-                "color": "color-teal",
-            },
-            {
-                "label": "Missing Lesson Plans",
-                "value": str(
-                    sum(
-                        plan["status"] == "Missing"
-                        for plan in LESSON_PLANS
-                    )
-                ),
-                "detail": "Across example plan records",
-                "icon": "i-clipboard",
-                "color": "color-purple",
-            },
-            {
-                "label": "Students to Review",
-                "value": str(len(WARNINGS)),
-                "detail": "Based on fictional warning examples",
                 "icon": "i-alert",
                 "color": "color-amber",
             },
@@ -325,9 +283,36 @@ DASHBOARD_CONFIG = {
 
 @authorized_page("dashboard")
 def dashboard(request):
+    if user_role(request.user) in {"admin", "ict"}:
+        from .school_admin_views import admin_overview
+        return admin_overview(request)
+    if user_role(request.user) == "teacher":
+        from .teacher_views import teacher_dashboard
+        return teacher_dashboard(request)
+    if user_role(request.user) == 'guidance':
+        from .intervention_services import visible_cases
+        from .models import RequirementRecord
+        cases=visible_cases(request.user)
+        metrics=[
+            {'label':'Assigned for review','value':str(cases.filter(status='OPEN').count()),'detail':'Saved academic referrals assigned to you'},
+            {'label':'Support in progress','value':str(cases.filter(status='IN_PROGRESS').count()),'detail':'Recorded academic support cases'},
+            {'label':'Missing Requirement Records','value':str(RequirementRecord.objects.filter(status='MISSING').count()),'detail':'Teacher-recorded missing submissions; not AI predictions'},
+            {'label':'Resolved cases','value':str(cases.filter(status='RESOLVED').count()),'detail':'Saved reviewed resolutions'},
+        ]
+        return _page(request,'guidance_dashboard_live','dashboard','Guidance Dashboard','Your assigned academic referrals and follow-ups.',
+            cases=cases,dashboard_metrics=metrics,open_count=metrics[0]['value'],progress_count=metrics[1]['value'],
+            resolved_count=metrics[3]['value'],missing_requirements=metrics[2]['value'])
+    from .models import RequirementRecord
     screen = DASHBOARD_CONFIG[
         user_role(request.user)
     ]
+    metrics = [metric.copy() for metric in screen["metrics"]]
+    if user_role(request.user) == "guidance":
+        metrics[2].update(
+            label="Missing Requirement Records",
+            value=str(RequirementRecord.objects.filter(status=RequirementRecord.Status.MISSING).count()),
+            detail="Teacher-recorded missing submissions; not AI predictions",
+        )
 
     return _page(
         request,
@@ -335,7 +320,7 @@ def dashboard(request):
         "dashboard",
         screen["title"],
         screen["subtitle"],
-        dashboard_metrics=screen["metrics"],
+        dashboard_metrics=metrics,
         alerts=WARNINGS[:4],
         students=STUDENTS[:5],
         present_count=9,
@@ -344,9 +329,8 @@ def dashboard(request):
     )
 
 
-@authorized_page("students")
-def students(request):
-    role = user_role(request.user)
+def visible_students(user):
+    """Current-year students, restricted to advisory sections for teachers."""
     active_year = SchoolYear.objects.filter(is_active=True).first()
 
     students = Student.objects.select_related(
@@ -361,10 +345,20 @@ def students(request):
     else:
         students = students.none()
 
-    if role == "teacher":
-        students = students.filter(section__adviser=request.user)
+    if user_role(user) == "teacher":
+        students = students.filter(teacher_section_access(user, "section__")).distinct()
 
     students = students.order_by("last_name", "first_name", "id")
+    return active_year, students
+
+
+@authorized_page("students")
+@require_safe
+def students(request):
+    if user_role(request.user) in ('admin','ict'):
+        from .student_views import directory
+        return directory(request)
+    active_year, students = visible_students(request.user)
 
     return _page(
         request,
@@ -380,104 +374,41 @@ def students(request):
 
 
 @authorized_page("attendance")
+@require_safe
 def attendance(request):
-    return _page(
-        request,
-        "attendance",
-        "attendance",
-        "QR Attendance",
-        (
-            "Track student time-in, time-out, "
-            "and attendance summaries."
-        ),
-        records=ATTENDANCE,
-    )
+    if user_role(request.user) == "admin":
+        from .principal_attendance import principal_attendance
+        return principal_attendance(request)
+    if user_role(request.user) == "teacher":
+        from .attendance_views import teacher_attendance
+        return teacher_attendance(request)
+    from .guidance_attendance import guidance_attendance
+    return guidance_attendance(request)
 
 
 @authorized_page("grades")
 def grades(request):
-    return _page(
-        request,
-        "grades",
-        "grades",
-        "Grade Management",
-        (
-            "View class performance and "
-            "gradebook summaries."
-        ),
-        grades=GRADEBOOK,
-    )
-
-
-@authorized_page("lesson_plans")
-def lesson_plans(request):
-    return _page(
-        request,
-        "lesson_plans",
-        "lesson_plans",
-        "Lesson Plan Monitoring",
-        (
-            "Review teacher submissions and "
-            "identify missing lesson plans."
-        ),
-        plans=LESSON_PLANS,
-    )
-
-
-@authorized_page("requirements")
-def requirements(request):
-    return _page(
-        request,
-        "requirements",
-        "requirements",
-        "Learning Requirements",
-        (
-            "Track class activities, assignments, "
-            "and submission progress."
-        ),
-        requirements=REQUIREMENTS,
-    )
+    from .grade_views import grade_list
+    return grade_list(request)
 
 
 @authorized_page("early_warning")
 def early_warning(request):
-    return _page(
-        request,
-        "early_warning",
-        "early_warning",
-        "Early Warning Insights",
-        (
-            "Identify concerns and review "
-            "transparent sample indicators."
-        ),
-        warnings=WARNINGS,
-    )
+    from .early_warning.integration_views import overview
+    return overview(request)
 
 
 @authorized_page("interventions")
+@require_safe
 def interventions(request):
-    return _page(
-        request,
-        "interventions",
-        "interventions",
-        "Intervention Management",
-        (
-            "Manage follow-ups and support "
-            "actions for students."
-        ),
-        interventions=INTERVENTIONS,
-    )
+    from .intervention_views import case_list
+    return case_list(request)
 
 
 @authorized_page("reports")
 def reports(request):
-    return _page(
-        request,
-        "reports",
-        "reports",
-        "Reports & Analytics",
-        (
-            "Explore report previews "
-            "and export sample data."
-        ),
-    )
+    if user_role(request.user) in {"admin", "ict"}:
+        from .school_admin_views import admin_reports
+        return admin_reports(request)
+    from .staff_reporting import staff_reports
+    return staff_reports(request)

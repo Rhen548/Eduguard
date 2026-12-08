@@ -1,0 +1,31 @@
+.lesson-workflow { margin-bottom: 22px; }
+.lesson-change-details { min-width: 220px; max-width: 520px; white-space: normal; overflow-wrap: anywhere; font-size: 14px; }
+.lesson-change-details p { margin: 10px 0; line-height: 1.6; }
+.lesson-teacher-fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.lesson-teacher-fieldset legend { font-size: 15px; font-weight: 600; }
+.lesson-teacher-options { display: grid; gap: 10px; }
+.lesson-teacher-option label { display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 44px; border: 1px solid #d4deea; border-radius: 8px; font-size: 15px; cursor: pointer; }
+.lesson-teacher-option input { width: 18px; height: 18px; flex-shrink: 0; accent-color: #008d87; }
+.lesson-teacher-option[hidden] { display: none; }
+.lesson-example { margin: 18px 0; padding: 16px; background: #f2f9f7; border: 1px solid #cedfdc; border-radius: 10px; }
+.lesson-example summary { cursor: pointer; font-weight: 600; }
+.lesson-example .lesson-review-summary { margin: 18px 0; }
+.lesson-example p { font-size: 14px; line-height: 1.6; }
+.lesson-review-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 0 0 24px; }
+.lesson-review-summary dt { color: #52647a; font-size: 13px; }
+.lesson-review-summary dd { margin: 5px 0 0; color: #213349; font-size: 15px; overflow-wrap: anywhere; }
+.lesson-feedback { padding: 18px; border: 1px solid #cedfdc; border-radius: 10px; background: #f2f9f7; margin-bottom: 22px; }
+.lesson-feedback h3 { margin: 0 0 8px; font-size: 16px; }
+.lesson-feedback p { margin: 0; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.lesson-form { padding: 24px; }
+.lesson-form .admin-form-fields { display: grid; gap: 22px; }
+.lesson-form .admin-form-field > label { display: block; font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+.lesson-form .text-input, .lesson-form select { min-height: 44px; padding: 10px 12px; width: 100%; height: auto; font-size: 16px; }
+.lesson-form .admin-field-help, .lesson-form .admin-form-legend { color: #52647a; font-size: 13px; line-height: 1.65; margin: 8px 0 18px; }
+.lesson-form .admin-field-error, .lesson-form .admin-required { color: #a02139; font-size: 13px; }
+.lesson-form .admin-field-error ul { list-style: none; padding: 0; }
+.lesson-form .admin-form-errors { background: #fff1f2; border: 1px solid #efb5bf; border-radius: 10px; padding: 16px; margin-bottom: 22px; color: #8b2035; font-size: 14px; }
+.lesson-form .admin-form-errors a { text-decoration: underline; }
+.lesson-form .admin-note { padding: 15px; background: #edf4f9; border-radius: 10px; color: #36536c; font-size: 14px; line-height: 1.65; }
+.lesson-form .admin-form-actions { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; margin-top: 24px; padding-top: 20px; border-top: 1px solid #dfe6ed; }
+@media (max-width: 650px) { .lesson-review-summary { grid-template-columns: 1fr; } .lesson-form { padding: 20px; } }

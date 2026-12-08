@@ -1,0 +1,2 @@
+document.addEventListener('click',event=>{const button=event.target.closest('[data-ew-confirm]');if(button&&!window.confirm(button.dataset.ewConfirm)){event.preventDefault();}});
+document.querySelectorAll('[data-ew-submit]').forEach(form=>{form.addEventListener('submit',event=>{if(event.defaultPrevented)return;const button=event.submitter;if(button){button.setAttribute('aria-busy','true');button.textContent='Processing…';}form.querySelectorAll('button').forEach(node=>{setTimeout(()=>node.disabled=true,0);});});});

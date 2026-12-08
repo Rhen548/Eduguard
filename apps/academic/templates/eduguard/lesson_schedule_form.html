@@ -1,0 +1,37 @@
+{% extends "eduguard/base.html" %}
+{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'eduguard/css/lesson_reviews.css' %}?v=3"><script src="{% static 'eduguard/js/lesson_schedule_form.js' %}?v=2" defer></script>{% endblock %}
+{% block heading_actions %}<a class="button button-light" href="{% url 'academic:lesson_schedules' %}">Back to schedules</a>{% endblock %}
+{% block content %}
+<div class="surface-card admin-form-card lesson-workflow">
+<div class="card-header"><div><h3>{% if editing %}Edit submission schedule{% else %}Create submission schedule{% endif %}</h3><p>One submission is expected from each selected teacher.</p></div></div>
+<form method="post" class="admin-form lesson-form">{% csrf_token %}
+<p class="admin-note">Use Philippine time for the deadline. Select teachers who advise or teach the chosen section. {% if editing %}A reason is required. Once a teacher has submitted, the section and subject cannot change and that teacher cannot be removed. Previous details are saved in history. Timing is recalculated using the updated deadline.{% else %}Use a future deadline. You can edit or cancel the schedule after publishing; changes require a reason and are recorded in history.{% endif %}</p>
+<details class="lesson-example"><summary>Sample inputs for your test</summary><dl class="lesson-review-summary">
+<div><dt>Title</dt><dd>Week 1 - Application Development Lesson Plan</dd></div>
+<div><dt>Subject</dt><dd>Application Development</dd></div>
+<div><dt>Week / date range</dt><dd>Week 1</dd></div>
+<div><dt>Deadline example</dt><dd>{{ sample_deadline|date:'M d, Y' }} at 5:00 PM (17:00)</dd></div>
+</dl><p>Choose an existing section and one of its assigned teachers. These examples do not create or change records until you publish the form.</p></details>
+{% if form.errors %}<div class="admin-form-errors" role="alert" tabindex="-1" data-form-errors><strong>Please correct the highlighted fields.</strong>{{ form.non_field_errors }}<ul>{% for field in form %}{% for error in field.errors %}<li>{% if field.is_hidden %}Reload this page before trying again.{% else %}<a href="#{% if field.name == 'teachers' %}id_teachers{% else %}{{ field.id_for_label }}{% endif %}">{{ field.label }}: {{ error }}</a>{% endif %}</li>{% endfor %}{% endfor %}</ul></div>{% endif %}
+<p class="admin-form-legend">Fields marked <span aria-hidden="true">*</span> are required.</p>
+<div class="admin-form-fields">
+{% for field in form %}
+{% if field.is_hidden %}{{ field }}{% elif field.name == 'teachers' %}
+<fieldset id="id_teachers" class="lesson-teacher-fieldset" aria-describedby="id_teachers_helptext{% if field.errors %} id_teachers_error{% endif %}"><legend>Teachers <span class="admin-required" aria-hidden="true">*</span></legend>
+<p class="admin-field-help" id="id_teachers_helptext">{{ field.help_text }}</p>
+<div id="schedule-teacher-options" class="lesson-teacher-options">{% for option in field %}<div class="lesson-teacher-option">{{ option }}</div>{% endfor %}</div>
+<p class="admin-field-help" id="schedule-teacher-message" role="status" aria-live="polite"></p>
+<noscript><p class="admin-field-help">JavaScript is off. All teachers are listed; choose only advisers or teachers assigned to your selected section. Assignment is checked when you publish.</p></noscript>
+{% if field.errors %}<div class="admin-field-error" id="id_teachers_error" role="alert">{{ field.errors }}</div>{% endif %}</fieldset>
+{% else %}
+<div class="admin-form-field"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="admin-required" aria-hidden="true">*</span>{% endif %}</label>{{ field }}
+{% if field.help_text %}<div class="admin-field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
+{% if field.errors %}<div class="admin-field-error" id="{{ field.auto_id }}_error" role="alert">{{ field.errors }}</div>{% endif %}</div>
+{% endif %}
+{% endfor %}
+</div>
+<div class="admin-form-actions"><a class="button button-light" href="{% if editing %}{% url 'academic:lesson_schedule_detail' schedule.pk %}{% else %}{% url 'academic:lesson_schedules' %}{% endif %}">Back without saving</a><button class="button button-primary" type="submit">{% if editing %}Save changes{% else %}Publish schedule{% endif %}</button></div>
+</form></div>
+{{ teacher_sections|json_script:"schedule-teacher-sections" }}
+{% endblock %}

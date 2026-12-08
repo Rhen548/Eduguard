@@ -1,0 +1,15 @@
+{% extends "eduguard/base.html" %}
+{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'eduguard/css/lesson_reviews.css' %}?v=1">{% endblock %}
+{% block heading_actions %}<a class="button button-light" href="{% url 'academic:lesson_plan_detail' plan.pk %}">Back to details</a><a class="button button-light" href="{% url 'academic:lesson_plan_version_download' plan.pk plan.revision_number %}">Download version {{ plan.revision_number }}</a>{% endblock %}
+{% block content %}
+<div class="surface-card admin-form-card lesson-workflow">
+    <div class="card-header"><div><h3>{{ plan.title }}</h3><p>{{ plan.submitted_by }} · {{ plan.subject }} · Version {{ plan.revision_number }}</p></div></div>
+    <form method="post" class="admin-form lesson-form">
+        {% csrf_token %}
+        <p class="admin-note">Read the document before recording your decision. Needs Revision requires comments so the teacher knows what to change. Saving a review does not replace the submitted file.</p>
+        {% include "eduguard/includes/admin_form_fields.html" %}
+        <div class="admin-form-actions"><a class="button button-light" href="{% url 'academic:lesson_plan_detail' plan.pk %}">Cancel</a><button class="button button-primary" type="submit">Save review</button></div>
+    </form>
+</div>
+{% endblock %}

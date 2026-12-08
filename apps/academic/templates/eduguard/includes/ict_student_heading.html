@@ -1,0 +1,5 @@
+<header class="sd-heading"><div><p class="sd-eyebrow">EDUGUARD <span aria-hidden="true">/</span> STUDENT RECORDS</p><h1>{{ page_title }}</h1><p>{% if directory_filter %}Find students and review their current class assignments.{% elif student %}Student identity and section assignment history.{% else %}Manage student identity and class assignment details.{% endif %}</p></div><div class="sd-heading-actions">
+{% if directory_filter %}<a class="button sd-primary" href="{% url 'academic:school_setup_add' 'students' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add student</a>
+{% elif student %}<a class="button sd-secondary" href="{{ directory_url }}">Back to Student Directory</a><a class="button sd-primary" href="{% url 'academic:school_setup_edit' 'students' student.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg>Edit student record</a>
+{% else %}<a class="button sd-secondary" href="{% url 'academic:school_setup' resource %}">Back to list</a>{% endif %}
+</div></header>

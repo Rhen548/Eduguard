@@ -1,0 +1,2 @@
+# WAMP/Apache must not bypass Django's authorized download endpoint.
+Require all denied

@@ -1,0 +1,11 @@
+{% extends "eduguard/account_unlock_shell.html" %}
+{% block title %}Account Unlocked{% endblock %}
+{% block recovery_content %}
+<section class="recovery-stage" aria-labelledby="unlockCompleteTitle">
+<div class="stage-icon" aria-hidden="true">✓</div>
+<h2 id="unlockCompleteTitle">Verification complete</h2>
+<p class="stage-description">Your email code was verified and the login restriction for this account on this network has been cleared. Sign in using your current username and password.</p>
+<a class="recovery-button" href="{% url 'academic:login' %}">Back to Login <span aria-hidden="true">→</span></a>
+<p class="recovery-secondary-action"><a href="{% url 'academic:forgot_password' %}">Forgot your password?</a></p>
+</section>
+{% endblock %}

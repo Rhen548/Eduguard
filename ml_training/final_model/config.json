@@ -1,0 +1,11 @@
+{
+  "model": "histgb",
+  "features": "submission-only",
+  "trees": 150,
+  "max_iter": 150,
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 7,
+  "max_depth": 6,
+  "min_samples_leaf": 60,
+  "evaluate_benchmark": false
+}

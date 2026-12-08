@@ -1,0 +1,16 @@
+.gw-kinder .gw-tabs { background: #f2f8f6; border-color: #d5e7e0; }
+.gw-kinder .gw-tabs a[aria-current="page"] { color: #fff; background: #087d73; border-color: #087d73; }
+.gw-kinder .gw-assessment-head { min-width: 270px; }
+/* Keep wide competency columns inside their own scrolling region on phones. */
+.gw-kinder .gw-scroll { contain: layout; }
+.gw-kinder .gw-score-sheet .gw-label { display: grid; gap: 6px; color: #476079; font-size: 12px; line-height: 1.5; }
+.gw-kinder .gw-score-sheet select, .gw-kinder .gw-score-sheet textarea { width: 100%; min-width: 210px; padding: 10px; border: 1px solid #c8dbd7; border-radius: 8px; color: #244a4c; background: #fff; font: inherit; }
+.gw-kinder .gw-score-sheet select { min-height: 44px; }
+.gw-kinder .gw-score-sheet textarea { min-height: 95px; resize: vertical; }
+.gw-kinder .gw-score-sheet :is(select,textarea):focus { outline: 2px solid #1694833b; outline-offset: 1px; }
+.kg-progress-table td { min-width: 210px; vertical-align: top; }
+.kg-record-status { display: inline-block; padding: 4px 8px; border-radius: 5px; background: #edf6f2; color: #22614f; font-size: 12px; }
+.kg-progress-entry { display: grid; gap: 5px; padding-top: 13px; margin-top: 13px; border-top: 1px solid #e0e9e5; }
+.kg-progress-entry > span { color: #285c59; font-size: 13px; }
+.kg-progress-entry p { margin: 0; font-size: 12px; line-height: 1.6; color: #526579; white-space: pre-wrap; }
+@media print { .gw-print .gw-tools { display: none; } .kg-progress-table { font-size: 10pt; } .kg-progress-table td { min-width: 0; } }

@@ -30,6 +30,9 @@
 <!-- ===================================================== -->
 
 {% block content %}
+    {% if role == 'teacher' %}
+    <p class="modal-tip">Academic intervention preview for students in your advisory or actively assigned teaching sections in the active school year. Recording and follow-ups are not connected yet. School-wide sample cases and counseling notes are not included.</p>
+    {% endif %}
 
 
     <!-- ================================================= -->
@@ -50,7 +53,7 @@
 
             <div>
                 <small>Pending Follow-ups</small>
-                <strong>2</strong>
+                <strong>{{ pending_count }}</strong>
             </div>
 
         </div>
@@ -68,7 +71,7 @@
 
             <div>
                 <small>In Progress</small>
-                <strong>2</strong>
+                <strong>{{ in_progress_count }}</strong>
             </div>
 
         </div>
@@ -86,7 +89,7 @@
 
             <div>
                 <small>Resolved Cases</small>
-                <strong>1</strong>
+                <strong>{{ resolved_count }}</strong>
             </div>
 
         </div>
@@ -141,7 +144,7 @@
 
                 <h3>To Do</h3>
 
-                <span>2</span>
+                <span>{{ pending_count }}</span>
 
             </div>
 
@@ -240,7 +243,7 @@
 
                 <h3>In Progress</h3>
 
-                <span>2</span>
+                <span>{{ in_progress_count }}</span>
 
             </div>
 
@@ -339,7 +342,7 @@
 
                 <h3>Resolved</h3>
 
-                <span>1</span>
+                <span>{{ resolved_count }}</span>
 
             </div>
 
@@ -473,7 +476,7 @@
                 <!-- Select Student -->
                 <label class="form-label">
 
-                    Sample student
+                    {% if role == 'teacher' %}Assigned student{% else %}Sample student{% endif %}
 
                     <select
                         class="select-input full-width"
@@ -484,9 +487,17 @@
                             Select student
                         </option>
 
+                        {% if role == 'teacher' %}
+                            {% for student in assigned_students %}
+                            <option value="{{ student.pk }}">{{ student.last_name }}, {{ student.first_name }} ({{ student.lrn }})</option>
+                            {% empty %}
+                            <option value="" disabled>No assigned students in the active school year</option>
+                            {% endfor %}
+                        {% else %}
                         <option>Jacob Bautista</option>
                         <option>Liam Cruz</option>
                         <option>Noah Dela Cruz</option>
+                        {% endif %}
 
                     </select>
 
@@ -501,7 +512,7 @@
 
                     <select class="select-input full-width">
 
-                        <option>Guidance counseling</option>
+                        {% if role != 'teacher' %}<option>Guidance counseling</option>{% endif %}
                         <option>Parent conference</option>
                         <option>Academic support</option>
                         <option>Attendance follow-up</option>

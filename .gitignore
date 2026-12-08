@@ -7,7 +7,28 @@ db.sqlite3
 .env.*
 !.env.example
 *.log
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .idea/
 staticfiles/
 media/
+private_media/*
+!private_media/.htaccess
+
+# Generated verification previews (not application source)
+/output/
+
+# Local database backups, credentials and generated previews
+*.sql
+*.sql.gz
+*.sqlite3
+*.sqlite3-journal
+*.db
+*.pem
+*.key
+*.pfx
+*.p12
+/docs/ui-previews/
+.ipynb_checkpoints/
+Thumbs.db
+.DS_Store

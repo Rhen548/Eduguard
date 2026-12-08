@@ -1,0 +1,142 @@
+{
+  "frozen_at_pht": "2026-11-13T21:33:47.720460+08:00",
+  "rule": "Highest mean development-only grouped CV average precision among compatible persisted submission-only runs; first run in ID order breaks exact ties.",
+  "candidate": {
+    "run_id": "20261113_211916_705867_e49d42",
+    "model": "histgb",
+    "mean_cv_average_precision": 0.7625224935583614,
+    "cv_ap_std": 0.0070485395374073,
+    "config": {
+      "model": "histgb",
+      "features": "submission-only",
+      "trees": 150,
+      "max_iter": 150,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "max_depth": 6,
+      "min_samples_leaf": 60,
+      "evaluate_benchmark": false
+    },
+    "threshold": 0.4600246696484833,
+    "artifact_sha256": "42b9ed01a1318b172fafeaac5755955a4a30af87fcb15516897beb7caeea608c"
+  },
+  "all_compatible_runs": [
+    {
+      "run_id": "20261113_201902_995777_158b7c",
+      "model": "histgb",
+      "mean_cv_average_precision": 0.7620519015768151,
+      "cv_ap_std": 0.0058988546729361,
+      "config": {
+        "model": "compare",
+        "features": "submission-only",
+        "trees": 150,
+        "max_iter": 150,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7,
+        "max_depth": 6,
+        "min_samples_leaf": 40,
+        "evaluate_benchmark": true
+      },
+      "threshold": 0.4590603657413041,
+      "artifact_sha256": "d2def934d2381cdc7b65c9386441019a3414cd4b3df2243a8173f78605d23f49"
+    },
+    {
+      "run_id": "20261113_202114_062273_087787",
+      "model": "histgb",
+      "mean_cv_average_precision": 0.7608371458062665,
+      "cv_ap_std": 0.005963007536063,
+      "config": {
+        "model": "histgb",
+        "features": "submission-only",
+        "trees": 150,
+        "max_iter": 300,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7,
+        "max_depth": 6,
+        "min_samples_leaf": 40,
+        "evaluate_benchmark": true
+      },
+      "threshold": 0.46106499448059723,
+      "artifact_sha256": "0f5068d7517f1a12197f84dd2732d83342518598e12ae34250001d51ccffc9ad"
+    },
+    {
+      "run_id": "20261113_202150_974324_2107a5",
+      "model": "logistic",
+      "mean_cv_average_precision": 0.7366334475280846,
+      "cv_ap_std": 0.0036728265741232,
+      "config": {
+        "model": "logistic",
+        "features": "submission-only",
+        "trees": 150,
+        "max_iter": 150,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7,
+        "max_depth": 6,
+        "min_samples_leaf": 40,
+        "evaluate_benchmark": false
+      },
+      "threshold": 0.44703483439185715,
+      "artifact_sha256": "1f9f1fa32db5d90f748a24306c3f5b40a95906440f8b6401816e9bd142b0fc0c"
+    },
+    {
+      "run_id": "20261113_210138_843147_cf821d",
+      "model": "histgb",
+      "mean_cv_average_precision": 0.7620519015768151,
+      "cv_ap_std": 0.0058988546729361,
+      "config": {
+        "model": "compare",
+        "features": "submission-only",
+        "trees": 150,
+        "max_iter": 150,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7,
+        "max_depth": 6,
+        "min_samples_leaf": 40,
+        "evaluate_benchmark": true
+      },
+      "threshold": 0.4590603657413041,
+      "artifact_sha256": "d2def934d2381cdc7b65c9386441019a3414cd4b3df2243a8173f78605d23f49"
+    },
+    {
+      "run_id": "20261113_211335_886038_7e5bd0",
+      "model": "histgb",
+      "mean_cv_average_precision": 0.7618654868839806,
+      "cv_ap_std": 0.0059923457897928,
+      "config": {
+        "model": "histgb",
+        "features": "submission-only",
+        "trees": 150,
+        "max_iter": 150,
+        "learning_rate": 0.03,
+        "max_leaf_nodes": 7,
+        "max_depth": 6,
+        "min_samples_leaf": 40,
+        "evaluate_benchmark": false
+      },
+      "threshold": 0.38654742520745244,
+      "artifact_sha256": "56e0860591efe4894d53879862466e46415cde951c302b1cb3f694b191224acb"
+    },
+    {
+      "run_id": "20261113_211916_705867_e49d42",
+      "model": "histgb",
+      "mean_cv_average_precision": 0.7625224935583614,
+      "cv_ap_std": 0.0070485395374073,
+      "config": {
+        "model": "histgb",
+        "features": "submission-only",
+        "trees": 150,
+        "max_iter": 150,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7,
+        "max_depth": 6,
+        "min_samples_leaf": 60,
+        "evaluate_benchmark": false
+      },
+      "threshold": 0.4600246696484833,
+      "artifact_sha256": "42b9ed01a1318b172fafeaac5755955a4a30af87fcb15516897beb7caeea608c"
+    }
+  ],
+  "benchmark_used_for_selection": false,
+  "retrained": false,
+  "note": "Small CV differences lie within fold variation; no significant superiority is claimed."
+}

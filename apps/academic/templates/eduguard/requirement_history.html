@@ -1,0 +1,13 @@
+{% extends "eduguard/base.html" %}
+{% block heading_actions %}<a class="button button-light" href="{% url 'academic:requirement_detail' requirement.pk %}">Back to roster</a>{% endblock %}
+{% block content %}
+<p class="modal-tip">Initial state: Pending when the roster was created on {{ requirement.created_at|date:'M d, Y g:i A' }}. Changes below are recorded by authorized staff.</p>
+<div class="surface-card table-card"><div class="table-overflow"><table class="data-table">
+    <thead><tr><th scope="col">RECORDED AT</th><th scope="col">BY</th><th scope="col">PREVIOUS STATUS</th><th scope="col">RECORDED STATUS</th><th scope="col">NOTES AT THIS CHANGE</th></tr></thead>
+    <tbody>{% for change in history_page %}<tr><td>{{ change.changed_at|date:'M d, Y g:i A' }}</td><td>{{ change.changed_by }}</td><td>{{ change.get_previous_status_display }}</td><td>{{ change.get_status_display }}</td><td>{{ change.notes|default:'—' }}</td></tr>{% empty %}<tr><td colspan="5">No changes recorded. The record is still at its initial Pending status.</td></tr>{% endfor %}</tbody>
+</table></div>
+<div class="table-bottom"><span>Page {{ history_page.number }} of {{ history_page.paginator.num_pages }}</span><span>
+{% if history_page.has_previous %}<a class="button button-light" href="?page={{ history_page.previous_page_number }}">Previous</a>{% endif %}
+{% if history_page.has_next %}<a class="button button-light" href="?page={{ history_page.next_page_number }}">Next</a>{% endif %}
+</span></div></div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{
+  "model_version": "OULAD research v2 submission-only",
+  "training_dataset": "OULAD",
+  "cutoff_day": 56,
+  "artifact": "output/tuning_v2/primary_submission_only.joblib",
+  "artifact_sha256": "3af6dd0cbccf9dcc0395c66981849fb1304a309010007238d7278f42c36ae251",
+  "features": [
+    "early_assessments_due",
+    "early_submissions_completed",
+    "early_completion_rate",
+    "days_since_last_submission",
+    "early_on_time_completion_rate",
+    "early_mean_submission_delay",
+    "early_submission_day_span"
+  ],
+  "threshold": 0.4590603657413041,
+  "positive_outcomes": [
+    "Fail",
+    "Withdrawn"
+  ],
+  "negative_outcomes": [
+    "Pass",
+    "Distinction"
+  ],
+  "reference_ranges": {
+    "early_assessments_due": {
+      "min": 1.0,
+      "max": 4.0
+    },
+    "early_submissions_completed": {
+      "min": 0.0,
+      "max": 4.0
+    },
+    "early_completion_rate": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "days_since_last_submission": {
+      "min": 0.0,
+      "max": 55.0
+    },
+    "early_on_time_completion_rate": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "early_mean_submission_delay": {
+      "min": -23.0,
+      "max": 36.0
+    },
+    "early_submission_day_span": {
+      "min": 0.0,
+      "max": 65.0
+    }
+  },
+  "reference_partition": "2013 development records only",
+  "scope": "OULAD research prototype",
+  "school_validated": false,
+  "uncalibrated_scores": true,
+  "automatic_school_action": false,
+  "input_aggregation": "Caller must supply cutoff-correct features; no Django aggregation is connected."
+}

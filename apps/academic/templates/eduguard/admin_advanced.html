@@ -1,0 +1,13 @@
+{% extends "eduguard/base.html" %}
+{% block heading_actions %}<a class="button button-light" href="{% url 'academic:dashboard' %}">Back to Principal dashboard</a>{% endblock %}
+{% block content %}
+<p class="admin-note">The ICT Coordinator handles routine account support and school encoding. Use these controls for oversight, technical assistance, or recovery when ICT support is unavailable. Saved changes are recorded in the activity log.</p>
+<section class="section-head"><div><h3>Accounts and recovery</h3><p>Support controls available to the Principal.</p></div></section>
+<div class="report-grid">
+<article class="surface-card report-card"><h3>Staff accounts and passwords</h3><p>Manage Teacher and Guidance accounts, active status, and password resets.</p><a class="button button-outline" href="{% url 'academic:admin_accounts' %}">Manage all accounts</a></article>
+<article class="surface-card report-card"><h3>Login security</h3><p>Review failed attempts and reset a specific username/IP lockout.</p><a class="button button-outline" href="{% url 'academic:admin_login_security' %}">Open login security</a></article>
+<article class="surface-card report-card"><h3>School setup reports</h3><p>Print or export saved school setup and account totals.</p><a class="button button-outline" href="{% url 'academic:advanced_reports' %}">Open setup reports</a></article>
+</div>
+<section class="section-head"><div><h3>School setup and encoding</h3><p>Manage approved school records when technical support is needed.</p></div></section>
+<div class="report-grid">{% for key,title,description in setup_cards %}<article class="surface-card report-card"><h3>{{ title }}</h3><p>{{ description }}</p><a class="button button-outline" href="{% url 'academic:school_setup' key %}">Manage {{ title|lower }}</a></article>{% endfor %}</div>
+{% endblock %}

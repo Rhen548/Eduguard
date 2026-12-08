@@ -1,0 +1,19 @@
+{% extends "eduguard/base.html" %}{% load static %}
+{% block extra_styles %}{% if self_service and role == 'ict' %}<link rel="stylesheet" href="{% static 'eduguard/css/ict_my_account.css' %}?v=2">{% elif role == 'ict' %}<link rel="stylesheet" href="{% static 'eduguard/css/ict_user_accounts.css' %}">{% endif %}{% endblock %}
+{% block page_heading %}{% if self_service and role == 'ict' %}<header class="ma-page-heading"><div><p class="ma-eyebrow">EDUGUARD <span aria-hidden="true">/</span> ACCOUNT SETTINGS</p><h1>{{ page_title }}</h1><p>{{ page_subtitle }}</p></div>{% if password_reset %}<a class="button ma-back" href="{% url back_route %}"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>My profile</a>{% endif %}</header>{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block heading_actions %}{% if self_service and role == 'ict' %}{% if password_reset %}<a class="button button-light" href="{% url back_route %}">My profile</a>{% endif %}{% else %}<a class="button button-light" href="{% url back_route %}">{% if self_service %}My profile{% else %}Back to accounts{% endif %}</a>{% if self_service and not password_reset %}<a class="button button-primary" href="{% url 'academic:my_password' %}">Change my password</a>{% endif %}{% endif %}{% endblock %}
+{% block content %}
+{% if self_service and role == 'ict' %}
+{% include 'eduguard/includes/ict_my_account.html' %}
+{% else %}
+<div class="surface-card admin-form-card{% if role == 'ict' %} ua-form-card{% if password_reset %} ua-password-form{% endif %}{% endif %}"><div class="card-header"><div><h3>{% if password_reset %}New password{% else %}Account details{% endif %}</h3>{% if account %}<p>Username: {{ account.username }}</p>{% else %}<p>Provide the user's details, school role, and initial password.</p>{% endif %}</div></div>
+<form method="post" class="admin-form" {% if password_reset %}autocomplete="off"{% endif %}>
+    {% csrf_token %}
+    {% if account.pk == request.user.pk and not password_reset %}<div class="admin-note"><strong>You are editing your own account.</strong><p>You can update your profile and email. Your role and active status must remain unchanged.</p></div>{% endif %}
+    {% include "eduguard/includes/admin_form_fields.html" %}
+    {% if password_reset %}<p class="modal-tip">This directly sets a new password for the selected account. Existing sign-ins for that account must sign in again; your current session is preserved when updating your own password. Forgot-password OTP remains available.</p>
+    {% else %}<p class="modal-tip">Roles control access to EduGuard. Deactivation prevents sign-in and access through existing sessions; the account and school records are retained. You cannot deactivate yourself or change your own role here.</p>{% endif %}
+    <div class="admin-form-actions"><a class="button button-light" href="{% url back_route %}">Cancel</a><button class="button button-primary" type="submit">{% if password_reset %}Set new password{% else %}Save account{% endif %}</button></div>
+</form></div>
+{% endif %}
+{% endblock %}

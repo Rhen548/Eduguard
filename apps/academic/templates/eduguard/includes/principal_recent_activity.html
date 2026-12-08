@@ -1,0 +1,26 @@
+<section class="pd-activity" aria-labelledby="pd-activity-title">
+  <header class="pd-activity-heading">
+    <span class="pd-oversight-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"></use></svg></span>
+    <div><h2 id="pd-activity-title">Recent administrator activity</h2><p>Latest school and account updates.</p></div>
+  </header>
+  <div class="pd-activity-scroll" tabindex="0" role="region" aria-label="Recent administrator activity">
+    <table class="pd-activity-table">
+      <caption class="admin-sr-only">Recent administrator activity. Focus an Action cell to read the complete entry.</caption>
+      <colgroup><col class="pd-activity-when"><col class="pd-activity-who"><col class="pd-activity-record"><col class="pd-activity-description"></colgroup>
+      <thead><tr><th scope="col">WHEN</th><th scope="col">ACCOUNT</th><th scope="col">RECORD</th><th scope="col">ACTION</th></tr></thead>
+      <tbody>
+      {% for row in principal_activity_rows %}
+        <tr>
+          <td><time datetime="{{ row.entry.action_time|date:'c' }}"><strong>{{ row.entry.action_time|date:'M d, Y' }}</strong><span>{{ row.entry.action_time|date:'g:i A' }} PHT</span></time></td>
+          <td><div class="pd-activity-account"><span class="pd-account-avatar" aria-hidden="true">{{ row.initials }}</span><span title="{{ row.account }}">{{ row.account }}</span></div></td>
+          <td class="pd-activity-object" title="{{ row.entry.object_repr }}">{{ row.entry.object_repr }}</td>
+          <td class="pd-activity-action" tabindex="0" title="{{ row.message }}">
+            <div class="pd-activity-preview" aria-hidden="true"><strong>{{ row.summary }}</strong>{% if row.detail %}<span>{{ row.detail }}</span>{% endif %}{% for source in row.sources %}<span class="pd-activity-source">{{ source }}</span>{% endfor %}</div>
+            <div class="pd-activity-full">{{ row.message|linebreaksbr }}</div>
+          </td>
+        </tr>
+      {% empty %}<tr><td class="pd-activity-empty" colspan="4">No administrator activity recorded yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>

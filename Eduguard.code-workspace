@@ -1,0 +1,11 @@
+{
+  "folders": [
+    {
+      "name": "Eduguard",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "window.title": "${rootName}${separator}${appName}"
+  }
+}

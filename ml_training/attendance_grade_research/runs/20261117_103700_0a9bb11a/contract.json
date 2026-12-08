@@ -1,0 +1,43 @@
+{
+  "model_version": "UCI attendance and grades research / 20261117_103700_0a9bb11a",
+  "features": [
+    "absence_count",
+    "previous_grade_percent",
+    "current_grade_percent"
+  ],
+  "model_sha256": "c865b33402be30f3f0a59cce65eff95c6bd13627f84bc0976cbbd00fb5877cad",
+  "threshold": 0.71,
+  "dataset": "UCI Student Performance — Portuguese course only",
+  "source_url": "https://archive.ics.uci.edu/dataset/320/student-performance",
+  "doi": "10.24432/C5TG7T",
+  "license": "CC BY 4.0",
+  "attribution": "Cortez, P. (2008). Student Performance. UCI Machine Learning Repository.",
+  "source_csv_sha256": "a7594a11d7771c0efe1a740824e0e833da9c4cad07c39a9766a874575563fb3f",
+  "rows": 649,
+  "target": "G3 * 5 < 75; source-grade percentage, not DepEd report-card grade",
+  "source_grade_scale": "0–20; multiplied by 5 for a percentage representation only",
+  "attendance_definition": "Source absence count; no attendance denominator is invented.",
+  "attendance_cutoff_verified": false,
+  "school_validated": false,
+  "allowed_context": "DEMO_REPLAY",
+  "limitations": [
+    "The source does not date absence accumulation; prospective early-warning performance is not established.",
+    "Portuguese secondary-school marks are not interchangeable with DepEd transmuted grades.",
+    "This model is restricted to explicitly registered research presentation records and authorized test SMS.",
+    "The approved future DepEd subject-grade-below-75 target remains a separate unvalidated scope."
+  ],
+  "ranges": {
+    "absence_count": {
+      "min": 0.0,
+      "max": 32.0
+    },
+    "previous_grade_percent": {
+      "min": 0.0,
+      "max": 95.0
+    },
+    "current_grade_percent": {
+      "min": 0.0,
+      "max": 95.0
+    }
+  }
+}

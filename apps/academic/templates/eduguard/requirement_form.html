@@ -1,0 +1,19 @@
+{% extends "eduguard/base.html" %}
+{% block heading_actions %}<a class="button button-light" href="{% url 'academic:requirements' %}">Back to requirements</a>{% endblock %}
+{% block content %}
+<div class="surface-card">
+    <div class="card-header"><div><h3>{{ page_title }}</h3><p>Teacher-recorded monitoring; no student file uploads.</p></div></div>
+    <form method="post" class="modal-body">
+        {% csrf_token %}
+        {% if form.errors %}<div class="modal-tip" role="alert">Please correct the errors below.{{ form.non_field_errors }}</div>{% endif %}
+        {% for field in form %}{% if field.is_hidden %}{{ field }}{% else %}<div>
+            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+            {{ field }}{% if field.help_text %}<p class="input-hint" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}{% if field.errors %}<div role="alert" id="{{ field.auto_id }}_error">{{ field.errors }}</div>{% endif %}
+        </div>{% endif %}{% endfor %}
+        {% if requirement %}<p class="modal-tip">Section: {{ requirement.section }}. Editing details does not move the existing student roster to another class.</p>
+        {% else %}<p class="modal-tip">The roster will include the section's active students at creation. New students are not added automatically, and later class transfers do not rewrite this roster. Every record starts as Pending.</p>{% endif %}
+        {% if role == 'teacher' %}<p class="modal-tip">You may create requirements for your advisory or actively assigned teaching sections in active school years. Subject is entered as text for this requirement; class access follows your school assignments.</p>{% endif %}
+        <div class="modal-footer"><a class="button button-light" href="{% url 'academic:requirements' %}">Cancel</a><button type="submit" class="button button-primary">{% if requirement %}Save details{% else %}Create requirement{% endif %}</button></div>
+    </form>
+</div>
+{% endblock %}

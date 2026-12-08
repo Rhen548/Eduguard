@@ -17,13 +17,27 @@
         href="{% static 'eduguard/css/app.css' %}?v=6"
     >
 
+    {% if is_admin_workspace %}
+    <link rel="stylesheet" href="{% static 'eduguard/css/admin.css' %}?v=2">
+    <script src="{% static 'eduguard/js/admin_ui.js' %}?v=1" defer></script>
+    {% endif %}
+
+    {% if role == 'teacher' %}<link rel="stylesheet" href="{% static 'eduguard/css/teacher.css' %}?v=1">{% endif %}
+    {% if role == 'ict' %}<link rel="stylesheet" href="{% static 'eduguard/css/ict_workspace.css' %}?v=1">{% endif %}
+    <link rel="stylesheet" href="{% static 'eduguard/css/interface.css' %}?v=1">
+    {% block extra_styles %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'eduguard/css/enterprise.css' %}?v=1">
+    {% if role == 'ict' or role == 'guidance' %}<link rel="stylesheet" href="{% static 'eduguard/css/role_consistency.css' %}">{% endif %}
+    <script src="{% static 'eduguard/js/interface_accessibility.js' %}?v=1" defer></script>
+
     <script
         src="{% static 'eduguard/js/app.js' %}?v=6"
         defer
     ></script>
 </head>
 
-<body data-page="{{ active }}">
+<body data-ui="enterprise" data-role="{{ role }}" data-page="{{ active }}"{% if is_admin_workspace %} class="admin-interface"{% elif role == 'teacher' %} class="teacher-interface"{% endif %}>
+    <a class="admin-skip-link" href="#page-content">Skip to page content</a>
 
     <!-- SVG ICON LIBRARY -->
     <svg
@@ -161,14 +175,12 @@
             <div class="brand-wrap">
 
                 <a
-                    href="{% url 'prototype:dashboard' %}"
+                    href="{% url 'academic:dashboard' %}"
                     class="brand"
                 >
 
-                    <span class="brand-mark">
-                        <svg class="icon">
-                            <use href="#i-shield"></use>
-                        </svg>
+                    <span class="brand-mark brand-school-logo">
+                        <img src="{% static 'eduguard/images/jrh-school-logo.jpg' %}" alt="Julio R. Hernandez Integrated School logo" width="44" height="44">
                     </span>
 
                     <span class="brand-type">
@@ -193,7 +205,7 @@
 
                     <a
                         class="nav-link {% if active == 'dashboard' %}active{% endif %}"
-                        href="{% url 'prototype:dashboard' %}"
+                        href="{% url 'academic:dashboard' %}"
                         {% if active == 'dashboard' %}aria-current="page"{% endif %}
                     >
                         <svg class="icon">
@@ -202,9 +214,24 @@
                         Dashboard
                     </a>
 
+                    {% if role == 'ict' %}
+                    <a class="nav-link {% if active == 'administration' %}active{% endif %}" href="{% url 'academic:school_setup' 'school-years' %}" {% if active == 'administration' %}aria-current="page"{% endif %}>
+                        <svg class="icon"><use href="#i-clipboard"></use></svg> School Setup
+                    </a>
+                    <a class="nav-link {% if active == 'admin_accounts' %}active{% endif %}" href="{% url 'academic:admin_accounts' %}" {% if active == 'admin_accounts' %}aria-current="page"{% endif %}>
+                        <svg class="icon"><use href="#i-users"></use></svg> User Accounts
+                    </a>
+                    <a class="nav-link {% if active == 'admin_security' %}active{% endif %}" href="{% url 'academic:admin_login_security' %}" {% if active == 'admin_security' %}aria-current="page"{% endif %}>
+                        <svg class="icon"><use href="#i-alert"></use></svg> Login Security
+                    </a>
+                    <a class="nav-link {% if active == 'admin_activity' %}active{% endif %}" href="{% url 'academic:admin_activity' %}" {% if active == 'admin_activity' %}aria-current="page"{% endif %}>
+                        <svg class="icon"><use href="#i-clipboard"></use></svg> Activity Log
+                    </a>
+                    {% endif %}
+
                     <a
                         class="nav-link {% if active == 'students' %}active{% endif %}"
-                        href="{% url 'prototype:students' %}"
+                        href="{% url 'academic:students' %}"
                         {% if active == 'students' %}aria-current="page"{% endif %}
                     >
                         <svg class="icon">
@@ -213,22 +240,23 @@
                         Students
                     </a>
 
-                    {% if role == 'admin' or role == 'teacher' %}
-
+                    {% if role != 'ict' %}
                         <a
                             class="nav-link {% if active == 'attendance' %}active{% endif %}"
-                            href="{% url 'prototype:attendance' %}"
+                            href="{% url 'academic:attendance' %}"
                             {% if active == 'attendance' %}aria-current="page"{% endif %}
                         >
                             <svg class="icon">
                                 <use href="#i-scan"></use>
                             </svg>
-                            QR Attendance
+                             Attendance
                         </a>
+                    {% endif %}
 
+                    {% if role == 'admin' or role == 'teacher' %}
                         <a
                             class="nav-link {% if active == 'grades' %}active{% endif %}"
-                            href="{% url 'prototype:grades' %}"
+                            href="{% url 'academic:grades' %}"
                             {% if active == 'grades' %}aria-current="page"{% endif %}
                         >
                             <svg class="icon">
@@ -239,6 +267,7 @@
 
                     {% endif %}
 
+                    {% if role != 'ict' %}
                     <p class="nav-label separated">
                         ACADEMIC OPERATIONS
                     </p>
@@ -247,7 +276,7 @@
 
                         <a
                             class="nav-link {% if active == 'lesson_plans' %}active{% endif %}"
-                            href="{% url 'prototype:lesson_plans' %}"
+                            href="{% url 'academic:lesson_plans' %}"
                             {% if active == 'lesson_plans' %}aria-current="page"{% endif %}
                         >
                             <svg class="icon">
@@ -256,9 +285,18 @@
                             Lesson Plans
                         </a>
 
+                        <a class="nav-link {% if active == 'learning_materials' %}active{% endif %}"
+                           href="{% url 'academic:learning_materials' %}"
+                           {% if active == 'learning_materials' %}aria-current="page"{% endif %}>
+                            <svg class="icon"><use href="#i-book"></use></svg>
+                            Learning Materials
+                        </a>
+
+                    {% endif %}
+
                         <a
                             class="nav-link {% if active == 'requirements' %}active{% endif %}"
-                            href="{% url 'prototype:requirements' %}"
+                            href="{% url 'academic:requirements' %}"
                             {% if active == 'requirements' %}aria-current="page"{% endif %}
                         >
                             <svg class="icon">
@@ -267,11 +305,9 @@
                             Requirements
                         </a>
 
-                    {% endif %}
-
                     <a
                         class="nav-link {% if active == 'early_warning' %}active{% endif %}"
-                        href="{% url 'prototype:early_warning' %}"
+                        href="{% url 'academic:early_warning' %}"
                         {% if active == 'early_warning' %}aria-current="page"{% endif %}
                     >
                         <svg class="icon">
@@ -280,11 +316,9 @@
                         Early Warning
                     </a>
 
-                    {% if role == 'admin' or role == 'guidance' %}
-
                         <a
                             class="nav-link {% if active == 'interventions' %}active{% endif %}"
-                            href="{% url 'prototype:interventions' %}"
+                            href="{% url 'academic:interventions' %}"
                             {% if active == 'interventions' %}aria-current="page"{% endif %}
                         >
                             <svg class="icon">
@@ -294,22 +328,32 @@
                         </a>
 
                     {% endif %}
-
                     <p class="nav-label separated">
                         INSIGHTS
                     </p>
 
                     <a
                         class="nav-link {% if active == 'reports' %}active{% endif %}"
-                        href="{% url 'prototype:reports' %}"
+                        href="{% url 'academic:reports' %}"
                         {% if active == 'reports' %}aria-current="page"{% endif %}
                     >
                         <svg class="icon">
                             <use href="#i-chart"></use>
                         </svg>
-                        Reports &amp; Analytics
+                        {% if role == 'ict' %}School Setup Reports{% else %}Reports &amp; Analytics{% endif %}
                     </a>
 
+                    {% if role == 'admin' %}
+                    <p class="nav-label separated">ADMINISTRATION</p>
+                    <a class="nav-link {% if active == 'principal_accounts' %}active{% endif %}" href="{% url 'academic:principal_administrators' %}" {% if active == 'principal_accounts' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-users"></use></svg> Administrator Accounts</a>
+                    <a class="nav-link {% if active == 'admin_activity' %}active{% endif %}" href="{% url 'academic:admin_activity' %}" {% if active == 'admin_activity' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-clipboard"></use></svg> Activity Log</a>
+                    <a class="nav-link {% if advanced_admin_active %}active{% endif %}" href="{% url 'academic:advanced_administration' %}" {% if advanced_admin_active %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-shield"></use></svg> Advanced Administration</a>
+                    {% endif %}
+                    {% if role == 'admin' or can_operate_gate %}<a class="nav-link {% if active == 'gate_attendance' %}active{% endif %}" href="{% url 'academic:gate_attendance' %}"><svg class="icon"><use href="#i-scan"></use></svg> Gate Attendance</a>{% endif %}
+                    {% if is_admin_workspace %}<a class="nav-link {% if active == 'sms_notifications' %}active{% endif %}" href="{% url 'academic:sms_notifications' %}"><svg class="icon"><use href="#i-file"></use></svg> Notification Monitoring</a>{% endif %}
+                    {% if is_admin_workspace and request.user.pk %}
+                    <a class="nav-link {% if active == 'my_account' %}active{% endif %}" href="{% url 'academic:my_account' %}" {% if active == 'my_account' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-users"></use></svg> My Account</a>
+                    {% endif %}
                 </nav>
 
             </div>
@@ -338,7 +382,7 @@
                 <!-- SECURE LOGOUT -->
                 <form
                     method="post"
-                    action="{% url 'prototype:logout' %}"
+                    action="{% url 'academic:logout' %}"
                 >
                     {% csrf_token %}
 
@@ -360,7 +404,7 @@
         </aside>
 
         <!-- MAIN CONTENT -->
-        <main class="main-panel">
+        <main class="main-panel" id="page-content" tabindex="-1">
 
             <!-- TOP BAR -->
             <header class="topbar">
@@ -419,6 +463,7 @@
             <!-- PAGE CONTENT -->
             <div class="content-wrapper">
 
+                {% block page_heading %}
                 <div class="page-heading">
 
                     <div>
@@ -446,32 +491,7 @@
 
                 </div>
 
-                <!-- DEVELOPMENT NOTICE -->
-                <div class="demo-banner">
-
-                    <svg class="icon">
-                        <use href="#i-alert"></use>
-                    </svg>
-
-                    <span>
-                        <strong>Development version</strong>
-                        · Student records and user accounts
-                        are connected to MySQL. Grades,
-                        attendance, AI risk assessments,
-                        and other academic modules are still
-                        under development.
-                    </span>
-
-                    <button
-                        type="button"
-                        class="banner-close"
-                        aria-label="Dismiss notice"
-                        onclick="this.parentElement.remove()"
-                    >
-                        ×
-                    </button>
-
-                </div>
+                {% endblock %}
 
                 {% block content %}
                 {% endblock %}
@@ -481,10 +501,6 @@
                     <span>
                         © 2026 EduGuard ·
                         Julio R. Hernandez Integrated School
-                    </span>
-
-                    <span>
-                        Development build
                     </span>
 
                 </footer>

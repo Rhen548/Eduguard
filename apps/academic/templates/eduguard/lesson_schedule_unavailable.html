@@ -1,0 +1,6 @@
+{% extends "eduguard/base.html" %}
+{% block content %}
+<section class="surface-card"><div class="card-header"><div><h3>Check your current schedule</h3><p>This assignment is unavailable for a new upload. It may have changed, been cancelled, or no longer be assigned to you.</p></div></div>
+<p class="modal-tip">Choose a current schedule before uploading so that your file is counted against the correct deadline. Your saved lesson plans remain available in Lesson Plans.</p>
+<div class="heading-actions"><a class="button button-primary" href="{% url 'academic:lesson_schedules' %}">Open submission schedules</a><a class="button button-light" href="{% url 'academic:lesson_plans' %}">View lesson plans</a></div></section>
+{% endblock %}

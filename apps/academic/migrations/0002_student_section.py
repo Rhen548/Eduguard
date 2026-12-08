@@ -3,8 +3,8 @@ import django.db.models.deletion
 
 
 def copy_sections(apps, schema_editor):
-    Student = apps.get_model("prototype", "Student")
-    StudentEnrollment = apps.get_model("prototype", "StudentEnrollment")
+    Student = apps.get_model("academic", "Student")
+    StudentEnrollment = apps.get_model("academic", "StudentEnrollment")
     alias = schema_editor.connection.alias
 
     records = list(
@@ -39,14 +39,14 @@ def reverse_copy(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-    dependencies = [("prototype", "0001_initial")]
+    dependencies = [("academic", "0001_initial")]
 
     operations = [
         migrations.AddField(
             model_name="student",
             name="section",
             field=models.ForeignKey(
-                to="prototype.classsection",
+                to="academic.classsection",
                 on_delete=django.db.models.deletion.PROTECT,
                 related_name="students",
                 null=True,

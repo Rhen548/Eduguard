@@ -1,0 +1,23 @@
+<section class="pd-oversight" aria-labelledby="pd-oversight-title">
+  <header class="pd-oversight-heading">
+    <h2 id="pd-oversight-title">School oversight</h2>
+    <p>Manage school access and activity.</p>
+  </header>
+  <div class="pd-oversight-strip">
+    <article class="pd-oversight-item" aria-labelledby="pd-administrators-title">
+      <span class="pd-oversight-icon" aria-hidden="true"><svg class="icon"><use href="#i-users"></use></svg></span>
+      <div class="pd-oversight-copy"><h3 id="pd-administrators-title">Administrator accounts</h3><p>Account access and roles.</p></div>
+      <a class="button button-primary" href="{% url 'academic:principal_administrators' %}">Manage administrators</a>
+    </article>
+    <article class="pd-oversight-item" aria-labelledby="pd-activity-shortcut-title">
+      <span class="pd-oversight-icon" aria-hidden="true"><svg class="icon"><use href="#i-clipboard"></use></svg></span>
+      <div class="pd-oversight-copy"><h3 id="pd-activity-shortcut-title">Activity log</h3><p>School and account updates.</p></div>
+      <a class="button button-primary" href="{% url 'academic:admin_activity' %}">Review activity</a>
+    </article>
+    <article class="pd-oversight-item" aria-labelledby="pd-advanced-title">
+      <span class="pd-oversight-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+      <div class="pd-oversight-copy"><h3 id="pd-advanced-title">Advanced Administration</h3><p>School setup and recovery.</p></div>
+      <a class="button button-primary" href="{% url 'academic:advanced_administration' %}">Open advanced controls</a>
+    </article>
+  </div>
+</section>

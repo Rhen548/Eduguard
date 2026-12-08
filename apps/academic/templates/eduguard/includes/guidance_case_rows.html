@@ -1,0 +1,9 @@
+<div class="eg-case-list">
+{% for case in cases %}
+  <article class="eg-case-row">
+    <div class="eg-case-person"><strong>{{ case.prediction.snapshot.enrollment.student.first_name }} {{ case.prediction.snapshot.enrollment.student.last_name }}</strong><small>{% if case.prediction.snapshot.evaluation_context == 'DEMO_REPLAY' %}<span class="record-context-tag">Test data</span>{% else %}School records{% endif %}</small></div>
+    <span class="eg-case-state">{{ case.get_status_display }}</span>
+    <a class="button button-light" href="{% url 'academic:intervention_detail' case.pk %}">Open case #{{ case.pk }}</a>
+  </article>
+{% empty %}<p>No academic referrals assigned.</p>{% endfor %}
+</div>

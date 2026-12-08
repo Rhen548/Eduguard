@@ -1,0 +1,19 @@
+{
+  "cutoff_day": 56,
+  "features": {
+    "early_assessments_due": 2,
+    "early_submissions_completed": 2,
+    "early_completion_rate": 1.0,
+    "days_since_last_submission": 5.0,
+    "early_on_time_completion_rate": 1.0,
+    "early_mean_submission_delay": -2.5,
+    "early_submission_day_span": 34.0
+  },
+  "source_context": {
+    "dataset": "OULAD",
+    "code_module": "AAA",
+    "code_presentation": "2014J",
+    "id_student": 6516,
+    "is_EduGuard_student": false
+  }
+}

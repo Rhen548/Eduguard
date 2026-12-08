@@ -22,6 +22,7 @@
     </button>
 
     <!-- Open QR attendance simulation -->
+    {% if can_record_attendance %}
     <button
         type="button"
         class="button button-primary"
@@ -33,6 +34,7 @@
 
         Demo QR scan
     </button>
+    {% endif %}
 
 {% endblock %}
 
@@ -43,6 +45,9 @@
 <!-- ===================================================== -->
 
 {% block content %}
+    {% if not can_record_attendance %}
+    <p class="interface-hint">Read-only attendance preview <span class="record-context-tag">Sample data</span></p>
+    {% endif %}
 
 
     <!-- ================================================= -->
@@ -238,12 +243,12 @@
                     <h3>Guardian SMS Preview</h3>
 
                     <p>
-                        Example of a future automated notification
+                        Message preview
                     </p>
                 </div>
 
                 <span class="status status-moderate">
-                    Simulation
+                    Preview
                 </span>
 
             </div>
@@ -259,9 +264,7 @@
 
             <!-- SMS disclaimer -->
             <p class="small-muted">
-                No SMS will be sent.
-                Sending requires an SMS provider and guardian
-                consent/privacy safeguards in the final system.
+                Preview only.
             </p>
 
         </div>
@@ -350,12 +353,12 @@
                 <thead>
 
                     <tr>
-                        <th>STUDENT</th>
-                        <th>ID</th>
-                        <th>GRADE / SECTION</th>
-                        <th>TIME IN</th>
-                        <th>TIME OUT</th>
-                        <th>STATUS</th>
+                        <th scope="col">STUDENT</th>
+                        <th scope="col">ID</th>
+                        <th scope="col">GRADE / SECTION</th>
+                        <th scope="col">TIME IN</th>
+                        <th scope="col">TIME OUT</th>
+                        <th scope="col">STATUS</th>
                     </tr>
 
                 </thead>
@@ -467,6 +470,7 @@
     <!-- SECTION 4: QR ATTENDANCE SIMULATION MODAL         -->
     <!-- ================================================= -->
 
+    {% if can_record_attendance %}
     <div
         class="modal-backdrop"
         id="scanModal"
@@ -588,4 +592,5 @@
     </div>
 
 
+    {% endif %}
 {% endblock %}

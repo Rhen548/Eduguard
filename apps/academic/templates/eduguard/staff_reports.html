@@ -1,0 +1,11 @@
+{% extends 'eduguard/base.html' %}{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'eduguard/css/staff_reporting.css' %}">{% endblock %}
+{% block heading_actions %}<button type="button" class="button button-light" onclick="window.print()">Print page</button><a class="button button-primary" href="?export=csv">Export CSV</a>{% endblock %}
+{% block content %}
+<div class="staff-records">
+<div class="metric-grid metric-grid-three">{% for label,value in report_metrics %}<section class="metric-card"><span>{{ label }}</span><strong class="metric-number">{{ value }}</strong></section>{% endfor %}</div>
+<section class="surface-card table-card"><div class="card-header"><h3>{% if role == 'teacher' %}Class record reports{% else %}Assigned case reports{% endif %}</h3></div>
+<div class="table-overflow" tabindex="0" role="region" aria-label="Saved staff reports"><table class="data-table"><thead><tr>{% for heading in report_headers %}<th scope="col">{{ heading }}</th>{% endfor %}<th scope="col">Record</th></tr></thead><tbody>
+{% for row in report_page %}<tr>{% for value in row.values %}<td>{{ value|default_if_none:'Not set' }}</td>{% endfor %}<td><a class="button button-light" href="{{ row.url }}">{{ row.action }}</a></td></tr>{% empty %}<tr><td colspan="8">No saved records in your authorized scope.</td></tr>{% endfor %}
+</tbody></table></div><div class="table-bottom">Page {{ report_page.number }} of {{ report_page.paginator.num_pages }} <span>{% if report_page.has_previous %}<a href="?page={{ report_page.previous_page_number }}">Previous</a>{% endif %} {% if report_page.has_next %}<a href="?page={{ report_page.next_page_number }}">Next</a>{% endif %}</span></div></section>
+</div>{% endblock %}

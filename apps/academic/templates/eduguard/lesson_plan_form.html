@@ -1,0 +1,35 @@
+{% extends "eduguard/base.html" %}
+{% load static %}
+{% block extra_styles %}<script src="{% static 'eduguard/js/lesson_upload_form.js' %}?v=1" defer></script>{% endblock %}
+
+{% block heading_actions %}
+<a class="button button-light" href="{% url 'academic:lesson_plans' %}">Back to lesson plans</a>
+{% endblock %}
+
+{% block content %}
+<div class="surface-card">
+    <div class="card-header"><div><h3>Submit lesson plan</h3><p>PDF or Word (.doc/.docx) · Maximum 10 MB per document</p></div></div>
+    <form method="post" enctype="multipart/form-data" class="modal-body">
+        {% csrf_token %}
+        {% if form.errors %}<div class="modal-tip" role="alert">Please correct the errors below.{{ form.non_field_errors }}</div>{% endif %}
+        {% for hidden in form.hidden_fields %}{% if hidden.errors %}<div class="modal-tip" role="alert">This form is out of date or incomplete. Reload the schedule and choose Submit lesson plan again.</div>{% endif %}{% endfor %}
+        {% for field in form %}
+        {% if field.is_hidden %}{{ field }}{% else %}
+        <div>
+            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+            {{ field }}
+            {% if field.help_text %}<p class="input-hint" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+            {% if field.errors %}<div role="alert" id="{{ field.auto_id }}_error">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% if role == 'teacher' %}<p class="modal-tip">Only your advisory or actively assigned teaching sections in active school years are available. If none appear, ask an administrator to check your section assignment. Subject is entered as text for this document; class access follows your school assignments.</p>{% endif %}
+        <p class="modal-tip">Your account and the submission date are recorded automatically. This submission does not imply approval.</p>
+        <div class="modal-footer">
+            <a class="button button-light" href="{% url 'academic:lesson_plans' %}">Cancel</a>
+            <button class="button button-primary" type="submit">Submit lesson plan</button>
+        </div>
+    </form>
+</div>
+{{ schedule_options|json_script:"lesson-upload-schedules" }}
+{% endblock %}

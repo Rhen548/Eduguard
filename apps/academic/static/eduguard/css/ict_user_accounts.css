@@ -1,0 +1,67 @@
+/* ICT account directory and existing management forms; no other roles affected. */
+body[data-role="ict"][data-page="admin_accounts"] .page-heading .button { min-height: 43px; padding: 11px 18px; border-radius: 9px; font-weight: 650; }
+body[data-role="ict"][data-page="admin_accounts"] .page-heading .button-primary { background: linear-gradient(115deg,#078b80,#076b6d); border-color: #08776e; box-shadow: 0 4px 10px #08776e20; }
+body[data-role="ict"][data-page="admin_accounts"] .page-heading .button-light { background: #eef3fa; border-color: #cfdded; color: #335b80; }
+body[data-role="ict"] .ua-directory { padding: 0; margin: 0; min-width: 0; overflow: hidden; border-radius: 15px; }
+.ua-directory .ua-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 22px 24px; margin: 0; background: linear-gradient(110deg,#fff,#f7fbfc); border-bottom: 1px solid #e2eaf1; }
+.ua-directory .ua-search { position: relative; flex: 1 1 280px; min-width: 0; }
+.ua-directory .ua-search > .icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #7890a4; width: 18px; height: 18px; pointer-events: none; }
+body[data-role="ict"] .ua-search input { display: block; width: 100%; min-width: 0; height: 44px; padding: 10px 14px 10px 44px; border: 1px solid #cad9e6; border-radius: 9px; background: #fff; color: #24445e; font-size: 14px; }
+.ua-directory .ua-search input::placeholder { color: #6d8296; }
+body[data-role="ict"] .ua-search input:focus { border-color: #158b80; outline: 3px solid #158b801a; outline-offset: 1px; }
+body[data-role="ict"] .ua-directory .ua-toolbar > .button { min-height: 44px; padding: 10px 19px; border-radius: 9px; }
+body[data-role="ict"] .ua-table { width: 100%; min-width: 1000px; table-layout: auto; border-collapse: collapse; }
+.ua-table .ua-col-username { width: 13%; }.ua-table .ua-col-name { width: 17%; }.ua-table .ua-col-email { width: 21%; }.ua-table .ua-col-role { width: 18%; }.ua-table .ua-col-status { width: 11%; }.ua-table .ua-col-actions { width: 20%; }
+body[data-role="ict"] .ua-table th { padding: 15px 17px; color: #52687d; background: #f0f5f9; font-size: 11px; font-weight: 750; letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; }
+body[data-role="ict"] .ua-table td { padding: 20px 17px; color: #3f5870; font-size: 13px; line-height: 1.65; vertical-align: middle; border-bottom: 1px solid #e8eef4; overflow-wrap: anywhere; }
+body[data-role="ict"] .ua-table tr:last-child td { border-bottom: 0; }
+body[data-role="ict"] .ua-table tbody tr:hover { background: #f8fbfd; }
+body[data-role="ict"] .ua-table .ua-col-username { width: 180px; }
+body[data-role="ict"] .ua-table td:first-child { min-width: 180px; white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+body[data-role="ict"] .ua-table .ua-username { display: inline-block; font-weight: 650; color: #24435c; white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+.ua-table .ua-you { display: table; margin-top: 5px; padding: 1px 7px; background: #edf4fa; color: #627d94; border-radius: 4px; font-size: 10px; font-weight: 650; }
+.ua-table .ua-person { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ua-table .ua-avatar { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; border-radius: 10px; border: 1px solid #d7e6ec; background: #edf5f8; color: #37637d; font-size: 11px; font-weight: 750; }
+.ua-table .ua-person > span:last-child { min-width: 0; }
+.ua-table .ua-email { color: #587186; font-size: 13px; }
+.ua-table .ua-role { display: inline-block; padding: 5px 9px; border: 1px solid #dce5ef; border-radius: 6px; background: #f1f5fa; color: #536980; font-size: 12px; font-weight: 600; line-height: 1.6; }
+.ua-table .ua-role-teacher { background: #edf4ff; border-color: #dbe7fb; color: #315f93; }
+.ua-table .ua-role-guidance { background: #f3effb; border-color: #e5dcf4; color: #70518f; }
+.ua-table .ua-role-ict { background: #eaf7f3; border-color: #d0e8df; color: #226c5a; }
+.ua-table .ua-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid #c5e7d8; border-radius: 6px; background: #eef8f2; color: #25674f; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.ua-table .ua-status > span { width: 5px; height: 5px; background: currentColor; border-radius: 50%; }
+.ua-table .ua-status.is-inactive { background: #f2f4f7; border-color: #dde3e9; color: #68788b; }
+.ua-table .ua-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; min-width: 0; }
+body[data-role="ict"] .ua-table .ua-actions .button { display: flex; justify-content: center; align-items: center; padding: 8px 5px; min-height: 40px; border-radius: 7px; font-size: 12px; line-height: 1.4; text-align: center; white-space: normal; }
+body[data-role="ict"] .ua-table .ua-edit { color: #275e93; background: #eaf3ff; border: 1px solid #c9def5; }
+body[data-role="ict"] .ua-table .ua-edit:hover { background: #dcecff; border-color: #93b7df; }
+body[data-role="ict"] .ua-table .ua-password { color: #876020; background: #fff7e9; border: 1px solid #ebd8b2; }
+body[data-role="ict"] .ua-table .ua-password:hover { background: #fff0d4; border-color: #ccaa6d; }
+.ua-table .ua-restricted { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #7b8b9a; }
+.ua-table .ua-restricted .icon { width: 15px; height: 15px; }
+.ua-directory .ua-pagination { padding: 17px 24px; background: #fbfcfe; border-top: 1px solid #e4ecf2; font-size: 12px; }
+.ua-pagination > div { display: flex; gap: 8px; flex-wrap: wrap; }
+.ua-table .ua-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 38px 20px; text-align: center; color: #62798e; }
+.ua-table .ua-empty > .icon { width: 30px; height: 30px; color: #89a2b6; margin-bottom: 4px; }
+.ua-table .ua-empty strong { color: #3c5870; font-size: 15px; }
+body[data-role="ict"] .ua-form-card { max-width: 1000px; border-radius: 15px; overflow: hidden; }
+body[data-role="ict"] .ua-form-card > .card-header { background: linear-gradient(115deg,#f0f8f6,#fff); padding: 25px 30px; }
+body[data-role="ict"] .ua-form-card > .card-header h3 { color: #214859; font-size: 19px; }
+body[data-role="ict"] .ua-form-card .admin-form { padding: 26px 30px 0; }
+body[data-role="ict"] .ua-form-card .admin-form-fields { gap: 23px; }
+body[data-role="ict"] .ua-form-card .admin-form-field > label { color: #29465f; font-size: 13px; font-weight: 650; }
+body[data-role="ict"] .ua-form-card :is(.text-input,.select-input) { min-height: 46px; border-radius: 9px; background: #fcfdff; font-size: 14px; border-color: #cad9e6; }
+body[data-role="ict"] .ua-form-card .admin-field-help { font-size: 12px; line-height: 1.65; }
+body[data-role="ict"] .ua-form-card .is-checkbox { display: block; align-self: start; padding-top: 27px; }
+body[data-role="ict"] .ua-form-card .admin-form-actions { margin-top: 27px; padding: 22px 0; }
+body[data-role="ict"] .ua-form-card .admin-form-actions .button { min-height: 44px; border-radius: 9px; padding: 11px 20px; }
+body[data-role="ict"] .ua-password-form .admin-form-fields { grid-template-columns: minmax(0,1fr); }
+@media (max-width: 650px) {
+  .ua-directory .ua-toolbar { padding: 18px; }
+  .ua-directory .ua-search { flex-basis: 100%; }
+  body[data-role="ict"] .ua-directory .ua-toolbar > .button { flex: 1; justify-content: center; }
+  body[data-role="ict"] .ua-form-card > .card-header { padding: 21px 18px; }
+  body[data-role="ict"] .ua-form-card .admin-form { padding: 22px 18px 0; }
+  body[data-role="ict"] .ua-form-card .is-checkbox { padding-top: 0; }
+  .ua-directory .ua-pagination { padding: 17px 18px; }
+}

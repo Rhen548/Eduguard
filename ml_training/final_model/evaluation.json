@@ -1,0 +1,568 @@
+{
+  "dataset": "OULAD",
+  "evaluated_at_pht": "2026-11-13T21:33:49.468188+08:00",
+  "selection": {
+    "frozen_at_pht": "2026-11-13T21:33:47.720460+08:00",
+    "rule": "Highest mean development-only grouped CV average precision among compatible persisted submission-only runs; first run in ID order breaks exact ties.",
+    "candidate": {
+      "run_id": "20261113_211916_705867_e49d42",
+      "model": "histgb",
+      "mean_cv_average_precision": 0.7625224935583614,
+      "cv_ap_std": 0.0070485395374073,
+      "config": {
+        "model": "histgb",
+        "features": "submission-only",
+        "trees": 150,
+        "max_iter": 150,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7,
+        "max_depth": 6,
+        "min_samples_leaf": 60,
+        "evaluate_benchmark": false
+      },
+      "threshold": 0.4600246696484833,
+      "artifact_sha256": "42b9ed01a1318b172fafeaac5755955a4a30af87fcb15516897beb7caeea608c"
+    },
+    "all_compatible_runs": [
+      {
+        "run_id": "20261113_201902_995777_158b7c",
+        "model": "histgb",
+        "mean_cv_average_precision": 0.7620519015768151,
+        "cv_ap_std": 0.0058988546729361,
+        "config": {
+          "model": "compare",
+          "features": "submission-only",
+          "trees": 150,
+          "max_iter": 150,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 7,
+          "max_depth": 6,
+          "min_samples_leaf": 40,
+          "evaluate_benchmark": true
+        },
+        "threshold": 0.4590603657413041,
+        "artifact_sha256": "d2def934d2381cdc7b65c9386441019a3414cd4b3df2243a8173f78605d23f49"
+      },
+      {
+        "run_id": "20261113_202114_062273_087787",
+        "model": "histgb",
+        "mean_cv_average_precision": 0.7608371458062665,
+        "cv_ap_std": 0.005963007536063,
+        "config": {
+          "model": "histgb",
+          "features": "submission-only",
+          "trees": 150,
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 7,
+          "max_depth": 6,
+          "min_samples_leaf": 40,
+          "evaluate_benchmark": true
+        },
+        "threshold": 0.46106499448059723,
+        "artifact_sha256": "0f5068d7517f1a12197f84dd2732d83342518598e12ae34250001d51ccffc9ad"
+      },
+      {
+        "run_id": "20261113_202150_974324_2107a5",
+        "model": "logistic",
+        "mean_cv_average_precision": 0.7366334475280846,
+        "cv_ap_std": 0.0036728265741232,
+        "config": {
+          "model": "logistic",
+          "features": "submission-only",
+          "trees": 150,
+          "max_iter": 150,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 7,
+          "max_depth": 6,
+          "min_samples_leaf": 40,
+          "evaluate_benchmark": false
+        },
+        "threshold": 0.44703483439185715,
+        "artifact_sha256": "1f9f1fa32db5d90f748a24306c3f5b40a95906440f8b6401816e9bd142b0fc0c"
+      },
+      {
+        "run_id": "20261113_210138_843147_cf821d",
+        "model": "histgb",
+        "mean_cv_average_precision": 0.7620519015768151,
+        "cv_ap_std": 0.0058988546729361,
+        "config": {
+          "model": "compare",
+          "features": "submission-only",
+          "trees": 150,
+          "max_iter": 150,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 7,
+          "max_depth": 6,
+          "min_samples_leaf": 40,
+          "evaluate_benchmark": true
+        },
+        "threshold": 0.4590603657413041,
+        "artifact_sha256": "d2def934d2381cdc7b65c9386441019a3414cd4b3df2243a8173f78605d23f49"
+      },
+      {
+        "run_id": "20261113_211335_886038_7e5bd0",
+        "model": "histgb",
+        "mean_cv_average_precision": 0.7618654868839806,
+        "cv_ap_std": 0.0059923457897928,
+        "config": {
+          "model": "histgb",
+          "features": "submission-only",
+          "trees": 150,
+          "max_iter": 150,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 7,
+          "max_depth": 6,
+          "min_samples_leaf": 40,
+          "evaluate_benchmark": false
+        },
+        "threshold": 0.38654742520745244,
+        "artifact_sha256": "56e0860591efe4894d53879862466e46415cde951c302b1cb3f694b191224acb"
+      },
+      {
+        "run_id": "20261113_211916_705867_e49d42",
+        "model": "histgb",
+        "mean_cv_average_precision": 0.7625224935583614,
+        "cv_ap_std": 0.0070485395374073,
+        "config": {
+          "model": "histgb",
+          "features": "submission-only",
+          "trees": 150,
+          "max_iter": 150,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 7,
+          "max_depth": 6,
+          "min_samples_leaf": 60,
+          "evaluate_benchmark": false
+        },
+        "threshold": 0.4600246696484833,
+        "artifact_sha256": "42b9ed01a1318b172fafeaac5755955a4a30af87fcb15516897beb7caeea608c"
+      }
+    ],
+    "benchmark_used_for_selection": false,
+    "retrained": false,
+    "note": "Small CV differences lie within fold variation; no significant superiority is claimed."
+  },
+  "source": {
+    "dataset": "Open University Learning Analytics Dataset (OULAD)",
+    "source_page": "https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset",
+    "download_url": "https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip",
+    "license": "CC BY 4.0",
+    "citation": "Kuzilek, J., Hlosta, M., and Zdrahal, Z. (2015). Open University Learning Analytics dataset. UCI Machine Learning Repository. DOI:10.24432/C5KK69.",
+    "paper": "https://doi.org/10.1038/sdata.2017.171",
+    "downloaded_at_utc": "2026-11-13T11:34:11.376878+00:00",
+    "zip_sha256": "f2ed1902616c1fe8d2824d872c0b7d2d72be435bf0124d077044fe4be2c6d3e4",
+    "file_sha256": {
+      "OULAD.names": "e497bc5232f385ece30a7e964b0339bd9b74ba9b9083508b66628fed9dc23ebe",
+      "assessments.csv": "9ce92381e4a0ac457f8e251b2eb2c179ed51e023ab30d1d671a0268bd62316ba",
+      "courses.csv": "4f16eee7454b15e109b0a21a0e43be820e6846ed6f9301bb7feb5ab5ad737a75",
+      "studentAssessment.csv": "b1839e17618a5de36b6d189a242d3123f7939a56c8c9ccef0c17b9199c614a6b",
+      "studentInfo.csv": "815fbc3e2de29f79900bc63f0345a35db62c9146afaa1d86e7107b8b3beffc60",
+      "studentRegistration.csv": "bbc87a0de1fe2a9ec6decce1ca6c1a02cf17b54ad3bdcc673fc6413b41c61d47"
+    },
+    "notes": [
+      "Downloaded directly from UCI; checksums record these downloaded bytes, not an independent published checksum.",
+      "UK university online courses, not Philippine K-12 or QR attendance records."
+    ]
+  },
+  "data_audit": {
+    "source_registrations": 32593,
+    "active_at_cutoff": 26506,
+    "excluded_not_active_at_cutoff": 6087,
+    "excluded_no_nonbanked_assessments_due": 2784,
+    "eligible_registrations": 23722,
+    "eligible_distinct_students": 21653,
+    "eligible_no_observed_submissions": 1697,
+    "eligible_missing_mean_score": 1704,
+    "cutoff_day": 56
+  },
+  "development_rows": 7775,
+  "threshold_selection_rows": 2592,
+  "benchmark_rows": 7430,
+  "student_overlap": 0,
+  "metrics": [
+    {
+      "partition": "validation_threshold_selection",
+      "model": "histgb",
+      "threshold_type": "frozen_validation_F1",
+      "threshold": 0.4600246696484833,
+      "accuracy": 0.7276234567901234,
+      "balanced_accuracy": 0.7154258808572131,
+      "precision": 0.672869735553379,
+      "recall": 0.6487252124645893,
+      "f1": 0.6605769230769231,
+      "roc_auc": 0.7801043089179998,
+      "average_precision": 0.7565225997964676,
+      "alert_rate": 0.3939043209876543,
+      "true_positive": 687,
+      "false_positive": 334,
+      "false_negative": 372,
+      "true_negative": 1199,
+      "confusion_matrix": [
+        [
+          1199,
+          334
+        ],
+        [
+          372,
+          687
+        ]
+      ]
+    },
+    {
+      "partition": "validation_threshold_selection",
+      "model": "histgb",
+      "threshold_type": "reference_0.5",
+      "threshold": 0.5,
+      "accuracy": 0.7299382716049383,
+      "balanced_accuracy": 0.7141711432525977,
+      "precision": 0.6848609680741503,
+      "recall": 0.6279508970727101,
+      "f1": 0.6551724137931034,
+      "roc_auc": 0.7801043089179998,
+      "average_precision": 0.7565225997964676,
+      "alert_rate": 0.3746141975308642,
+      "true_positive": 665,
+      "false_positive": 306,
+      "false_negative": 394,
+      "true_negative": 1227,
+      "confusion_matrix": [
+        [
+          1227,
+          306
+        ],
+        [
+          394,
+          665
+        ]
+      ]
+    },
+    {
+      "partition": "validation_threshold_selection",
+      "model": "Dummy baseline",
+      "threshold_type": "baseline_0.5",
+      "threshold": 0.5,
+      "accuracy": 0.5914351851851852,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.4085648148148148,
+      "alert_rate": 0.0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 1059,
+      "true_negative": 1533,
+      "confusion_matrix": [
+        [
+          1533,
+          0
+        ],
+        [
+          1059,
+          0
+        ]
+      ]
+    },
+    {
+      "partition": "reused_2014J_benchmark",
+      "model": "histgb",
+      "threshold_type": "frozen_validation_F1",
+      "threshold": 0.4600246696484833,
+      "accuracy": 0.7059219380888291,
+      "balanced_accuracy": 0.6896338228315644,
+      "precision": 0.5963938973647711,
+      "recall": 0.6275082086829624,
+      "f1": 0.6115555555555555,
+      "roc_auc": 0.7332359907750596,
+      "average_precision": 0.6667305582935437,
+      "alert_rate": 0.3881561238223419,
+      "true_positive": 1720,
+      "false_positive": 1164,
+      "false_negative": 1021,
+      "true_negative": 3525,
+      "confusion_matrix": [
+        [
+          3525,
+          1164
+        ],
+        [
+          1021,
+          1720
+        ]
+      ]
+    },
+    {
+      "partition": "reused_2014J_benchmark",
+      "model": "histgb",
+      "threshold_type": "reference_0.5",
+      "threshold": 0.5,
+      "accuracy": 0.7086137281292059,
+      "balanced_accuracy": 0.6851733846725657,
+      "precision": 0.6070631970260223,
+      "recall": 0.5957679678949288,
+      "f1": 0.6013625483336402,
+      "roc_auc": 0.7332359907750596,
+      "average_precision": 0.6667305582935437,
+      "alert_rate": 0.3620457604306864,
+      "true_positive": 1633,
+      "false_positive": 1057,
+      "false_negative": 1108,
+      "true_negative": 3632,
+      "confusion_matrix": [
+        [
+          3632,
+          1057
+        ],
+        [
+          1108,
+          1633
+        ]
+      ]
+    },
+    {
+      "partition": "reused_2014J_benchmark",
+      "model": "Dummy baseline",
+      "threshold_type": "baseline_0.5",
+      "threshold": 0.5,
+      "accuracy": 0.6310901749663527,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.3689098250336474,
+      "alert_rate": 0.0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 2741,
+      "true_negative": 4689,
+      "confusion_matrix": [
+        [
+          4689,
+          0
+        ],
+        [
+          2741,
+          0
+        ]
+      ]
+    }
+  ],
+  "module_metrics": [
+    {
+      "module": "AAA",
+      "registrations": 314,
+      "seen_in_development": true,
+      "accuracy": 0.6560509554140127,
+      "balanced_accuracy": 0.6596045197740112,
+      "precision": 0.3880597014925373,
+      "recall": 0.6666666666666666,
+      "f1": 0.49056603773584906,
+      "roc_auc": 0.6469741416775315,
+      "average_precision": 0.4360469484798547,
+      "alert_rate": 0.4267515923566879,
+      "true_positive": 52,
+      "false_positive": 82,
+      "false_negative": 26,
+      "true_negative": 154,
+      "confusion_matrix": [
+        [
+          154,
+          82
+        ],
+        [
+          26,
+          52
+        ]
+      ]
+    },
+    {
+      "module": "BBB",
+      "registrations": 1711,
+      "seen_in_development": true,
+      "accuracy": 0.7732320280537697,
+      "balanced_accuracy": 0.6957170386975204,
+      "precision": 0.7810650887573964,
+      "recall": 0.45674740484429066,
+      "f1": 0.5764192139737991,
+      "roc_auc": 0.6896128110140272,
+      "average_precision": 0.639816840328185,
+      "alert_rate": 0.19754529514903565,
+      "true_positive": 264,
+      "false_positive": 74,
+      "false_negative": 314,
+      "true_negative": 1059,
+      "confusion_matrix": [
+        [
+          1059,
+          74
+        ],
+        [
+          314,
+          264
+        ]
+      ]
+    },
+    {
+      "module": "CCC",
+      "registrations": 1481,
+      "seen_in_development": false,
+      "accuracy": 0.5658338960162053,
+      "balanced_accuracy": 0.6010775059113428,
+      "precision": 0.5078060805258833,
+      "recall": 0.9335347432024169,
+      "f1": 0.6577967003725386,
+      "roc_auc": 0.6848848533138564,
+      "average_precision": 0.6174341268485395,
+      "alert_rate": 0.8217420661715057,
+      "true_positive": 618,
+      "false_positive": 599,
+      "false_negative": 44,
+      "true_negative": 220,
+      "confusion_matrix": [
+        [
+          220,
+          599
+        ],
+        [
+          44,
+          618
+        ]
+      ]
+    },
+    {
+      "module": "DDD",
+      "registrations": 1291,
+      "seen_in_development": true,
+      "accuracy": 0.6870642912470952,
+      "balanced_accuracy": 0.6649479706070918,
+      "precision": 0.6559633027522935,
+      "recall": 0.5296296296296297,
+      "f1": 0.5860655737704918,
+      "roc_auc": 0.7171031217635746,
+      "average_precision": 0.6907247606378273,
+      "alert_rate": 0.337722695584818,
+      "true_positive": 286,
+      "false_positive": 150,
+      "false_negative": 254,
+      "true_negative": 601,
+      "confusion_matrix": [
+        [
+          601,
+          150
+        ],
+        [
+          254,
+          286
+        ]
+      ]
+    },
+    {
+      "module": "EEE",
+      "registrations": 959,
+      "seen_in_development": true,
+      "accuracy": 0.7778936392075079,
+      "balanced_accuracy": 0.6737928007023705,
+      "precision": 0.7345679012345679,
+      "recall": 0.4117647058823529,
+      "f1": 0.5277161862527716,
+      "roc_auc": 0.751965088054537,
+      "average_precision": 0.6244883292987764,
+      "alert_rate": 0.1689259645464025,
+      "true_positive": 119,
+      "false_positive": 43,
+      "false_negative": 170,
+      "true_negative": 627,
+      "confusion_matrix": [
+        [
+          627,
+          43
+        ],
+        [
+          170,
+          119
+        ]
+      ]
+    },
+    {
+      "module": "FFF",
+      "registrations": 1674,
+      "seen_in_development": true,
+      "accuracy": 0.7437275985663082,
+      "balanced_accuracy": 0.7207070707070707,
+      "precision": 0.6381909547738693,
+      "recall": 0.6414141414141414,
+      "f1": 0.6397984886649875,
+      "roc_auc": 0.7821689113355781,
+      "average_precision": 0.7271709125191361,
+      "alert_rate": 0.35663082437275984,
+      "true_positive": 381,
+      "false_positive": 216,
+      "false_negative": 213,
+      "true_negative": 864,
+      "confusion_matrix": [
+        [
+          864,
+          216
+        ],
+        [
+          213,
+          381
+        ]
+      ]
+    }
+  ],
+  "outcome_metrics": [
+    {
+      "actual_outcome": "Pass",
+      "registrations": 3704,
+      "flagged": 954,
+      "flag_rate": 0.2575593952483801
+    },
+    {
+      "actual_outcome": "Distinction",
+      "registrations": 985,
+      "flagged": 210,
+      "flag_rate": 0.2131979695431472
+    },
+    {
+      "actual_outcome": "Fail",
+      "registrations": 1567,
+      "flagged": 939,
+      "flag_rate": 0.599234205488194
+    },
+    {
+      "actual_outcome": "Withdrawn",
+      "registrations": 1174,
+      "flagged": 781,
+      "flag_rate": 0.6652470187393527
+    }
+  ],
+  "prediction_checks": {
+    "benchmark_vectors_validated": 7430,
+    "sample_scorer_parity_rows": 13,
+    "invalid_cases_rejected": 10,
+    "no_assessments_unscored": true,
+    "valid_no_submissions_scored_without_zero_grades": true,
+    "default_v2_scorer_preserved": true,
+    "export_pipeline_parity_rows": 7430
+  },
+  "benchmark_status": "Previously inspected OULAD cohort; reused, not fresh independent validation.",
+  "training_phase": "closed for this defined research experiment; no new fitting during final evaluation",
+  "technical_package_status": "frozen research model and offline scoring contract verified",
+  "integration_status": "NOT INTEGRATED",
+  "school_validation_claim": false,
+  "next_phase": "Review/backend feature mapping, research-output presentation and integration testing, if separately authorized.",
+  "limitations": [
+    "UK university online-course outcomes, not DepEd grades.",
+    "Fail and Withdrawn are distinct original outcomes; neither is a school diagnosis.",
+    "Validation is used for threshold selection; benchmark has been reused.",
+    "No significant superiority is claimed for tiny CV differences.",
+    "Metrics are per registration and can be correlated within students.",
+    "Model scores are uncalibrated; no automatic school actions.",
+    "Moderate recall/precision and substantial false alerts/misses remain.",
+    "Backend aggregation is not implemented; no web feature or database change."
+  ]
+}

@@ -1,0 +1,9 @@
+{% extends "eduguard/base.html" %}
+{% block content %}
+<div class="surface-card table-card{% if role == 'ict' %} ict-audit{% endif %}"><div class="card-header"><div><h3>Recorded changes</h3><p>{{ activity_page.paginator.count }} administrator action{{ activity_page.paginator.count|pluralize }} recorded.</p></div></div>
+<div class="table-overflow" tabindex="0" role="region" aria-label="Administrator activity"><table class="data-table{% if role == 'ict' %} ict-audit-table{% endif %}"><caption class="admin-sr-only">Administrator activity</caption><thead><tr><th scope="col">WHEN</th><th scope="col">ADMINISTRATOR</th><th scope="col">RECORD</th><th scope="col">ACTION</th></tr></thead><tbody>
+{% if role == 'ict' %}{% include 'eduguard/includes/ict_activity_rows.html' %}{% else %}
+{% for entry in activity_page %}<tr><td>{{ entry.action_time|date:'M d, Y g:i A' }}</td><td>{{ entry.user }}</td><td>{{ entry.object_repr }}</td><td>{{ entry.get_change_message }}</td></tr>{% empty %}<tr><td class="admin-empty-cell" colspan="4">No actions recorded yet. Changes to accounts and school setup will appear here.</td></tr>{% endfor %}
+{% endif %}</tbody></table></div>
+<div class="table-bottom"><span>Page {{ activity_page.number }} of {{ activity_page.paginator.num_pages }}</span><span>{% if activity_page.has_previous %}<a class="button button-light" href="?page={{ activity_page.previous_page_number }}">Previous</a>{% endif %}{% if activity_page.has_next %}<a class="button button-light" href="?page={{ activity_page.next_page_number }}">Next</a>{% endif %}</span></div></div>
+{% endblock %}

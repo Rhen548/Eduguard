@@ -1,8 +1,8 @@
 {% extends "eduguard/base.html" %}
 
 {% block heading_actions %}
-  {% if role == "admin" %}
-    <a class="button button-primary" href="{% url 'admin:prototype_student_add' %}">
+  {% if role == 'ict' %}
+    <a class="button button-primary" href="{% url 'academic:school_setup_add' 'students' %}">
       <svg class="icon"><use href="#i-plus"></use></svg>
       Add student
     </a>
@@ -62,13 +62,13 @@
       <table class="data-table" id="studentTable">
         <thead>
           <tr>
-            <th>STUDENT</th>
-            <th>LRN</th>
-            <th>CLASS / SECTION</th>
-            <th>AVERAGE GRADE</th>
-            <th>ATTENDANCE</th>
-            <th>RISK LEVEL</th>
-            <th>DETAILS</th>
+            <th scope="col">STUDENT</th>
+            <th scope="col">LRN</th>
+            <th scope="col">CLASS / SECTION</th>
+            <th scope="col">AVERAGE GRADE</th>
+            <th scope="col">ATTENDANCE</th>
+            <th scope="col">RISK LEVEL</th>
+            <th scope="col">DETAILS</th>
           </tr>
         </thead>
         <tbody>
@@ -110,7 +110,7 @@
 
     <div class="table-bottom">
       Showing <strong data-visible-count="studentTable">{{ student_records|length }}</strong> student records
-      <span>Grades, attendance, and risk assessments are not connected yet.</span>
+      
     </div>
   </div>
 

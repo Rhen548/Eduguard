@@ -1,0 +1,33 @@
+<div class="notification-monitor">
+  {% for message in messages %}<p class="nm-notice" role="status">{{ message }}</p>{% endfor %}
+  <section class="nm-service" aria-labelledby="nm-service-title">
+    <div class="nm-service-identity"><span class="nm-service-icon" aria-hidden="true"><svg class="icon"><use href="#i-file"></use></svg></span><div><h2 id="nm-service-title">Email service</h2><p>{{ email_config.provider }} <span class="nm-separator" aria-hidden="true">/</span> <span class="nm-service-state">{% if email_config.configured %}SMTP settings present{% else %}SMTP configuration incomplete{% endif %}</span></p></div></div>
+    <div class="nm-allowance"><span>Gate email attempts today</span><p><strong>{{ gate_email_reserved }}</strong><span> / {{ gate_email_limit }}</span></p><small>Gate allowance only; account emails also use provider credits.</small></div>
+  </section>
+
+  <section class="surface-card nm-panel" aria-labelledby="nm-email-title">
+    <div class="nm-panel-heading"><span class="nm-section-icon" aria-hidden="true"><svg class="icon"><use href="#i-file"></use></svg></span><div><h2 id="nm-email-title">Gate email history</h2><p>Kindergarten entry and exit notifications</p></div></div>
+    <div class="table-overflow" tabindex="0" role="region" aria-label="Gate email delivery history"><table class="data-table nm-table"><thead><tr><th scope="col">Reference / time</th><th scope="col">Event</th><th scope="col">Recipient</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead><tbody>
+    {% for item in gate_emails %}<tr><td><strong class="nm-reference">GE-{{ item.pk }}</strong><small>{{ item.created_at|date:'M d, Y' }}<br>{{ item.created_at|date:'g:i A' }} PHT</small></td><td>{{ item.get_kind_display }}</td><td class="nm-recipient">{{ item.masked_recipient }}</td><td><span class="nm-status nm-state-{{ item.status|lower }}">{{ item.get_status_display }}</span></td><td>{% if item.error_code %}<span class="nm-error-code">{{ item.error_code }}</span>{% else %}<span class="nm-muted">No error recorded</span>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="5"><div class="nm-empty"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><strong>No gate email records</strong><span>Email results will appear here after an authorized gate scan.</span></div></td></tr>{% endfor %}
+    </tbody></table></div>
+    <p class="nm-panel-note">Email server acceptance does not confirm inbox delivery or reading. Unconfirmed attempts are not automatically resent.</p>
+  </section>
+
+  <section class="surface-card nm-panel" aria-labelledby="nm-sms-title">
+    <div class="nm-panel-heading"><span class="nm-section-icon nm-section-sms" aria-hidden="true"><svg class="icon"><use href="#i-clipboard"></use></svg></span><div><h2 id="nm-sms-title">SMS message history</h2><p>Saved message results and delivery attempts</p></div></div>
+    <div class="table-overflow" tabindex="0" role="region" aria-label="SMS delivery history"><table class="data-table nm-table"><thead><tr><th scope="col">Reference / time</th><th scope="col">Event / recipient</th><th scope="col">Status</th><th scope="col">Attempts</th><th scope="col">Action</th></tr></thead><tbody>
+    {% for item in notifications %}<tr>
+      <td><strong class="nm-reference">SMS-{{ item.pk }}</strong><small>{{ item.created_at|date:'M d, Y' }}<br>{{ item.created_at|date:'g:i A' }} PHT</small></td>
+      <td>{{ item.get_kind_display }}<small>{% if item.is_test %}Authorized test number{% else %}Guardian contact{% endif %} &middot; ***{{ item.recipient|slice:'-4:' }}</small></td>
+      <td><span class="nm-status nm-state-{{ item.status|lower }}">{% if item.provider_status == 'Delivered' %}Delivery report received{% elif item.provider_status == 'PhoneAccepted' %}Accepted by phone{% elif item.kind == 'EARLY_WARNING' and item.status == 'SKIPPED' and item.error_code %}Not sent{% elif item.status == 'WAITING' and sms_config.ready %}Ready to send{% else %}{{ item.get_status_display }}{% endif %}</span>{% if item.error_code %}<small class="nm-error-code">{{ item.error_code }}</small>{% endif %}</td>
+      <td class="nm-attempts">{{ item.attempts }}</td>
+      <td><form method="post" action="{% url 'academic:sms_notification_action' item.pk %}" data-ew-submit>{% csrf_token %}
+        {% if item.status == 'WAITING' or item.status == 'READY' %}<button class="button button-light" name="action" value="send" data-ew-confirm="Send this SMS to its authorized recipient?"{% if not sms_config.ready %} disabled aria-disabled="true" title="Connect an SMS gateway before sending."{% endif %}>{% if sms_config.ready %}Send SMS{% else %}Send when configured{% endif %}</button>
+        {% elif item.provider_id %}<button class="button button-light" name="action" value="refresh"{% if not sms_config.ready %} disabled aria-disabled="true" title="Connect an SMS gateway before checking delivery."{% endif %}>Check provider status</button>
+        {% elif item.provider_status == 'PhoneAccepted' %}<span class="nm-muted">Confirm on receiving phone</span>{% elif item.kind == 'EARLY_WARNING' and item.status == 'SKIPPED' %}<span class="nm-muted">Review academic alert</span>{% else %}<span class="nm-muted">Review provider before retry</span>{% endif %}
+      </form></td>
+    </tr>{% empty %}<tr><td colspan="5"><div class="nm-empty"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg><strong>No SMS records</strong><span>Saved SMS notifications will appear here.</span></div></td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+</div>

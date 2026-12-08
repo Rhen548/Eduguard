@@ -1,6 +1,6 @@
-"""All records below are FICTIONAL examples for visual prototyping only.
+"""Fictional examples retained for explicitly labeled preview screens.
 
-Replace this module with database-driven selectors/services during the actual build.
+Connected school workflows read their actual records from the database.
 """
 
 STUDENTS = [
@@ -29,32 +29,8 @@ ATTENDANCE = [
     {"id": "EDG-1012", "name": "Jacob Bautista", "initials": "JB", "grade": "10", "section": "Mabini", "time_in": "—", "time_out": "—", "status": "Absent"},
 ]
 
-GRADEBOOK = [
-    {"name": "Alyssa Reyes", "initials": "AR", "id": "EDG-1001", "ww": 93, "pt": 91, "qa": 92, "final": 92, "remarks": "Passed"},
-    {"name": "Miguel Santos", "initials": "MS", "id": "EDG-1002", "ww": 79, "pt": 76, "qa": 81, "final": 78, "remarks": "Passed"},
-    {"name": "Sofia Mendoza", "initials": "SM", "id": "EDG-1003", "ww": 96, "pt": 94, "qa": 95, "final": 95, "remarks": "Passed"},
-    {"name": "Liam Cruz", "initials": "LC", "id": "EDG-1004", "ww": 73, "pt": 69, "qa": 71, "final": 71, "remarks": "Needs attention"},
-    {"name": "Isabella Garcia", "initials": "IG", "id": "EDG-1005", "ww": 88, "pt": 91, "qa": 86, "final": 89, "remarks": "Passed"},
-    {"name": "Noah Dela Cruz", "initials": "ND", "id": "EDG-1006", "ww": 75, "pt": 72, "qa": 71, "final": 73, "remarks": "Needs attention"},
-    {"name": "Chloe Ramos", "initials": "CR", "id": "EDG-1007", "ww": 89, "pt": 86, "qa": 86, "final": 87, "remarks": "Passed"},
-    {"name": "Jacob Bautista", "initials": "JB", "id": "EDG-1012", "ww": 71, "pt": 68, "qa": 66, "final": 69, "remarks": "Needs attention"},
-]
 
-LESSON_PLANS = [
-    {"title": "Introduction to Linear Equations", "subject": "Mathematics 8", "teacher": "Maria Villanueva", "week": "Week 7", "submitted": "Oct 12, 2026", "status": "Approved"},
-    {"title": "Chemical Reactions", "subject": "Science 9", "teacher": "Daniel Torres", "week": "Week 7", "submitted": "Oct 11, 2026", "status": "For Review"},
-    {"title": "Florante at Laura", "subject": "Filipino 8", "teacher": "Rachel Dizon", "week": "Week 7", "submitted": "Oct 10, 2026", "status": "Approved"},
-    {"title": "Philippine Geography", "subject": "Araling Panlipunan 7", "teacher": "Maria Villanueva", "week": "Week 7", "submitted": "—", "status": "Missing"},
-    {"title": "Web Development Basics", "subject": "TLE 10", "teacher": "Erwin Lopez", "week": "Week 7", "submitted": "Oct 12, 2026", "status": "For Review"},
-    {"title": "Subject-Verb Agreement", "subject": "English 7", "teacher": "Rachel Dizon", "week": "Week 7", "submitted": "Oct 09, 2026", "status": "Approved"},
-]
 
-REQUIREMENTS = [
-    {"title": "Linear Equations Activity", "subject": "Mathematics 8", "type": "Assignment", "due": "Oct 16, 2026", "submitted": 31, "total": 35, "progress": 89, "status": "Open"},
-    {"title": "Science Lab Report", "subject": "Science 9", "type": "Project", "due": "Oct 15, 2026", "submitted": 26, "total": 34, "progress": 76, "status": "Due soon"},
-    {"title": "Reading Reflection", "subject": "English 7", "type": "Assignment", "due": "Oct 09, 2026", "submitted": 28, "total": 36, "progress": 78, "status": "Closed"},
-    {"title": "Mapping the Philippines", "subject": "Araling Panlipunan 7", "type": "Activity", "due": "Oct 18, 2026", "submitted": 19, "total": 35, "progress": 54, "status": "Open"},
-]
 
 WARNINGS = [
     {"id": "EDG-1012", "name": "Jacob Bautista", "initials": "JB", "grade": "10 - Mabini", "risk": "High", "average": 69, "attendance": 70, "reason": "Low grade average and frequent absences", "action": "Refer for guidance review"},

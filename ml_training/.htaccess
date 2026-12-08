@@ -1,0 +1,2 @@
+# Model assets, datasets and the CLI worker are not public web endpoints.
+Require all denied

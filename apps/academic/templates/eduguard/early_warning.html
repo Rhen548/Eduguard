@@ -10,7 +10,7 @@
 
     <!-- Navigate to Intervention Management -->
     <a
-        href="{% url 'prototype:interventions' %}?role={{ role }}"
+        href="{% url 'academic:interventions' %}?role={{ role }}"
         class="button button-primary"
     >
         <svg class="icon">
@@ -29,6 +29,8 @@
 <!-- ===================================================== -->
 
 {% block content %}
+{% if role == 'teacher' %}<p><a class="button button-light" href="{% url 'academic:early_warning_preparation' %}">Check model input readiness</a></p>{% endif %}
+
 
 
     <!-- ================================================= -->
@@ -326,7 +328,7 @@
 
                     <!-- Navigate to Intervention Management -->
                     <a
-                        href="{% url 'prototype:interventions' %}?role={{ role }}"
+                        href="{% url 'academic:interventions' %}?role={{ role }}"
                     >
                         Intervene →
                     </a>

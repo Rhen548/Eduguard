@@ -1,0 +1,60 @@
+.gr-workspace { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; min-width:0; }
+.gr-workspace > * { min-width:0; }
+.gr-card { padding:24px; }
+.gr-card h3 { margin:0 0 14px; }
+.gr-workspace p { font-size:14px; line-height:1.65; }
+.gr-note { padding:16px; background:#edf7f6; color:#245853; border-radius:10px; }
+.gr-help { font-size:13px!important; color:#526477; }
+.gr-field { margin:18px 0; }
+.gr-field label { display:block; font-weight:600; margin-bottom:8px; }
+.gr-field input,.gr-field select,.gr-field textarea { width:100%; min-height:44px; font-size:16px; }
+.gr-error { padding:12px; color:#912037; background:#fff1f2; border-radius:8px; margin:8px 0; }
+.gr-actions,.gr-weights { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:16px 0; }
+.gr-weights span { padding:10px; background:#eef4fa; border-radius:8px; }
+.gr-results { min-width:960px; }
+.gr-assessments { min-width:750px; }
+.gr-workspace td small { display:block; color:#526477; font-size:13px; margin-top:5px; }
+.gr-assessments input { width:100%; min-height:42px; min-width:100px; font-size:16px; }
+.gr-audit { border-top:1px solid #e2e8f0; padding:16px 0; overflow-wrap:anywhere; }
+.gr-audit p { white-space:pre-wrap; }
+.gr-assessments td { position:relative; }
+.gr-sr-only { position:absolute; left:0; top:0; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%); white-space:nowrap; border:0; }
+@media(max-width:600px) { .gr-card { padding:18px; } }
+
+.gr-field-checkbox { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-start; }
+.gr-field-checkbox input[type="checkbox"] { width:20px; height:20px; min-height:20px; flex:0 0 20px; margin:2px 0 0; padding:0; }
+.gr-field-checkbox label { flex:1 1 200px; margin:0; }
+.gr-field-checkbox .gr-error { flex-basis:100%; }
+
+/* Teacher forms only; no changes to other modules or Principal page styles. */
+.teacher-interface[data-page="grades"] .gr-card { border:1px solid #dce5ef; border-radius:14px; padding:26px; box-shadow:0 5px 24px #16314d06; }
+.teacher-interface[data-page="grades"] .gr-note { border:1px solid #dce7f2; background:#f1f6fc; color:#3d5878; line-height:1.75; padding:16px 18px; }
+.teacher-interface[data-page="grades"] .gr-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 24px; padding:12px 0; }
+.teacher-interface[data-page="grades"] .gr-form-grid .gr-field { min-width:0; margin:0; }
+.teacher-interface[data-page="grades"] .gr-form-grid .gr-field-title,
+.teacher-interface[data-page="grades"] .gr-form-grid .gr-field-assignment,
+.teacher-interface[data-page="grades"] .gr-form-grid .gr-field-student,
+.teacher-interface[data-page="grades"] .gr-form-grid .gr-field-reason,
+.teacher-interface[data-page="grades"] .gr-form-grid .gr-field-checkbox { grid-column:1/-1; }
+.teacher-interface[data-page="grades"] .gr-field label { font-size:14px; color:#2c4464; line-height:1.6; }
+.teacher-interface[data-page="grades"] .gr-field input:not([type="checkbox"]),
+.teacher-interface[data-page="grades"] .gr-field select,
+.teacher-interface[data-page="grades"] .gr-field textarea { border:1px solid #c6d5e7; border-radius:9px; background:#fff; padding:11px 13px; min-height:46px; font-size:15px; color:#1c3554; }
+.teacher-interface[data-page="grades"] .gr-field input:focus-visible,
+.teacher-interface[data-page="grades"] .gr-field select:focus-visible,
+.teacher-interface[data-page="grades"] .gr-field textarea:focus-visible { outline:3px solid #c5ddff; outline-offset:1px; border-color:#4b83d6; }
+.teacher-interface[data-page="grades"] .gr-field p { font-size:13px; color:#526983; margin:8px 0 0; }
+.teacher-interface[data-page="grades"] .gr-actions { padding-top:18px; margin-top:20px; border-top:1px solid #e6edf5; }
+.teacher-interface[data-page="grades"] .gr-assessments { min-width:720px; }
+.teacher-interface[data-page="grades"] .gr-assessments th { background:#eff4fb; color:#2d4667; font-size:13px; }
+.teacher-interface[data-page="grades"] .gr-assessments td { padding:16px; border-bottom:1px solid #e5edf5; vertical-align:top; }
+.teacher-interface[data-page="grades"] .gr-assessments [data-submission-cell] { display:grid; gap:7px; max-width:290px; }
+.teacher-interface[data-page="grades"] .gr-assessments label { display:block; font-size:13px; font-weight:600; color:#3c5471; }
+.teacher-interface[data-page="grades"] .gr-assessments input,
+.teacher-interface[data-page="grades"] .gr-assessments select { border:1px solid #c4d4e8; border-radius:8px; font-size:14px; padding:10px; width:100%; min-height:42px; }
+.teacher-interface[data-page="grades"] [hidden] { display:none!important; }
+@media(max-width:640px) { .teacher-interface[data-page="grades"] .gr-card { padding:18px; } .teacher-interface[data-page="grades"] .gr-form-grid { grid-template-columns:minmax(0,1fr); gap:18px; } }
+
+.teacher-interface[data-page="grades"] .page-heading { margin-bottom:18px; }
+.teacher-interface[data-page="grades"] .page-heading .eyebrow,
+.teacher-interface[data-page="grades"] .demo-banner { display:none; }

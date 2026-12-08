@@ -1,0 +1,10 @@
+/* Operational copy and compact record metadata across signed-in workspaces. */
+.record-context-tag{display:inline-flex;align-items:center;vertical-align:middle;gap:5px;padding:3px 8px;border:1px solid #d4dee8;border-radius:6px;background:#f5f7fa;color:#52647a;font-size:11px;font-weight:600;line-height:1.5;white-space:nowrap}
+.summary-context{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.summary-context .record-context-tag{margin-left:auto}
+.interface-hint{color:#52647a;font-size:13px;line-height:1.6}
+.interface-details{margin-top:12px;color:#52647a;font-size:13px}
+.interface-details summary{cursor:pointer;font-weight:600}
+.interface-details p{margin:8px 0 0}
+.interface-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+@media(max-width:600px){.summary-context .record-context-tag{margin-left:0}.interface-actions .button{width:100%}}

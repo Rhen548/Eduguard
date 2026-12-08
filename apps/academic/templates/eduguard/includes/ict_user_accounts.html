@@ -1,0 +1,20 @@
+<section class="surface-card ua-directory" aria-label="School user accounts">
+  <form method="get" class="ua-toolbar">
+    <div class="ua-search"><label class="admin-sr-only" for="ua-search">Search accounts</label><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" id="ua-search" name="q" value="{{ search }}" placeholder="Search username, name, or email" autocomplete="off"></div>
+    <button type="submit" class="button button-primary ua-search-button">Search</button>
+    {% if search %}<a class="button button-light ua-clear" href="{% url 'academic:admin_accounts' %}">Clear</a>{% endif %}
+  </form>
+  <div class="table-overflow" tabindex="0" role="region" aria-label="User accounts"><table class="data-table ua-table"><caption class="admin-sr-only">School user accounts and access status</caption>
+    <colgroup><col class="ua-col-username"><col class="ua-col-name"><col class="ua-col-email"><col class="ua-col-role"><col class="ua-col-status"><col class="ua-col-actions"></colgroup>
+    <thead><tr><th scope="col">Username</th><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+    <tbody>{% for account,can_manage in account_rows %}<tr>
+      <td><strong class="ua-username">{{ account.username }}</strong>{% if account.pk == request.user.pk %}<span class="ua-you">You</span>{% endif %}</td>
+      <td><div class="ua-person"><span class="ua-avatar" aria-hidden="true">{{ account.first_name|default:account.username|slice:':1'|upper }}{{ account.last_name|slice:':1'|upper }}</span><span>{{ account.get_full_name|default:'—' }}</span></div></td>
+      <td class="ua-email">{{ account.email|default:'Not set' }}</td>
+      <td><span class="ua-role ua-role-{{ account.role|lower }}">{% if account.is_superuser %}Principal / Super Admin (protected){% else %}{{ account.get_role_display }}{% endif %}</span></td>
+      <td><span class="ua-status{% if not account.is_active %} is-inactive{% endif %}"><span aria-hidden="true"></span>{{ account.is_active|yesno:'Active,Inactive' }}</span></td>
+      <td>{% if can_manage %}<div class="ua-actions"><a class="button ua-edit" href="{% url 'academic:admin_account_edit' account.pk %}" aria-label="Edit account {{ account.username }}">Edit account</a><a class="button ua-password" href="{% url 'academic:admin_account_password' account.pk %}" aria-label="Set password for {{ account.username }}">Set password</a></div>{% else %}<span class="ua-restricted"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>Restricted account</span>{% endif %}</td>
+    </tr>{% empty %}<tr><td colspan="6"><div class="ua-empty"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg><strong>{% if search %}No matching accounts{% else %}No accounts found{% endif %}</strong>{% if search %}<span>Try another username, name, or email.</span>{% endif %}</div></td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="table-bottom ua-pagination"><span>Page <strong>{{ account_page.number }}</strong> of {{ account_page.paginator.num_pages }}</span><div>{% if account_page.has_previous %}<a class="button button-light" href="?q={{ search|urlencode }}&amp;page={{ account_page.previous_page_number }}">Previous</a>{% endif %}{% if account_page.has_next %}<a class="button button-light" href="?q={{ search|urlencode }}&amp;page={{ account_page.next_page_number }}">Next</a>{% endif %}</div></div>
+</section>

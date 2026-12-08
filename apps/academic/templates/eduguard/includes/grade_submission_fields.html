@@ -1,0 +1,17 @@
+<details class="gw-submission" data-submission-cell>
+  <summary>{{ score.get_submission_status_display }}</summary>
+  {% if can_encode %}
+  <label for="submission-status-{{ score.pk }}">Submission status</label>
+  <select id="submission-status-{{ score.pk }}" data-score="{{ score.pk }}" data-kind="submission_status" data-submission-status>{% for value,label in submission_statuses %}<option value="{{ value }}"{% if score.submission_status == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <label data-submission-date for="submission-date-{{ score.pk }}">Actual submission date
+    <input id="submission-date-{{ score.pk }}" data-score="{{ score.pk }}" data-kind="submitted_on" type="date" min="{{ assessment.assessment_date|date:'Y-m-d' }}" max="{{ submission_today|date:'Y-m-d' }}" value="{{ score.submitted_on|date:'Y-m-d' }}">
+  </label>
+  <label data-submission-asof for="submission-asof-{{ score.pk }}">Not submitted as of
+    <input id="submission-asof-{{ score.pk }}" data-score="{{ score.pk }}" data-kind="submission_as_of" type="date" min="{{ assessment.assessment_date|date:'Y-m-d' }}" max="{{ submission_today|date:'Y-m-d' }}" value="{{ score.submission_as_of|date:'Y-m-d' }}">
+  </label>
+  {% else %}
+  {% if score.submitted_on %}<small>Submitted: {{ score.submitted_on|date:'M d, Y' }}</small>{% endif %}
+  {% if score.submission_as_of %}<small>Confirmed not submitted as of {{ score.submission_as_of|date:'M d, Y' }}</small>{% endif %}
+  {% endif %}
+  {% if score.submission_recorded_at %}<small>Review recorded {{ score.submission_recorded_at|date:'M d, Y g:i A' }} PHT</small>{% endif %}
+</details>

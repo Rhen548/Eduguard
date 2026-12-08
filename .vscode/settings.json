@@ -1,0 +1,19 @@
+{
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    ".venv": true,
+    "ml_training/.venv": true,
+    "ml_training/.ipython": true,
+    "ml_training/.jupyter": true,
+    "ml_training/.mpl-cache": true,
+    "private_media/.maintenance": true
+  },
+  "search.exclude": {
+    ".venv": true,
+    "ml_training/.venv": true,
+    "private_media/.maintenance": true
+  },
+  "explorer.compactFolders": true,
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe"
+}

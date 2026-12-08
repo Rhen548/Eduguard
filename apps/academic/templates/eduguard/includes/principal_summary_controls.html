@@ -1,0 +1,5 @@
+{% if principal_summary %}
+<section class="surface-card principal-summary-controls" aria-label="Principal summary filters">
+<form method="get"><div><label for="{{ summary_filter.school_year.id_for_label }}">School year</label>{{ summary_filter.school_year }}{{ summary_filter.school_year.errors }}</div><div><label for="{{ summary_filter.date.id_for_label }}">{{ summary_filter.date.label }}</label>{{ summary_filter.date }}{{ summary_filter.date.errors }}</div><button type="submit" class="button button-primary">Load summary</button></form>
+{% if summary_valid %}<p class="admin-help summary-context"><span>{{ summary_scope }}</span>{% if demo_sections %}<span class="record-context-tag" data-record-context="test" title="Includes sample records for testing.">Test records included</span>{% endif %}</p>{% else %}<p class="admin-error" role="alert">Correct the filters before viewing or exporting totals.</p>{% endif %}
+</section>{% endif %}

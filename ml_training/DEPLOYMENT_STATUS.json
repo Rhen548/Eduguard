@@ -1,0 +1,14 @@
+{
+  "application_integration": "active_with_input_eligibility_checks",
+  "updated_on": "2026-11-15",
+  "model_artifact_sha256": "42b9ed01a1318b172fafeaac5755955a4a30af87fcb15516897beb7caeea608c",
+  "frozen_training_contract_modified": false,
+  "prediction_contexts": ["LIVE", "DEMO_REPLAY"],
+  "live_history_guards": true,
+  "automatic_review_cases": true,
+  "sms_outbox_integration": "implemented",
+  "sms_operating_mode": "authorized_test_number_only",
+  "actual_sms_delivery_verified": false,
+  "school_predictive_validation_claimed": false,
+  "current_instructions": "../docs/EMERGING_TECH_PRESENTATION.md"
+}

@@ -1,0 +1,16 @@
+{% extends "eduguard/base.html" %}
+{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'eduguard/css/lesson_reviews.css' %}?v=1">{% endblock %}
+{% block heading_actions %}<a class="button button-light" href="{% url 'academic:lesson_plan_detail' plan.pk %}">Back to details</a>{% endblock %}
+{% block content %}
+<div class="surface-card admin-form-card lesson-workflow">
+    <div class="card-header"><div><h3>Respond to review feedback</h3><p>{{ plan.title }} · Current version {{ plan.revision_number }}</p></div></div>
+    <form method="post" enctype="multipart/form-data" class="admin-form lesson-form">
+        {% csrf_token %}
+        <div class="lesson-feedback"><h3>Requested changes</h3><p>{{ plan.review_comments|linebreaksbr }}</p></div>
+        {% include "eduguard/includes/admin_form_fields.html" %}
+        <p class="admin-note">The new file will become the current version with Submitted status. The original submission date, older files, and earlier reviews are retained.</p>
+        <div class="admin-form-actions"><a class="button button-light" href="{% url 'academic:lesson_plan_detail' plan.pk %}">Cancel</a><button class="button button-primary" type="submit">Submit revised file</button></div>
+    </form>
+</div>
+{% endblock %}

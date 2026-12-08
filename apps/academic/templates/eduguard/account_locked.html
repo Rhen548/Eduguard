@@ -1,0 +1,32 @@
+{% extends "eduguard/account_unlock_shell.html" %}
+{% load static lockout_timer %}
+{% block title %}Account Temporarily Locked{% endblock %}
+{% block recovery_back_link %}{% endblock %}
+{% block recovery_content %}
+{% lockout_remaining_seconds request username as remaining_seconds %}
+<link rel="stylesheet" href="{% static 'eduguard/css/lockout_countdown.css' %}?v=1">
+<section class="recovery-stage lockout-stage" aria-labelledby="lockoutTitle">
+    <div class="stage-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v5"/><path d="M12 17h.01"/></svg>
+    </div>
+    <h2 id="lockoutTitle">Account temporarily locked</h2>
+    <p class="stage-description">Too many unsuccessful login attempts were detected. To protect your account, sign-in has been temporarily restricted.</p>
+    <div class="lockout-alert" role="status">
+        <span class="lockout-alert-icon" aria-hidden="true">!</span>
+        <div>
+            <strong>5-minute security lockout</strong>
+            <p>Please try signing in again after the lockout period. Avoid repeated attempts while your account is locked.</p>
+        </div>
+    </div>
+    {% if remaining_seconds != None %}
+    <div class="lockout-timer-panel" aria-label="Estimated lockout time remaining">
+        <span class="lockout-timer-caption">Time remaining</span>
+        <strong class="lockout-countdown" id="lockout-countdown" data-seconds="{{ remaining_seconds }}" role="timer" aria-live="off">--:--</strong>
+        <span class="lockout-timer-note" id="lockout-timer-note">You can try signing in again when the timer reaches zero.</span>
+    </div>
+    <script defer src="{% static 'eduguard/js/lockout_countdown.js' %}?v=1"></script>
+    {% endif %}
+    <a class="recovery-button" href="{% url 'academic:unlock_request' %}">Unlock using email OTP <span aria-hidden="true">→</span></a>
+    <p class="recovery-secondary-action"><a href="{% url 'academic:login' %}">Back to Login</a></p>
+</section>
+{% endblock %}

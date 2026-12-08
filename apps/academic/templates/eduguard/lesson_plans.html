@@ -1,447 +1,52 @@
-
 {% extends "eduguard/base.html" %}
 
-
-<!-- ===================================================== -->
-<!-- PAGE HEADER: ACTION BUTTONS                           -->
-<!-- ===================================================== -->
-
 {% block heading_actions %}
-
-    <!-- Export Sample Lesson Plans CSV -->
-    <button
-        type="button"
-        class="button button-light"
-        data-export="lesson_plans"
-    >
-        <svg class="icon">
-            <use href="#i-down"></use>
-        </svg>
-
-        Export sample CSV
-    </button>
-
-
-    <!-- Open Lesson Plan Submission Modal -->
-    <button
-        type="button"
-        class="button button-primary"
-        data-open-modal="lessonModal"
-    >
-        <svg class="icon">
-            <use href="#i-plus"></use>
-        </svg>
-
-        Submit lesson plan
-    </button>
-
+<a class="button button-light" href="{% url 'academic:lesson_schedules' %}">Submission schedules</a>
+<a class="button button-light" href="{% url 'academic:lesson_plan_export' %}?q={{ search|urlencode }}&amp;status={{ selected_status|urlencode }}">Export CSV</a>
+<a class="button button-primary" href="{% url 'academic:lesson_plan_upload' %}">Submit lesson plan</a>
 {% endblock %}
 
-
-
-<!-- ===================================================== -->
-<!-- MAIN LESSON PLAN PAGE CONTENT                         -->
-<!-- ===================================================== -->
-
 {% block content %}
+{% for message in messages %}<p class="demo-banner{% if message.tags %} eg-message-{{ message.tags }}{% endif %}" role="status">{{ message }}</p>{% endfor %}
+<div class="metric-grid">
+    <div class="compact-metric"><div><small>Awaiting review</small><strong>{{ awaiting_count }}</strong></div></div>
+    <div class="compact-metric"><div><small>For Review</small><strong>{{ in_review_count }}</strong></div></div>
+    <div class="compact-metric"><div><small>Approved</small><strong>{{ approved_count }}</strong></div></div>
+    <div class="compact-metric"><div><small>Needs Revision</small><strong>{{ revision_count }}</strong></div></div>
+</div>
 
-
-    <!-- ================================================= -->
-    <!-- SECTION 1: LESSON PLAN SUMMARY CARDS              -->
-    <!-- ================================================= -->
-
-    <div class="metric-grid metric-grid-three">
-
-
-        <!-- Approved Lesson Plans -->
-        <div class="compact-metric">
-
-            <span class="compact-icon color-teal">
-                <svg class="icon">
-                    <use href="#i-check"></use>
-                </svg>
-            </span>
-
-            <div>
-                <small>Approved</small>
-                <strong>18</strong>
-            </div>
-
-        </div>
-
-
-
-        <!-- Lesson Plans for Review -->
-        <div class="compact-metric">
-
-            <span class="compact-icon color-indigo">
-                <svg class="icon">
-                    <use href="#i-clock"></use>
-                </svg>
-            </span>
-
-            <div>
-                <small>For Review</small>
-                <strong>7</strong>
-            </div>
-
-        </div>
-
-
-
-        <!-- Missing or Overdue Lesson Plans -->
-        <div class="compact-metric">
-
-            <span class="compact-icon color-amber">
-                <svg class="icon">
-                    <use href="#i-alert"></use>
-                </svg>
-            </span>
-
-            <div>
-                <small>Missing / Overdue</small>
-                <strong>3</strong>
-            </div>
-
-        </div>
-
+{% if role == 'teacher' %}{% endif %}
+<div class="surface-card table-card">
+    <div class="card-header"><div><h3>Lesson plans</h3><p>{{ total_submitted }} total plan{{ total_submitted|pluralize }} · {{ plan_page.paginator.count }} matching submission{{ plan_page.paginator.count|pluralize }}. Summary counts cover all accessible plans; filters apply to this table and its CSV export.</p></div></div>
+    <form method="get" class="toolbar">
+        <label class="search-field"><input name="q" value="{{ search }}" maxlength="200" placeholder="Search title, subject, class, or teacher" aria-label="Search lesson plans"></label>
+        <select name="status" class="select-input" aria-label="Filter review status"><option value="">All statuses</option>{% for value,label in status_choices %}<option value="{{ value }}"{% if selected_status == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+        <button class="button button-primary" type="submit">Search</button>
+        <a class="button button-light" href="{% url 'academic:lesson_plans' %}">Clear</a>
+    </form>
+    <div class="table-overflow">
+        <table class="data-table">
+            <thead><tr><th scope="col">LESSON PLAN</th><th scope="col">SUBJECT</th><th scope="col">CLASS / SECTION</th><th scope="col">SUBMITTED BY</th><th scope="col">WEEK / DATE RANGE</th><th scope="col">SUBMITTED</th><th scope="col">STATUS</th><th scope="col">ACTION</th></tr></thead>
+            <tbody>
+            {% for plan in plan_page %}
+            <tr>
+                <td><strong>{{ plan.title }}</strong><p>Version {{ plan.revision_number }} · {{ plan.original_filename }} · {{ plan.file_size|filesizeformat }}</p></td>
+                <td>{{ plan.subject }}</td><td>{{ plan.section }}</td><td>{{ plan.submitted_by }}</td>
+                <td>{{ plan.coverage|default:'Not specified' }}</td>
+                <td>{{ plan.last_submitted_at|default:plan.submitted_at|date:'M d, Y g:i A' }}</td>
+                <td><span class="status {% if plan.status == 'APPROVED' %}status-approved{% elif plan.status == 'NEEDS_REVISION' %}status-high{% else %}status-review{% endif %}">{{ plan.get_status_display }}</span></td>
+                <td><div class="admin-row-actions"><a class="button button-light" href="{% url 'academic:lesson_plan_detail' plan.pk %}">Details</a>{% if role == 'admin' %}<a class="button-link" href="{% url 'academic:lesson_plan_review' plan.pk %}">Review</a>{% endif %}<a class="button-link" href="{% url 'academic:lesson_plan_download' plan.pk %}">Download</a></div></td>
+            </tr>
+            {% empty %}<tr><td colspan="8">No submitted lesson plans found.</td></tr>{% endfor %}
+            </tbody>
+        </table>
     </div>
-
-
-
-    <!-- ================================================= -->
-    <!-- SECTION 2: WEEKLY LESSON PLANS TABLE              -->
-    <!-- ================================================= -->
-
-    <div class="surface-card table-card">
-
-
-        <!-- Table Header -->
-        <div class="card-header">
-
-            <div>
-                <h3>Weekly Lesson Plans</h3>
-
-                <p>
-                    Monitor instructional submissions from teachers
-                </p>
-            </div>
-
-            <span class="mini-pill">
-                Week 7 • Oct 2026
-            </span>
-
-        </div>
-
-
-
-        <!-- ============================================= -->
-        <!-- SEARCH AND STATUS FILTER                      -->
-        <!-- ============================================= -->
-
-        <div class="toolbar">
-
-
-            <!-- Search Lesson Plans -->
-            <label class="search-field">
-
-                <svg class="icon">
-                    <use href="#i-search"></use>
-                </svg>
-
-                <input
-                    data-filter-search="lessonTable"
-                    placeholder="Search title, subject, teacher..."
-                    aria-label="Search lesson plans"
-                >
-
-            </label>
-
-
-
-            <!-- Filter Lesson Plans by Status -->
-            <select
-                class="select-input"
-                data-filter-select="lessonTable"
-                data-filter-field="status"
-                aria-label="Filter lesson plan status"
-            >
-
-                <option value="">All statuses</option>
-                <option>Approved</option>
-                <option>For Review</option>
-                <option>Missing</option>
-
-            </select>
-
-        </div>
-
-
-
-        <!-- ============================================= -->
-        <!-- LESSON PLANS DATA TABLE                       -->
-        <!-- ============================================= -->
-
-        <div class="table-overflow">
-
-            <table
-                class="data-table"
-                id="lessonTable"
-            >
-
-                <!-- Table Column Headings -->
-                <thead>
-
-                    <tr>
-                        <th>LESSON PLAN</th>
-                        <th>SUBJECT</th>
-                        <th>TEACHER</th>
-                        <th>WEEK</th>
-                        <th>SUBMITTED</th>
-                        <th>STATUS</th>
-                        <th>ACTION</th>
-                    </tr>
-
-                </thead>
-
-
-
-                <!-- Lesson Plan Records -->
-                <tbody>
-
-                    {% for plan in plans %}
-
-                        <tr
-                            data-status="{{ plan.status }}"
-                            data-search="{{ plan.title|lower }} {{ plan.subject|lower }} {{ plan.teacher|lower }}"
-                        >
-
-
-                            <!-- Lesson Plan Title -->
-                            <td>
-                                <strong>
-                                    {{ plan.title }}
-                                </strong>
-                            </td>
-
-
-
-                            <!-- Subject -->
-                            <td>
-                                {{ plan.subject }}
-                            </td>
-
-
-
-                            <!-- Teacher Name -->
-                            <td>
-                                {{ plan.teacher }}
-                            </td>
-
-
-
-                            <!-- Week -->
-                            <td>
-                                {{ plan.week }}
-                            </td>
-
-
-
-                            <!-- Submission Date -->
-                            <td>
-                                {{ plan.submitted }}
-                            </td>
-
-
-
-                            <!-- Lesson Plan Status -->
-                            <td>
-
-                                <span
-                                    class="status {% if plan.status == 'Approved' %}status-approved{% elif plan.status == 'Missing' %}status-high{% else %}status-review{% endif %}"
-                                >
-                                    {{ plan.status }}
-                                </span>
-
-                            </td>
-
-
-
-                            <!-- Review Action -->
-                            <td>
-
-                                <button
-                                    class="button-link"
-                                    type="button"
-                                    data-toast="Lesson plan preview selected. File review becomes available in the full system."
-                                >
-                                    Review →
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-
-
-            <!-- Message When No Records Match -->
-            <div
-                class="empty-state"
-                data-empty-for="lessonTable"
-                hidden
-            >
-                No matching lesson plans.
-            </div>
-
-        </div>
-
-
-
-        <!-- Table Footer -->
-        <div class="table-bottom">
-
-            Showing
-
-            <strong data-visible-count="lessonTable">
-                6
-            </strong>
-
-            example lesson plans
-
-        </div>
-
+    <div class="table-bottom">
+        <span>Page {{ plan_page.number }} of {{ plan_page.paginator.num_pages }}</span>
+        <span>
+            {% if plan_page.has_previous %}<a class="button button-light" href="?q={{ search|urlencode }}&amp;status={{ selected_status|urlencode }}&amp;page={{ plan_page.previous_page_number }}">Previous</a>{% endif %}
+            {% if plan_page.has_next %}<a class="button button-light" href="?q={{ search|urlencode }}&amp;status={{ selected_status|urlencode }}&amp;page={{ plan_page.next_page_number }}">Next</a>{% endif %}
+        </span>
     </div>
-
-
-
-    <!-- ================================================= -->
-    <!-- SECTION 3: LESSON PLAN SUBMISSION MODAL           -->
-    <!-- ================================================= -->
-
-    <div
-        class="modal-backdrop"
-        id="lessonModal"
-        hidden
-    >
-
-        <div
-            class="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="lessonTitle"
-        >
-
-
-            <!-- ========================================= -->
-            <!-- MODAL HEADER                              -->
-            <!-- ========================================= -->
-
-            <div class="modal-header">
-
-                <h3 id="lessonTitle">
-                    Lesson Plan Submission Preview
-                </h3>
-
-                <button
-                    type="button"
-                    class="modal-close"
-                    data-close-modal
-                >
-                    ×
-                </button>
-
-            </div>
-
-
-
-            <!-- ========================================= -->
-            <!-- MODAL BODY                                -->
-            <!-- ========================================= -->
-
-            <div class="modal-body">
-
-
-                <!-- Lesson Plan Title Input -->
-                <label class="form-label">
-
-                    Lesson plan title
-
-                    <input
-                        class="text-input"
-                        type="text"
-                        id="lessonDemoTitle"
-                        placeholder="e.g., Introduction to Fractions"
-                    >
-
-                </label>
-
-
-
-                <!-- Example Document Upload -->
-                <label class="form-label">
-
-                    Select example document
-
-                    <input
-                        class="text-input file-field"
-                        type="file"
-                        accept=".pdf,.doc,.docx"
-                        id="lessonDemoFile"
-                    >
-
-                </label>
-
-
-
-                <!-- Prototype Disclaimer -->
-                <p class="modal-tip">
-                    Files are not uploaded in prototype mode.
-                    Submission and review workflows will be
-                    connected to secure storage later.
-                </p>
-
-            </div>
-
-
-
-            <!-- ========================================= -->
-            <!-- MODAL FOOTER                              -->
-            <!-- ========================================= -->
-
-            <div class="modal-footer">
-
-
-                <!-- Cancel Button -->
-                <button
-                    type="button"
-                    class="button button-light"
-                    data-close-modal
-                >
-                    Cancel
-                </button>
-
-
-
-                <!-- Preview Submission Button -->
-                <button
-                    type="button"
-                    class="button button-primary"
-                    data-demo-submit="lesson"
-                >
-                    Preview submission
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
+</div>
 {% endblock %}

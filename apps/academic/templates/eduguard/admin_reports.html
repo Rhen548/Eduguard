@@ -1,0 +1,17 @@
+{% extends "eduguard/base.html" %}{% load static %}
+{% block extra_styles %}{% if role == 'ict' %}<link rel="stylesheet" href="{% static 'eduguard/css/ict_reports.css' %}?v=1">{% endif %}{% endblock %}
+{% block page_heading %}{% if role == 'ict' %}{% include 'eduguard/includes/ict_report_heading.html' %}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block heading_actions %}<button class="button button-light" type="button" onclick="window.print()">Print summary</button><a class="button button-primary" href="{% url 'academic:admin_export' 'summary' %}{% if technical_reports %}?scope=setup{% elif summary_query %}?{{ summary_query }}{% endif %}">Export summary CSV</a>{% endblock %}
+{% block content %}
+{% if role == 'ict' %}{% include 'eduguard/includes/ict_reports.html' %}{% else %}
+{% include 'eduguard/includes/principal_summary_controls.html' %}
+<p class="interface-hint">{% if technical_reports %}Setup records across all school years.{% else %}Summary for the selected school year and attendance date.{% endif %}</p>
+<div class="surface-card table-card"><div class="card-header"><div><h3>School records summary</h3><p>Current totals across saved school records.</p></div></div><div class="table-overflow" tabindex="0" role="region" aria-label="School records summary"><table class="data-table admin-summary-table"><caption class="admin-sr-only">School records summary</caption><thead><tr><th scope="col">METRIC</th><th scope="col">VALUE</th></tr></thead><tbody>{% for label,value in statistics %}<tr><td>{{ label }}</td><td>{{ value }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% if technical_reports %}<section class="section-head"><div><h3>School setup exports</h3><p>Download the current saved records as CSV.</p></div></section>
+<div class="report-grid">{% for key,title in report_links %}<article class="surface-card report-card"><h3>{{ title }}</h3><p>Download {{ title|lower }} for your school's records.</p><a class="button button-outline" href="{% url 'academic:admin_export' key %}{% if key == 'summary' and technical_reports %}?scope=setup{% endif %}" aria-label="Export {{ title }} as CSV">Export CSV</a></article>{% endfor %}</div>
+{% endif %}
+{% if role == 'admin' and not technical_reports %}<section class="section-head"><div><h3>Module reports</h3><p>Open a requirement to print or export its student roster. Open other modules to review saved records and documents.</p></div></section>
+<div class="heading-actions"><a class="button button-light" href="{% url 'academic:attendance' %}">Attendance records and CSV</a><a class="button button-light" href="{% url 'academic:grades' %}">Grade reports and CSV</a><a class="button button-light" href="{% url 'academic:requirements' %}">Requirement reports</a><a class="button button-light" href="{% url 'academic:lesson_plans' %}">Lesson-plan reviews</a><a class="button button-light" href="{% url 'academic:lesson_plan_export' %}">Export lesson-plan CSV</a><a class="button button-light" href="{% url 'academic:learning_materials' %}">Learning materials</a></div>
+{% endif %}
+{% endif %}
+{% endblock %}

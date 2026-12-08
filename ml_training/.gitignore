@@ -1,0 +1,24 @@
+.venv/
+.jupyter/
+.ipython/
+.mpl-cache/
+__pycache__/
+.ipynb_checkpoints/
+data/
+output/
+runs/
+final_model/*.joblib
+final_model/predictions.csv
+
+# Frozen runtime artifacts required by the existing Early Warning integration
+!final_model/model.joblib
+!attendance_grade_research/runs/
+attendance_grade_research/runs/*
+!attendance_grade_research/runs/20261117_103700_0a9bb11a/
+attendance_grade_research/runs/20261117_103700_0a9bb11a/*
+!attendance_grade_research/runs/20261117_103700_0a9bb11a/model.joblib
+!attendance_grade_research/runs/20261117_103700_0a9bb11a/contract.json
+!attendance_grade_research/runs/20261117_103700_0a9bb11a/results.json
+!attendance_grade_research/runs/20261117_103700_0a9bb11a/REPORT.md
+!attendance_grade_research/runs/20261117_103700_0a9bb11a/source-description.txt
+!attendance_grade_research/runs/20261117_103700_0a9bb11a/student-por.csv

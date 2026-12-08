@@ -1,0 +1,29 @@
+.teacher-workspace { color: #243b53; font-size: 15px; line-height: 1.6; }
+.teacher-workspace .teacher-school-year { margin: 0 0 22px; color: #476079; font-size: 14px; }
+.teacher-workspace .metric-top > span:first-child { font-size: 14px; line-height: 1.4; }
+.teacher-workspace .metric-bottom { font-size: 13px; line-height: 1.5; color: #52647a; }
+.teacher-workspace .metric-card { min-width: 0; }
+.teacher-workspace .teacher-panel { margin-bottom: 24px; }
+.teacher-workspace .card-header { align-items: flex-start; gap: 16px; }
+.teacher-workspace .card-header h3, .teacher-workspace .section-head h3, .teacher-workspace .teacher-class h3 { font-size: 18px; }
+.teacher-workspace .card-header p, .teacher-workspace .section-head p { font-size: 14px; line-height: 1.6; color: #52647a; }
+.teacher-workspace .text-link, .teacher-workspace .button, .teacher-dashboard-actions .button { font-size: 14px; }
+.teacher-workspace .button, .teacher-dashboard-actions .button { min-height: 42px; height: auto; padding: 10px 14px; }
+.teacher-dashboard-actions, .teacher-workspace .teacher-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.teacher-workspace .teacher-timing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.teacher-workspace .teacher-timing-grid > div { padding: 14px 16px; background: #f1f7f9; border: 1px solid #d9e5ed; border-radius: 10px; }
+.teacher-workspace .teacher-timing-grid span { display: block; font-size: 14px; color: #52647a; }
+.teacher-workspace .teacher-timing-grid strong { font-size: 26px; color: #17324d; }
+.teacher-workspace .teacher-help { font-size: 13px; color: #52647a; line-height: 1.6; }
+.teacher-workspace .teacher-empty { padding: 16px 0; color: #52647a; font-size: 14px; }
+.teacher-workspace .teacher-deadline, .teacher-workspace .teacher-revision { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; padding: 18px 0; border-top: 1px solid #e1e8ee; }
+.teacher-workspace .teacher-deadline-copy, .teacher-workspace .teacher-revision > div:first-child { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.teacher-workspace .teacher-deadline p, .teacher-workspace .teacher-revision p { margin: 5px 0 0; font-size: 14px; color: #52647a; }
+.teacher-workspace .teacher-feedback { padding: 12px; border-left: 3px solid #079b91; background: #edf8f5; color: #233e51 !important; white-space: normal; }
+.teacher-workspace .teacher-class-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.teacher-workspace .teacher-class { min-width: 0; overflow-wrap: anywhere; }
+.teacher-workspace .teacher-class p { margin: 8px 0 0; font-size: 14px; color: #52647a; }
+.teacher-workspace .data-table td { font-size: 14px; }
+.teacher-workspace .data-table th { font-size: 12px; }
+.teacher-workspace .status { font-size: 12px; }
+@media (max-width: 650px) { .teacher-workspace .teacher-timing-grid, .teacher-workspace .teacher-class-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .teacher-workspace .card-header { flex-wrap: wrap; } .teacher-workspace .teacher-class-grid { grid-template-columns: 1fr; } }

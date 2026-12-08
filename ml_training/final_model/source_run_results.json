@@ -1,0 +1,163 @@
+{
+  "run_id": "20261113_211916_705867_e49d42",
+  "finished_at_pht": "2026-11-13T21:19:25.289124+08:00",
+  "status": "completed",
+  "config": {
+    "model": "histgb",
+    "features": "submission-only",
+    "trees": 150,
+    "max_iter": 150,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 7,
+    "max_depth": 6,
+    "min_samples_leaf": 60,
+    "evaluate_benchmark": false
+  },
+  "source": {
+    "dataset": "Open University Learning Analytics Dataset (OULAD)",
+    "source_page": "https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset",
+    "download_url": "https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip",
+    "license": "CC BY 4.0",
+    "citation": "Kuzilek, J., Hlosta, M., and Zdrahal, Z. (2015). Open University Learning Analytics dataset. UCI Machine Learning Repository. DOI:10.24432/C5KK69.",
+    "paper": "https://doi.org/10.1038/sdata.2017.171",
+    "downloaded_at_utc": "2026-11-13T11:34:11.376878+00:00",
+    "zip_sha256": "f2ed1902616c1fe8d2824d872c0b7d2d72be435bf0124d077044fe4be2c6d3e4",
+    "file_sha256": {
+      "OULAD.names": "e497bc5232f385ece30a7e964b0339bd9b74ba9b9083508b66628fed9dc23ebe",
+      "assessments.csv": "9ce92381e4a0ac457f8e251b2eb2c179ed51e023ab30d1d671a0268bd62316ba",
+      "courses.csv": "4f16eee7454b15e109b0a21a0e43be820e6846ed6f9301bb7feb5ab5ad737a75",
+      "studentAssessment.csv": "b1839e17618a5de36b6d189a242d3123f7939a56c8c9ccef0c17b9199c614a6b",
+      "studentInfo.csv": "815fbc3e2de29f79900bc63f0345a35db62c9146afaa1d86e7107b8b3beffc60",
+      "studentRegistration.csv": "bbc87a0de1fe2a9ec6decce1ca6c1a02cf17b54ad3bdcc673fc6413b41c61d47"
+    },
+    "notes": [
+      "Downloaded directly from UCI; checksums record these downloaded bytes, not an independent published checksum.",
+      "UK university online courses, not Philippine K-12 or QR attendance records."
+    ]
+  },
+  "features": [
+    "early_assessments_due",
+    "early_submissions_completed",
+    "early_completion_rate",
+    "days_since_last_submission",
+    "early_on_time_completion_rate",
+    "early_mean_submission_delay",
+    "early_submission_day_span"
+  ],
+  "selected_model": "histgb",
+  "threshold": 0.4600246696484833,
+  "model_sha256": "42b9ed01a1318b172fafeaac5755955a4a30af87fcb15516897beb7caeea608c",
+  "development_rows": 7775,
+  "threshold_selection_rows": 2592,
+  "benchmark_rows": null,
+  "protocol": "Fixed seed 42; 2013 grouped 75/25 development/threshold selection; development-only 3-fold grouped CV; frozen pipeline; optional reused unseen-student 2014J benchmark.",
+  "metric_notes": [
+    "Validation metrics were used for threshold selection; they are not an unbiased final estimate.",
+    "2014J is a previously inspected benchmark, not a fresh acceptance test.",
+    "Model selection uses development CV AP, never benchmark accuracy.",
+    "Identical data/settings are expected to reproduce identical metrics.",
+    "OULAD university research outcomes are not DepEd grades.",
+    "Score-assisted mode assumes scores were available by cutoff; publication timestamps are absent."
+  ],
+  "approved_for_integration": false,
+  "research_only": true,
+  "metrics": [
+    {
+      "partition": "validation_threshold_selection",
+      "model": "histgb",
+      "threshold_type": "default_0.5",
+      "threshold": 0.5,
+      "accuracy": 0.7299382716049383,
+      "balanced_accuracy": 0.7141711432525977,
+      "precision": 0.6848609680741503,
+      "recall": 0.6279508970727101,
+      "f1": 0.6551724137931034,
+      "roc_auc": 0.7801043089179998,
+      "average_precision": 0.7565225997964676,
+      "alert_rate": 0.3746141975308642,
+      "true_positive": 665,
+      "false_positive": 306,
+      "false_negative": 394,
+      "true_negative": 1227,
+      "confusion_matrix": [
+        [
+          1227,
+          306
+        ],
+        [
+          394,
+          665
+        ]
+      ]
+    },
+    {
+      "partition": "validation_threshold_selection",
+      "model": "histgb",
+      "threshold_type": "validation_F1",
+      "threshold": 0.4600246696484833,
+      "accuracy": 0.7276234567901234,
+      "balanced_accuracy": 0.7154258808572131,
+      "precision": 0.672869735553379,
+      "recall": 0.6487252124645893,
+      "f1": 0.6605769230769231,
+      "roc_auc": 0.7801043089179998,
+      "average_precision": 0.7565225997964676,
+      "alert_rate": 0.3939043209876543,
+      "true_positive": 687,
+      "false_positive": 334,
+      "false_negative": 372,
+      "true_negative": 1199,
+      "confusion_matrix": [
+        [
+          1199,
+          334
+        ],
+        [
+          372,
+          687
+        ]
+      ]
+    },
+    {
+      "partition": "validation_threshold_selection",
+      "model": "Dummy baseline",
+      "threshold_type": "baseline_0.5",
+      "threshold": 0.5,
+      "accuracy": 0.5914351851851852,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.4085648148148148,
+      "alert_rate": 0.0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 1059,
+      "true_negative": 1533,
+      "confusion_matrix": [
+        [
+          1533,
+          0
+        ],
+        [
+          1059,
+          0
+        ]
+      ]
+    }
+  ],
+  "environment": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "ipykernel": "7.4.0",
+    "nbclient": "0.11.0"
+  },
+  "python": "3.13.1",
+  "code_sha256": {
+    "training_session.py": "853d4e8fdaf2d2bb71b6ff961ade64b0abd55097dd6e338e41edf45eb23f9187",
+    "oulad_features.py": "91f07e9d98b7bcff32d9c978da6614fc86e2ad6991de5bf71b52425f2a5740fd",
+    "oulad_tuning_features.py": "c1906ef93c7b3e8c015018eb1cfa7ac12dbc08ad02b2aae7c2961a263f5dd6a1"
+  }
+}

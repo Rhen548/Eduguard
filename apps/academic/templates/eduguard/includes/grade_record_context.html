@@ -1,0 +1,14 @@
+{% if role == 'teacher' %}
+<div class="gw-context" aria-label="Loaded class record">
+  <div class="gw-context-heading"><strong>{{ book.subject }} &middot; {{ book.section }} &middot; {{ book.period }}</strong><span class="gw-state">{% if book.is_finalized %}Finalized{% else %}Provisional &mdash; not finalized{% endif %}</span></div>
+  <div class="gw-context-details">
+    <span>Teacher: {{ book.teacher }}</span>
+    <span>{{ book.period.get_grading_scheme_display }} &middot; {% if book.period.start_date and book.period.end_date %}{{ book.period.start_date|date:"M d, Y" }} &ndash; {{ book.period.end_date|date:"M d, Y" }}{% else %}Period dates not configured{% endif %}</span>
+    <span>{% if book.profile == 'KINDER' %}Kindergarten descriptive assessment{% else %}{% for label,weight in weights %}{{ label }} {{ weight }}%{% if not forloop.last %} &middot; {% endif %}{% endfor %}{% endif %}</span>
+  </div>
+  {% if book.is_finalized %}<p>Reopen this record before making corrections.</p>{% endif %}
+</div>
+{% else %}
+<div class="gw-context"><strong>{{ book.subject }} &middot; {{ book.section }} &middot; {{ book.period }}</strong><span>Teacher: {{ book.teacher }}</span><span>{{ book.period.get_grading_scheme_display }} &middot; {% if book.period.start_date and book.period.end_date %}{{ book.period.start_date|date:"M d, Y" }} &ndash; {{ book.period.end_date|date:"M d, Y" }}{% else %}Period dates not configured{% endif %}</span><span>{% if book.profile == 'KINDER' %}Kindergarten descriptive assessment{% else %}{% for label,weight in weights %}{{ label }} {{ weight }}%{% if not forloop.last %} &middot; {% endif %}{% endfor %}{% endif %}</span></div>
+<p class="gr-note">Record status: <strong>{% if book.is_finalized %}Finalized{% else %}Provisional &mdash; not finalized{% endif %}</strong>.{% if book.is_finalized %} Reopen this record before making corrections.{% endif %}</p>
+{% endif %}

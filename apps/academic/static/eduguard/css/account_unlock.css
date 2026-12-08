@@ -1,0 +1,10 @@
+.unlock-recovery .unlock-field { margin-bottom: 20px; }
+.unlock-recovery .unlock-field:last-of-type { margin-bottom: 0; }
+.unlock-recovery .recovery-secondary-action { margin: 20px 0 0; text-align: center; font-size: 13px; font-weight: 600; }
+.unlock-recovery .recovery-secondary-action a { color: #087f78; }
+.unlock-recovery .recovery-secondary-action a:hover { text-decoration: underline; }
+.unlock-recovery .recovery-otp-input { text-align: center; letter-spacing: .22em; font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; }
+.unlock-resend-button { border: 0; background: none; color: #087f78; padding: 10px 8px; font: inherit; cursor: pointer; min-height: 44px; }
+.unlock-resend-button:hover:not(:disabled) { text-decoration: underline; }
+.unlock-resend-button:disabled { color: #64748b; cursor: wait; }
+.unlock-resend-button:focus-visible { outline: 2px solid #008d87; outline-offset: 3px; border-radius: 4px; }

@@ -1,0 +1,74 @@
+{% extends 'eduguard/base.html' %}{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'eduguard/css/early_warning_preparation.css' %}"><link rel="stylesheet" href="{% static 'eduguard/css/early_warning_live.css' %}">{% if role == 'ict' %}<link rel="stylesheet" href="{% static 'eduguard/css/notification_monitoring.css' %}">{% endif %}{% endblock %}
+{% block content %}
+{% if role == 'ict' %}
+{% include 'eduguard/includes/ict_notification_monitoring.html' %}
+{% else %}
+<div class="ew-preparation">
+  {% for message in messages %}<p class="ew-notice" role="status">{{ message }}</p>{% endfor %}
+  <section class="surface-card">
+    <h3>Email service</h3>
+    <p>{{ email_config.provider }} &middot; <strong>{% if email_config.configured %}SMTP settings present{% else %}External SMTP configuration incomplete{% endif %}</strong></p>
+    <p>Used for password recovery, account unlock verification, and authorized Kindergarten gate emails. Configuration does not confirm a working connection or message delivery.</p>
+    <p>Gate email attempts today: {{ gate_email_reserved }} / {{ gate_email_limit }}. Account emails also consume the provider allowance; this is not the total Brevo usage.</p>
+    <p>Password recovery and account unlock delivery events are not stored here.</p>
+  </section>
+  <section class="surface-card"><h3>Gate email history</h3><p>Server acceptance does not confirm delivery or reading. Unconfirmed attempts are not automatically resent.</p>
+    <div class="table-overflow"><table class="data-table"><thead><tr><th scope="col">Reference</th><th scope="col">Event</th><th scope="col">Recipient</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead><tbody>{% for item in gate_emails %}<tr><td>GE-{{ item.pk }}<small>{{ item.created_at|date:'M d, Y g:i A' }} PHT</small></td><td>{{ item.get_kind_display }}</td><td>{{ item.masked_recipient }}</td><td>{{ item.get_status_display }}</td><td>{{ item.error_code|default:'No error recorded' }}</td></tr>{% empty %}<tr><td colspan="5">No gate email events recorded yet.</td></tr>{% endfor %}</tbody></table></div>
+  </section>
+  <section class="surface-card eg-sms-connection">
+    <h3>SMS connection</h3>
+    <p>{{ sms_config.gateway_name }}</p>
+    <p>Mode: <strong>{% if sms_config.test_mode %}Test number only{% else %}Authorized guardian contacts{% endif %}</strong> &middot; Test number: {{ sms_config.masked_test_number }}</p>
+    <p>Automatic attendance SMS: <strong>{{ sms_config.attendance_automatic|yesno:'On,Off' }}</strong> &middot; Automatic academic SMS: <strong>{{ sms_config.early_warning_automatic|yesno:'On,Off' }}</strong></p>
+    {% if not sms_config.status_tracking %}<p>The phone reports request acceptance. Confirm SMS receipt on the receiving phone.</p>{% endif %}
+    {% for issue in sms_config.issues %}<p class="ew-notice">{{ issue }}</p>{% empty %}<p class="ew-notice">SMS service configured. Check the phone connection before sending.</p>{% endfor %}
+    <div class="ew-filter">
+      <form method="post" action="{% url 'academic:sms_phone_connection' %}" data-ew-submit>
+        {% csrf_token %}<button class="button button-light"{% if not sms_config.ready %} disabled aria-disabled="true" title="Complete the phone configuration first."{% endif %}>Check phone connection</button>
+      </form>
+      <form method="post" action="{% url 'academic:sms_connection_test' %}" data-ew-submit>
+        {% csrf_token %}<button class="button button-primary" data-ew-confirm="Send one connection-test SMS to your authorized test number?"{% if not sms_config.ready or not sms_config.test_mode %} disabled aria-disabled="true" title="Configure the gateway and select test mode first."{% endif %}>Send connection test</button>
+      </form>
+    </div>
+  </section>
+  <section class="surface-card eg-sms-history">
+    <h3>SMS message history</h3><p>Track message status and delivery attempts.</p>
+    <div class="table-overflow"><table class="data-table">
+      <thead><tr><th scope="col">Event</th><th scope="col">Recipient</th><th scope="col">Message / result</th><th scope="col">Provider</th><th scope="col">Action</th></tr></thead>
+      <tbody>{% for item in notifications %}<tr>
+        <td>#{{ item.pk }} &middot; {{ item.get_kind_display }}<small>{{ item.created_at|date:'M d, Y g:i A' }} PHT</small></td>
+        <td>{% if item.is_test %}Authorized test number{% else %}Guardian contact{% endif %}<small>***{{ item.recipient|slice:'-4:' }}</small></td>
+        <td>{% if role == 'ict' %}{{ item.get_kind_display }} notification{% else %}{{ item.body }}{% endif %}<small><strong>{% if item.provider_status == 'Delivered' %}Delivery report received{% elif item.provider_status == 'PhoneAccepted' %}Accepted by phone{% elif item.kind == 'EARLY_WARNING' and item.status == 'SKIPPED' and item.error_code %}Not sent{% elif item.status == 'WAITING' and sms_config.ready %}Ready to send{% else %}{{ item.get_status_display }}{% endif %}</strong></small>
+          {% if item.error_code == 'GATEWAY_REJECTED' %}<small>Phone rejected the request. Check the gateway settings and permissions.</small>
+          {% elif item.error_code == 'VERIFY_PROVIDER_BEFORE_RETRY' %}<small>Check the phone or provider status before trying another message.</small>
+          {% elif item.error_code == 'SMS_CONFIGURATION_REQUIRED' %}{% if not sms_config.ready %}<small>Complete the phone configuration to send this message.</small>{% endif %}
+          {% elif item.error_code == 'EARLY_WARNING_EVIDENCE_INVALID' %}<small>Review the saved academic analysis before sending this alert.</small>
+          {% elif item.error_code == 'EARLY_WARNING_NOT_FLAGGED' %}<small>This result does not require an academic alert.</small>
+          {% elif item.error_code == 'EARLY_WARNING_REVIEW_RESOLVED' %}<small>The follow-up case is already resolved.</small>
+          {% elif item.error_code == 'EARLY_WARNING_REVIEW_MISSING' %}<small>No follow-up case is available for this alert.</small>
+          {% elif item.error_code == 'EARLY_WARNING_RESULT_MISSING' %}<small>No saved academic result is linked to this message.</small>
+          {% elif item.error_code == 'EARLY_WARNING_TEST_ONLY' %}<small>This test analysis can notify the authorized test number only.</small>
+          {% elif item.error_code %}<small>{{ item.error_code }}</small>{% endif %}
+        </td>
+        <td>{% if item.provider_status == 'PhoneAccepted' %}Traccar phone gateway{% else %}{{ item.provider_id|default:'No provider ID' }}<small>{{ item.provider_status }}</small>{% endif %}<small>Attempts: {{ item.attempts }}</small></td>
+        <td><form method="post" action="{% url 'academic:sms_notification_action' item.pk %}" data-ew-submit>{% csrf_token %}
+          {% if item.status == 'WAITING' or item.status == 'READY' %}
+            <button class="button button-light" name="action" value="send" data-ew-confirm="Send this SMS to its authorized recipient?"{% if not sms_config.ready %} disabled aria-disabled="true" title="Connect an SMS gateway before sending."{% endif %}>{% if sms_config.ready %}Send SMS{% else %}Send when configured{% endif %}</button>
+          {% elif item.provider_id %}
+            <button class="button button-light" name="action" value="refresh"{% if not sms_config.ready %} disabled aria-disabled="true" title="Connect an SMS gateway before checking delivery."{% endif %}>Check provider status</button>
+          {% elif item.provider_status == 'PhoneAccepted' %}Confirm on receiving phone{% elif item.kind == 'EARLY_WARNING' and item.status == 'SKIPPED' %}Review academic alert{% else %}Review provider before retry{% endif %}
+        </form></td>
+      </tr>{% empty %}<tr><td colspan="5">No SMS events recorded yet.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% if role == 'admin' %}<section class="surface-card">
+    <h3>Guardian contacts</h3><p>Manage guardian numbers and SMS permission.</p>
+    <div class="table-overflow"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">SMS permission</th><th scope="col">Contact</th></tr></thead><tbody>
+      {% for student in students %}<tr><td>{{ student.last_name }}, {{ student.first_name }} &middot; ID {{ student.pk }}</td><td>{{ student.guardian_contact.sms_consent|yesno:'Recorded,Not recorded,Not recorded' }}</td><td><a href="{% url 'academic:guardian_contact' student.pk %}">Edit guardian contact</a></td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>{% endif %}
+</div>
+{% endif %}
+<script src="{% static 'eduguard/js/early_warning_live.js' %}" defer></script>
+{% endblock %}

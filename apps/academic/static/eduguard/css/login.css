@@ -1,0 +1,165 @@
+:root {
+    color-scheme: light;
+    --ink: #092b3f;
+    --muted: #476080;
+    --teal: #00c7bc;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; min-height: 100%; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+
+.school-login {
+    min-height: 100vh;
+    min-height: 100svh;
+    color: var(--ink);
+    background-color: #032b3b;
+    background-image: linear-gradient(90deg, rgba(0, 32, 49, .94) 0%, rgba(0, 35, 48, .79) 38%, rgba(0, 28, 36, .63) 100%), url("../images/jrh-school-campus.jpg");
+    background-position: center;
+    background-size: cover;
+}
+.signin-layout {
+    width: min(100%, 1720px);
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: clamp(28px, 3vw, 52px) clamp(28px, 4vw, 72px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(460px, 1fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 88px);
+}
+.school-intro { color: #fff; padding: 20px 0; }
+@media (min-width: 1001px) and (min-height: 651px) {
+    /* Clear the School ID on the campus photo; keep the description below it. */
+    .school-intro > :not(p) { transform: translateY(-64px); }
+}
+.school-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    border: 1.5px solid #2be6dd;
+    border-radius: 100px;
+    background: rgba(0, 41, 57, .38);
+    font-size: clamp(10px, 1.05vw, 17px);
+    font-weight: 700;
+    line-height: 1.4;
+}
+.school-badge > span { width: 13px; height: 13px; flex: 0 0 13px; background: var(--teal); border-radius: 50%; box-shadow: 0 0 18px #00c7bc35; }
+.school-intro h1 { margin: 30px 0 0; font-size: clamp(66px, 6.3vw, 108px); line-height: 1.16; letter-spacing: -5px; font-weight: 800; }
+.school-intro h1 > span { color: var(--teal); }
+.school-intro h2 { margin: 4px 0 0; font-size: clamp(26px, 2.7vw, 45px); font-weight: 750; letter-spacing: -.9px; line-height: 1.2; }
+.intro-rule { width: 120px; height: 6px; margin: 32px 0 24px; background: var(--teal); border-radius: 10px; }
+.school-intro > p { max-width: 600px; margin: 0; font-size: clamp(16px, 1.18vw, 20px); line-height: 1.55; color: #f1f6f9; }
+
+.signin-card { min-width: 0; padding: clamp(26px, 3.2vw, 54px); border: 1px solid #e4e9ec; border-radius: 30px; background: #fefefe; box-shadow: 0 20px 70px #001b283d; }
+.school-emblem { display: flex; align-items: center; justify-content: center; gap: 30px; margin: -15px auto 12px; }
+.school-emblem > span { width: 95px; height: 2px; background: #007d78; }
+.school-emblem img { display: block; width: clamp(86px, 8vw, 120px); height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 50%; }
+.signin-heading { text-align: center; }
+.signin-heading h2 { margin: 0; font-size: clamp(27px, 2.4vw, 40px); line-height: 1.2; letter-spacing: -1.5px; font-weight: 750; }
+.signin-heading h2 > span { color: #005b59; }
+.signin-heading > p { margin: 10px 0 26px; color: var(--muted); font-size: clamp(14px, 1.05vw, 18px); line-height: 1.5; }
+.signin-field { margin-bottom: 20px; }
+.signin-field > label { display: block; margin-bottom: 8px; font-size: 17px; font-weight: 700; }
+.signin-input { display: flex; align-items: center; min-height: 54px; gap: 18px; padding: 0 18px; border: 1px solid #ced6e1; border-radius: 12px; background: #f9fafc; transition: border-color .15s, box-shadow .15s; }
+.signin-input:focus-within { border-color: #00bcb1; background: #fff; box-shadow: 0 3px 12px #00a89e16, 0 0 0 1px #00bcb1; }
+.signin-input > svg { width: 23px; height: 23px; flex-shrink: 0; color: #4b6685; }
+.signin-input > input { width: 100%; min-width: 0; min-height: 52px; padding: 12px 0; color: var(--ink); background: transparent; border: 0; outline: none; font-size: 17px; }
+.signin-input > input::placeholder { color: #536b88; opacity: 1; }
+/* Use the existing Show/Hide button instead of Edge's duplicate reveal icon. */
+#eduguardPassword::-ms-reveal { display: none; }
+.password-toggle { min-height: 44px; padding: 0 0 0 4px; color: #36516e; font-size: 14px; font-weight: 700; border: 0; background: transparent; cursor: pointer; }
+.signin-options { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin: 22px 0 28px; font-size: 16px; }
+.remember-option { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: #24435d; }
+.remember-option > input { margin: 0; width: 21px; height: 21px; accent-color: #008f88; cursor: pointer; }
+.signin-options > a { color: #006964; font-weight: 750; text-decoration: none; }
+.signin-options > a:hover { text-decoration: underline; }
+.signin-submit { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; padding: 12px 54px; color: white; background: linear-gradient(110deg, #009c93, #004e53); border: 1px solid #00968f; border-radius: 12px; box-shadow: 0 6px 14px #004f5316; font-size: 23px; font-weight: 750; cursor: pointer; transition: filter .15s; }
+.signin-submit:hover { filter: brightness(1.1); }
+.signin-submit > svg { position: absolute; right: 22px; width: 25px; height: 25px; }
+.access-note { display: flex; gap: 12px; padding: 14px 18px; margin-top: 26px; border: 1px solid #dfe5ed; border-radius: 13px; background: #eef1f6; color: #284560; font-size: 14px; line-height: 1.45; }
+.access-note > svg { width: 21px; height: 21px; flex-shrink: 0; margin-top: 1px; }
+.access-note strong { color: #1d3a53; }
+.access-note p { margin: 3px 0 0; }
+.signin-footer { display: flex; align-items: center; gap: 24px; margin-top: 28px; color: #3e5875; }
+.signin-footer > span { flex: 1; min-width: 12px; height: 1px; background: #b7c4d3; }
+.signin-footer > p { margin: 0; text-align: center; font-size: 13px; line-height: 1.5; }
+.signin-error { padding: 12px 15px; margin-bottom: 20px; background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; border-radius: 10px; font-size: 15px; }
+a:focus-visible, button:focus-visible, .remember-option > input:focus-visible { outline: 3px solid #00bcb1; outline-offset: 4px; }
+
+@media (min-width: 1001px) and (max-height: 1000px) {
+    .signin-layout { padding-top: 16px; padding-bottom: 16px; }
+    .signin-card { width: 100%; max-width: 560px; justify-self: center; padding: 22px 30px; border-radius: 24px; }
+    .school-emblem { margin: 0 auto 8px; gap: 24px; }
+    .school-emblem img { width: 60px; }
+    .signin-heading h2 { font-size: clamp(26px, 2.1vw, 32px); line-height: 1.15; letter-spacing: -1px; }
+    .signin-heading > p { font-size: 13px; margin: 8px 0 18px; }
+    .signin-field { margin-bottom: 12px; }
+    .signin-field > label { font-size: 15px; margin-bottom: 6px; }
+    .signin-input { min-height: 46px; }
+    .signin-input > input { min-height: 44px; padding: 10px 0; font-size: 15px; }
+    .password-toggle { min-height: 40px; }
+    .signin-options { margin: 14px 0 18px; font-size: 14px; }
+    .signin-submit { min-height: 48px; font-size: 20px; }
+    .access-note { margin-top: 16px; padding: 11px 13px; font-size: 12px; }
+    .signin-footer { margin-top: 16px; gap: 14px; }
+    .signin-footer > p { font-size: 11px; }
+    .signin-error { padding: 9px 12px; margin-bottom: 12px; font-size: 13px; }
+}
+@media (min-width: 1001px) and (max-height: 650px) {
+    .signin-layout { padding-top: 12px; padding-bottom: 12px; }
+    .signin-card { padding-top: 16px; padding-bottom: 16px; }
+    .school-emblem img { width: 46px; }
+    .signin-heading > p { margin-bottom: 12px; }
+    .signin-field { margin-bottom: 9px; }
+    .signin-options { margin: 10px 0 12px; }
+    .access-note { margin-top: 12px; }
+    .signin-footer { margin-top: 12px; }
+}
+@media (max-width: 1000px) {
+    .signin-layout { grid-template-columns: 1fr; gap: 30px; max-width: 740px; padding: 35px 24px; }
+    .school-intro { padding: 0 8px; }
+    .school-intro h1 { font-size: 68px; margin-top: 18px; }
+    .school-intro h2 { font-size: 30px; }
+    .intro-rule { margin: 20px 0 16px; }
+    .school-intro > p { font-size: 16px; }
+    .signin-card { padding: 32px; }
+    .school-emblem { margin-top: 0; }
+    .school-emblem img { width: 90px; }
+    .signin-heading h2 { font-size: 30px; }
+    .school-login { background-image: linear-gradient(180deg, rgba(0, 32, 49, .87), rgba(0, 35, 48, .82)), url("../images/jrh-school-campus.jpg"); }
+}
+@media (max-width: 480px) {
+    .signin-layout { padding: 24px 16px; gap: 24px; }
+    .school-intro { padding: 0; }
+    .school-badge { font-size: 9px; gap: 8px; padding: 10px 12px; }
+    .school-badge > span { width: 9px; height: 9px; flex-basis: 9px; }
+    .school-intro h1 { font-size: 58px; letter-spacing: -3px; }
+    .school-intro h2 { font-size: 25px; letter-spacing: -.5px; }
+    .school-intro > p { font-size: 14px; }
+    .desktop-break { display: none; }
+    .signin-card { padding: 24px 20px; border-radius: 22px; }
+    .school-emblem { gap: 20px; }
+    .school-emblem > span { max-width: 60px; }
+    .school-emblem img { width: 78px; }
+    .signin-heading h2 { font-size: 27px; letter-spacing: -1px; }
+    .signin-heading > p { font-size: 14px; margin-bottom: 22px; }
+    .signin-field > label { font-size: 15px; }
+    .signin-input { padding: 0 12px; gap: 12px; }
+    .signin-input > input { font-size: 16px; }
+    .signin-options { font-size: 13px; gap: 12px; }
+    .remember-option { gap: 7px; }
+    .remember-option > input { width: 18px; height: 18px; }
+    .signin-submit { min-height: 54px; font-size: 20px; }
+    .access-note { padding: 12px; font-size: 12px; gap: 8px; }
+    .signin-footer { gap: 10px; margin-top: 22px; }
+    .signin-footer > p { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+}

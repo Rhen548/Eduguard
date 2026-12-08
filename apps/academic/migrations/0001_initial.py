@@ -63,8 +63,8 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('name', models.CharField(max_length=100)),
                 ('adviser', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='advisory_sections', to=settings.AUTH_USER_MODEL)),
-                ('grade_level', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='sections', to='prototype.gradelevel')),
-                ('school_year', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='sections', to='prototype.schoolyear')),
+                ('grade_level', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='sections', to='academic.gradelevel')),
+                ('school_year', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='sections', to='academic.schoolyear')),
             ],
         ),
         migrations.CreateModel(
@@ -73,8 +73,8 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('status', models.CharField(choices=[('ENROLLED', 'Enrolled'), ('TRANSFERRED', 'Transferred'), ('COMPLETED', 'Completed'), ('WITHDRAWN', 'Withdrawn')], default='ENROLLED', max_length=20)),
                 ('enrollment_date', models.DateField(blank=True, null=True)),
-                ('section', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='enrollments', to='prototype.classsection')),
-                ('student', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='enrollments', to='prototype.student')),
+                ('section', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='enrollments', to='academic.classsection')),
+                ('student', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='enrollments', to='academic.student')),
             ],
         ),
         migrations.AddConstraint(

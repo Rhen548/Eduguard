@@ -42,6 +42,7 @@
 
 
 {% block content %}
+    <p class="interface-hint">Report previews <span class="record-context-tag">Sample data</span></p>
 
 
     <!-- ================================================= -->
@@ -120,8 +121,7 @@
             </h3>
 
             <p>
-                Explore common reports your school may need,
-                and download sample CSV data.
+                Browse report previews and CSV exports.
             </p>
 
         </div>
@@ -215,8 +215,7 @@
 
             <!-- Report Description -->
             <p>
-                Time-in, time-out, attendance status,
-                and sample class trends.
+                Attendance records and class trends.
             </p>
 
 
@@ -266,25 +265,24 @@
 
             <!-- Report Description -->
             <p>
-                Completion summaries and missing
-                or late learning requirements.
+                Saved submission statuses and teacher-recorded missing requirements.
+                Open a requirement to print or export its actual roster.
             </p>
 
 
 
-            <!-- Download Requirements CSV -->
-            <button
+            <!-- Authorized database-backed requirement reports -->
+            <a
                 class="button button-outline"
-                type="button"
-                data-export="requirements"
+                href="{% url 'academic:requirements' %}"
             >
-                Download example CSV
+                Open requirement reports
 
                 <svg class="icon">
                     <use href="#i-down"></use>
                 </svg>
 
-            </button>
+            </a>
 
         </article>
 
@@ -317,8 +315,7 @@
 
             <!-- Report Description -->
             <p>
-                Sample concern indicators and
-                recommended human follow-ups.
+                Academic indicators and follow-ups.
             </p>
 
 
@@ -411,8 +408,7 @@
                 </h3>
 
                 <p>
-                    Sample school performance indicators
-                    for demonstration
+                    School performance preview
                 </p>
 
             </div>
@@ -539,34 +535,5 @@
     <!-- ================================================= -->
     <!-- SECTION 5: REPORT EXPORT INFORMATION             -->
     <!-- ================================================= -->
-
-    <div class="info-strip">
-
-
-        <!-- Download Icon -->
-        <svg class="icon">
-            <use href="#i-down"></use>
-        </svg>
-
-
-
-        <!-- Prototype Export Information -->
-        <div>
-
-            <strong>
-                Report exports in the prototype
-            </strong>
-
-            <p>
-                CSV buttons download fictional sample records
-                in your browser. The final system will support
-                permission-controlled, filtered reports and
-                additional PDF/Excel exports.
-            </p>
-
-        </div>
-
-    </div>
-
 
 {% endblock %}

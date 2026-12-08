@@ -1,0 +1,21 @@
+{% extends 'eduguard/base.html' %}{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'eduguard/css/attendance.css' %}"><script src="{% static 'eduguard/vendor/html5-qrcode/html5-qrcode.min.js' %}" defer></script><script src="{% static 'eduguard/js/teacher_attendance.js' %}?v=5" defer></script>{% endblock %}
+{% block heading_actions %}{% if role == 'admin' %}<a class="button button-light" href="{% url 'academic:gate_operators' %}">Gate operators</a><a class="button button-light" href="{% url 'academic:gate_contacts' %}">Guardian gate emails</a>{% endif %}{% endblock %}
+{% block content %}
+<div class="attendance-workspace" id="attendance-workspace" data-gate="true" data-server-now="{{ server_now }}" data-live-url="{% url 'academic:gate_live' %}" data-section="{{ selected_section.pk|default:'' }}" data-date="{{ attendance_date|date:'Y-m-d' }}">
+<div class="attendance-live-bar"><div><strong>Philippine time</strong><time id="attendance-clock" datetime="{{ server_now }}">Synchronizing clock</time></div><span id="attendance-live-status" role="status">Gate records refresh automatically.</span></div>
+<section class="surface-card"><form method="get" class="attendance-filter-form">{% for field in filter_form %}<div class="admin-form-field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}<button class="button button-primary">View records</button></form></section>
+{% if can_scan %}
+<section class="surface-card attendance-scanner" id="teacher-scanner" data-endpoint="{% url 'academic:gate_scan' %}" data-section="{{ selected_section.pk }}" data-date="{{ attendance_date|date:'Y-m-d' }}">
+<h3>Scan Kindergarten gate QR</h3><p>{{ selected_section }} &middot; {{ attendance_date|date:'M d, Y' }}</p>
+<form id="attendance-scan-form">{% csrf_token %}<fieldset class="attendance-modes"><legend>Gate movement</legend><label><input type="radio" name="mode" value="time_in" checked> Time-in</label><label><input type="radio" name="mode" value="time_out"> Time-out</label></fieldset></form>
+<p class="small-muted">Verify the student before scanning. Repeated scans retain the saved time and do not send another email. One arrival and departure are recorded per day. At dismissal, follow the school's authorized guardian release process.</p>
+<div class="attendance-camera-controls"><button class="button button-primary" id="attendance-start" type="button">Start camera</button><button class="button button-light" id="attendance-stop" type="button" disabled>Stop camera</button><label class="button button-light attendance-file-label">Scan QR image<input id="attendance-image" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Choose a student QR image"></label></div>
+<div id="attendance-reader" aria-label="QR camera preview"></div>
+<p class="small-muted">Camera access requires HTTPS or localhost and browser permission. Guardian email depends on consent, service availability, and daily allowance.</p>
+<div id="attendance-feedback" class="attendance-feedback" role="status" aria-live="polite">Select Time-in or Time-out, then scan.</div>
+</section>
+{% elif role == 'teacher' %}<p class="admin-note">Choose an active Kindergarten section and today's date to scan. Ask the Principal to check School Setup if no section is available.</p>{% endif %}
+{% include 'eduguard/includes/gate_records.html' %}
+</div>
+{% endblock %}

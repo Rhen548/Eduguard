@@ -1,0 +1,14 @@
+{% extends "eduguard/base.html" %}
+{% block heading_actions %}<a class="button button-light" href="{% url 'academic:requirement_detail' requirement.pk %}">Back to roster</a>{% endblock %}
+{% block content %}
+<div class="surface-card">
+    <div class="card-header"><div><h3>{{ record.student.last_name }}, {{ record.student.first_name }}</h3><p>{{ requirement.title }} · {{ record.student.lrn }}</p></div></div>
+    <form method="post" class="modal-body">
+        {% csrf_token %}
+        {% if form.errors %}<div class="modal-tip" role="alert">Please correct the errors below.{{ form.non_field_errors }}</div>{% endif %}
+        {% for field in form %}{% if field.is_hidden %}{{ field }}{% else %}<div><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<p class="input-hint" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}{% if field.errors %}<div role="alert" id="{{ field.auto_id }}_error">{{ field.errors }}</div>{% endif %}</div>{% endif %}{% endfor %}
+        <p class="modal-tip">Record the observed submission status. Every status or note change is saved with your account and timestamp in the history.</p>
+        <div class="modal-footer"><a class="button button-light" href="{% url 'academic:requirement_detail' requirement.pk %}">Cancel</a><button class="button button-primary" type="submit">Save status</button></div>
+    </form>
+</div>
+{% endblock %}

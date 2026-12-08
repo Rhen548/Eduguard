@@ -1,7 +1,7 @@
 
 /*
 ====================================================
-EDUGUARD INTERACTIVE PROTOTYPE
+EDUGUARD APPLICATION INTERACTIONS
 ====================================================
 
 Features:

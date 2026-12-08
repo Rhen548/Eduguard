@@ -1,0 +1,123 @@
+{% extends "eduguard/admin_overview.html" %}
+{% load static %}
+
+{% block extra_styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'eduguard/css/principal_dashboard.css' %}?v=3">
+{% endblock %}
+
+{% block page_heading %}
+<section class="pd-hero" aria-labelledby="pd-title">
+  <div class="pd-hero-copy">
+    <p class="pd-eyebrow">EDUGUARD <span aria-hidden="true">&bull;</span> ACADEMIC MONITORING</p>
+    <h1 id="pd-title">{{ page_title }}</h1>
+    <p>{{ page_subtitle }}</p>
+    <div class="pd-active-year"><strong>Active school year</strong>
+      {% for year in active_years %}<span>{{ year.name }}</span>{% empty %}<span>No active school year</span>{% endfor %}
+    </div>
+  </div>
+  <div class="pd-hero-actions heading-actions">{% block heading_actions %}{{ block.super }}{% endblock %}</div>
+</section>
+{% if not active_years %}<p class="admin-note">Ask the ICT Coordinator to activate the school year, or use Advanced Administration when recovery support is needed.</p>{% elif active_years|length > 1 %}<p class="admin-note">Multiple years are active. Use Activate in School Setup to select exactly one.</p>{% endif %}
+{% endblock %}
+
+{% block overview_summary %}
+<div class="pd-dashboard">
+  {% include 'eduguard/includes/principal_summary_controls.html' %}
+  {% for message in messages %}<p class="demo-banner{% if message.tags %} eg-message-{{ message.tags }}{% endif %}" role="status">{{ message }}</p>{% endfor %}
+
+  {% if summary_valid %}
+  <section class="pd-glance" aria-labelledby="pd-glance-title">
+    <div class="pd-section-heading"><h2 id="pd-glance-title">School at a glance</h2><p>Live counts from your saved records.</p></div>
+    <dl class="pd-open-stats" aria-label="Actual school records">
+      {% for stat in dashboard_visuals.school_stats %}
+      <div><span class="pd-stat-icon" aria-hidden="true"><svg class="icon"><use href="#{{ stat.icon }}"></use></svg></span><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+
+  <section class="pd-chart-grid" aria-label="Attendance and academic monitoring">
+    <article class="pd-panel pd-attendance" aria-labelledby="pd-attendance-title">
+      <div class="pd-chart-heading"><div><h2 id="pd-attendance-title">Attendance records</h2><p>{{ dashboard_visuals.attendance.start|date:'d M Y' }} &ndash; {{ dashboard_visuals.attendance.end|date:'d M Y' }}</p></div>
+        <ul class="pd-chart-legend" aria-label="Attendance chart legend"><li><span class="pd-key pd-key-in"></span>Time-in records</li><li><span class="pd-key pd-key-out"></span>Completed time-outs</li></ul>
+      </div>
+      <p class="pd-chart-scope">Daily record counts for the selected date and preceding six days{% if summary_filter.cleaned_data.school_year %} &middot; {{ summary_filter.cleaned_data.school_year.name }}{% else %} &middot; All school years{% endif %}.</p>
+      <div class="pd-line-scroll" tabindex="0" role="region" aria-label="Seven-day attendance chart">
+        <svg class="pd-line-chart" viewBox="0 0 720 232" role="img" aria-labelledby="pd-line-title pd-line-description">
+          <title id="pd-line-title">Saved daily time-in and completed time-out records</title>
+          <desc id="pd-line-description">Counts from saved attendance records. Days without scans have zero recorded scans; this is not an absence classification. The exact counts are also available in the accompanying table.</desc>
+          <defs><linearGradient id="pd-area-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b9b87" stop-opacity=".25"/><stop offset="100%" stop-color="#0b9b87" stop-opacity=".025"/></linearGradient></defs>
+          {% for tick in dashboard_visuals.attendance.ticks %}<line class="pd-grid-line" x1="44" x2="694" y1="{{ tick.y }}" y2="{{ tick.y }}"/><text class="pd-axis-label" x="33" y="{{ tick.y }}" text-anchor="end" dominant-baseline="middle">{{ tick.value }}</text>{% endfor %}
+          <text class="pd-axis-label" x="13" y="106" text-anchor="middle" transform="rotate(-90 13 106)">Count</text>
+          <polygon points="{{ dashboard_visuals.attendance.area }}" fill="url(#pd-area-fill)"/>
+          <polyline class="pd-line pd-time-in" points="{{ dashboard_visuals.attendance.time_in_points }}"/>
+          <polyline class="pd-line pd-time-out" points="{{ dashboard_visuals.attendance.time_out_points }}"/>
+          {% for day in dashboard_visuals.attendance.days %}
+          <circle class="pd-point pd-time-in" cx="{{ day.x }}" cy="{{ day.in_y }}" r="4"><title>{{ day.label }}: {{ day.time_in }} time-in record{{ day.time_in|pluralize }}</title></circle>
+          <circle class="pd-point pd-time-out" cx="{{ day.x }}" cy="{{ day.out_y }}" r="4"><title>{{ day.label }}: {{ day.time_out }} completed time-out{{ day.time_out|pluralize }}</title></circle>
+          <text class="pd-axis-label" x="{{ day.x }}" y="216" text-anchor="middle">{{ day.label }}</text>
+          {% endfor %}
+        </svg>
+      </div>
+      <table class="pd-data-table admin-sr-only"><caption>Saved daily attendance chart values</caption><thead><tr><th scope="col">Date</th><th scope="col">Time-in records</th><th scope="col">Completed time-outs</th></tr></thead><tbody>{% for day in dashboard_visuals.attendance.days %}<tr><th scope="row">{{ day.date }}</th><td>{{ day.time_in }}</td><td>{{ day.time_out }}</td></tr>{% endfor %}</tbody></table>
+      {% if not dashboard_visuals.attendance.has_records %}<p class="pd-empty">No attendance scans recorded in this date range.</p>{% endif %}
+      <div class="pd-selected-day"><strong>{{ dashboard_visuals.attendance.end|date:'d M' }} <span class="pd-date-zone">PHT</span></strong>{% for metric in dashboard_visuals.attendance.metrics %}<a href="{{ metric.url }}"><span>{{ metric.label }} <b>{{ metric.value }}</b></span><span class="pd-record-link">Open records <span aria-hidden="true">&rarr;</span></span></a>{% endfor %}</div>
+    </article>
+
+    <article class="pd-panel pd-requirements" aria-labelledby="pd-requirements-title">
+      <div class="pd-chart-heading"><div><h2 id="pd-requirements-title">Requirement submissions</h2><p>Teacher-recorded statuses &middot; selected school year</p></div></div>
+      <div class="pd-requirement-body">
+        <div class="pd-ring{% if not dashboard_visuals.requirements.total %} pd-ring-empty{% endif %}" style="--pd-submitted-end:{{ dashboard_visuals.requirements.submitted_end }}%;--pd-pending-end:{{ dashboard_visuals.requirements.pending_end }}%;" role="img" aria-label="Requirement statuses: {% for status in dashboard_visuals.requirements.statuses %}{{ status.count }} {{ status.label|lower }}{% if not forloop.last %}, {% endif %}{% endfor %}."><div><strong>{{ dashboard_visuals.requirements.total }}</strong><span>Recorded<br>statuses</span></div></div>
+        <dl class="pd-status-list">{% for status in dashboard_visuals.requirements.statuses %}<div><dt><span class="pd-status-dot pd-{{ status.tone }}" aria-hidden="true"></span>{{ status.label }}</dt><dd>{{ status.count }}</dd></div>{% endfor %}</dl>
+      </div>
+      {% if not dashboard_visuals.requirements.total %}<p class="pd-empty">No saved requirement statuses in this school year.</p>{% endif %}
+      <p class="pd-footnote">Requirement statuses are separate from attendance and grades.</p>
+    </article>
+
+    <article class="pd-panel pd-lessons" aria-labelledby="pd-lessons-title">
+      <div class="pd-chart-heading"><div><h2 id="pd-lessons-title">Lesson-plan review</h2><p>{{ dashboard_visuals.lesson_plans.total }} submitted lesson plan{{ dashboard_visuals.lesson_plans.total|pluralize }} &middot; selected school year</p></div></div>
+      <div class="pd-bars">{% for status in dashboard_visuals.lesson_plans.bars %}<div class="pd-bar-row"><span>{{ status.label }}</span><div class="pd-bar-track" role="img" aria-label="{{ status.label }}: {{ status.count }} of {{ dashboard_visuals.lesson_plans.total }} submitted lesson plans"><span class="pd-bar-fill pd-{{ status.tone }}" style="width:{{ status.width }}%;"></span></div><strong>{{ status.count }}</strong></div>{% empty %}<p class="pd-empty">No lesson-plan submissions recorded in this school year.</p>{% endfor %}</div>
+      {% if dashboard_visuals.lesson_plans.zero_statuses %}<p class="pd-zero-statuses">{% for status in dashboard_visuals.lesson_plans.zero_statuses %}<span>{{ status.label }} <strong>{{ status.count }}</strong></span>{% endfor %}</p>{% endif %}
+    </article>
+
+    <article class="pd-panel pd-grades" aria-labelledby="pd-grades-title">
+      <div class="pd-grade-heading"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><h2 id="pd-grades-title">Grade Management</h2></div>
+      <dl class="pd-grade-list" aria-label="Saved attendance and grade records">{% for metric in dashboard_visuals.grades %}<div><dt>{{ metric.label }}</dt><dd><strong>{{ metric.value }}</strong>{% if metric.url %}<a href="{{ metric.url }}" aria-label="Open {{ metric.label|lower }}">Open records <span aria-hidden="true">&rarr;</span></a>{% endif %}</dd></div>{% endfor %}</dl>
+      <p class="pd-footnote"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>Quarterly Grades require a confirmed school policy. Missing grades are not failing grades.</p>
+    </article>
+  </section>
+
+  <section class="pd-more-records" aria-labelledby="pd-more-title">
+    <div class="pd-section-heading"><h2 id="pd-more-title">More school records</h2><p>Account, teaching, and instructional-monitoring totals.</p></div>
+    <dl class="pd-record-ledger" aria-label="Saved monitoring totals">{% for label,value in additional_statistics %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block module_readiness %}
+<section class="pd-modules" aria-labelledby="pd-modules-title">
+  <header class="pd-modules-heading">
+    <h2 id="pd-modules-title">Module readiness</h2>
+    <p>Access your school's academic monitoring modules.</p>
+  </header>
+  <div class="pd-module-grid">
+    {% for label,status,description,route in module_statuses %}
+    <article class="pd-module-card" data-module="{{ route }}" aria-labelledby="pd-module-{{ route }}">
+      <span class="pd-module-icon" aria-hidden="true"><svg class="icon"><use href="{% if route == 'attendance' %}#i-calendar{% elif route == 'grades' %}#i-book{% elif route == 'lesson_plans' %}#i-clipboard{% elif route == 'requirements' %}#i-file{% elif route == 'early_warning' %}#i-brain{% else %}#i-heart{% endif %}"></use></svg></span>
+      <h3 id="pd-module-{{ route }}">{{ label }}</h3>
+      <p>{{ description }}</p>
+      <div class="pd-module-actions"><a class="button button-outline pd-module-link" href="{% url 'academic:'|add:route %}"><span>Open {{ label }}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block school_oversight %}
+{% include 'eduguard/includes/principal_school_oversight.html' %}
+{% endblock %}
+
+{% block recent_administrator_activity %}
+{% include 'eduguard/includes/principal_recent_activity.html' %}
+{% endblock %}

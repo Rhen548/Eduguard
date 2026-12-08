@@ -1,0 +1,12 @@
+{% extends "eduguard/base.html" %}{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'eduguard/css/principal_attendance.css' %}?v=1"><script src="{% static 'eduguard/js/principal_attendance.js' %}?v=1" defer></script>{% endblock %}
+{% block heading_actions %}<a class="button button-light" href="{% url 'academic:attendance_review' %}">Review daily attendance</a>{% if selection_valid %}<a class="button button-light" href="{% url 'academic:principal_attendance_export' %}?{{ filter_query }}">Export attendance CSV</a>{% endif %}{% endblock %}
+{% block content %}<div class="pa-workspace" id="principal-attendance" data-server-now="{{ server_now }}" {% if selection_valid %}data-live-url="{% url 'academic:principal_attendance_live' %}?{{ page_query }}"{% endif %}>
+<div class="pa-live-bar"><div><strong>Philippine time</strong><time id="pa-clock" datetime="{{ server_now }}">Synchronizing clock...</time></div><span id="pa-live-status" role="status">{% if selection_valid %}Saved records refresh every 10 seconds.{% else %}Correct the highlighted filters to view records.{% endif %}</span></div>
+<p class="interface-hint">View attendance records by class and date.</p>
+<section class="surface-card pa-filters"><h3>Attendance filters</h3><form method="get" id="pa-filter-form">
+{% if filter_form.errors %}<div class="pa-error" role="alert"><strong>Please correct the highlighted filters.</strong>{{ filter_form.non_field_errors }}</div>{% endif %}
+<div class="pa-filter-grid">{% for field in filter_form %}<div class="pa-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<p class="pa-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}{% if field.errors %}<div class="pa-error" id="{{ field.auto_id }}_error" role="alert">{{ field.errors }}</div>{% endif %}</div>{% endfor %}</div>
+<div class="pa-actions"><button class="button button-primary" type="submit">Apply filters</button><a class="button button-light" href="{% url 'academic:attendance' %}">Reset to today</a></div></form></section>
+{% include "eduguard/includes/principal_attendance_records.html" %}
+</div>{% endblock %}

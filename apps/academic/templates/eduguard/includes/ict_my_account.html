@@ -1,0 +1,20 @@
+<div class="my-account-workspace{% if password_reset %} ma-password{% endif %}">
+{% for message in messages %}<p class="ma-notice" role="status">{{ message }}</p>{% endfor %}
+<section class="ma-identity" aria-label="Your account">
+ <div class="ma-identity-main"><span class="ma-avatar" aria-hidden="true">{{ account.first_name|default:account.username|slice:':1'|upper }}{{ account.last_name|slice:':1'|upper }}</span><div class="ma-person"><h2>{{ account.get_full_name|default:account.username }}</h2><p class="ma-username">@{{ account.username }}</p></div></div>
+ <div class="ma-identity-meta"><p class="ma-role"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>{{ account.get_role_display }}</p><span class="ma-account-status{% if not account.is_active %} is-inactive{% endif %}"><span aria-hidden="true"></span>{{ account.is_active|yesno:'Active account,Inactive account' }}</span></div>
+</section>
+<div class="ma-details-layout">
+ <section class="surface-card ma-editor" aria-labelledby="ma-editor-title">
+  <header class="ma-editor-header"><span class="ma-section-icon" aria-hidden="true"><svg class="icon"><use href="{% if password_reset %}#i-shield{% else %}#i-users{% endif %}"></use></svg></span><div><h2 id="ma-editor-title">{% if password_reset %}New password{% else %}Account details{% endif %}</h2><p>{% if password_reset %}Update your account password securely.{% else %}Your profile and recovery email{% endif %}</p></div></header>
+  <form method="post" class="admin-form ma-form"{% if password_reset %} autocomplete="off"{% endif %}>
+   {% csrf_token %}{% include 'eduguard/includes/admin_form_fields.html' %}
+   <div class="admin-form-actions ma-actions"><a class="button button-light ma-cancel" href="{% url back_route %}">Cancel</a><button class="button button-primary ma-save" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{% if password_reset %}Set new password{% else %}Save account{% endif %}</button></div>
+  </form>
+ </section>
+ {% if not password_reset %}<aside class="ma-sidebar" aria-label="Account security"><section class="ma-security">
+  <div class="ma-security-heading"><span class="ma-security-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span><h2>Account security</h2></div>
+  <div class="ma-security-section"><h3>Password</h3><p>Manage your sign-in password.</p><a class="button ma-password-link" href="{% url 'academic:my_password' %}">Change my password<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+  <div class="ma-security-section ma-recovery"><h3>Recovery email</h3><p class="ma-email">{{ account.email|default:'Not set' }}</p><p>Used for forgot-password OTP.</p></div>
+ </section></aside>{% endif %}
+</div></div>

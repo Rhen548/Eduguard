@@ -1,0 +1,8 @@
+# Separate research environment; do not install into EduGuard's Django .venv.
+ipykernel>=6.29,<8
+nbclient>=0.10,<1
+nbformat>=5.10,<6
+pandas>=2.2,<3
+numpy>=2,<3
+scikit-learn>=1.6,<2
+matplotlib>=3.9,<4

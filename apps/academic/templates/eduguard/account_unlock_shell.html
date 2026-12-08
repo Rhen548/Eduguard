@@ -1,0 +1,10 @@
+{% extends "eduguard/password_reset_shell.html" %}
+{% load static %}
+{% block recovery_extra_styles %}<link rel="stylesheet" href="{% static 'eduguard/css/account_unlock.css' %}?v=2">{% endblock %}
+{% block recovery_body_attrs %} class="unlock-recovery"{% endblock %}
+{% block recovery_description %}Secure account unlock for authorized Julio R. Hernandez Integrated School personnel.{% endblock %}
+{% block recovery_steps %}
+<div><span class="step-icon">01</span><div><strong>Identify</strong><small>Enter your username and registered email</small></div></div>
+<div><span class="step-icon">02</span><div><strong>Verify</strong><small>Enter the emailed unlock code</small></div></div>
+<div><span class="step-icon">03</span><div><strong>Sign in</strong><small>Use your current password</small></div></div>
+{% endblock %}

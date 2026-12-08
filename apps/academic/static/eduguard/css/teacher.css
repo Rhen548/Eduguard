@@ -1,0 +1,25 @@
+.teacher-interface { font-size: 15px; color: #243b53; }
+.teacher-interface .nav-link { font-size: 14px; }
+.teacher-interface .page-heading p, .teacher-interface .card-header p, .teacher-interface .section-head p { font-size: 14px; line-height: 1.6; color: #52647a; }
+.teacher-interface .card-header h3, .teacher-interface .section-head h3 { font-size: 18px; }
+.teacher-interface .button, .teacher-interface .button-link, .teacher-interface .text-link { font-size: 13px; }
+.teacher-interface .button { min-height: 42px; height: auto; padding: 10px 14px; }
+.teacher-interface .data-table td { font-size: 14px; line-height: 1.6; }
+.teacher-interface .data-table th { font-size: 12px; color: #52647a; }
+.teacher-interface .data-table td p { font-size: 13px; color: #52647a; }
+.teacher-interface .status, .teacher-interface .table-bottom { font-size: 12px; }
+.teacher-interface .table-bottom { color: #52647a; }
+.teacher-interface .status-approved { color: #087651; background: #e5f4ec; }
+.teacher-interface .status-high { color: #a52a36; background: #ffedf0; }
+.teacher-interface .status-review { color: #405aa4; background: #eff2ff; }
+.teacher-interface .text-link { color: #087f78; }
+.teacher-interface .button-primary { color: #fff; background: linear-gradient(135deg, #087f78, #006660); }
+.teacher-interface .button-light { color: #39536e; }
+.teacher-interface .text-input, .teacher-interface .select-input, .teacher-interface .search-field input { font-size: 16px; }
+.teacher-interface .form-label { font-size: 15px; }
+.teacher-interface .modal-tip, .teacher-interface .input-hint, .teacher-interface .demo-banner { font-size: 13px; line-height: 1.6; }
+.teacher-interface .demo-banner { color: #356760; }
+.teacher-interface .profile-copy strong { font-size: 14px; }
+.teacher-interface .profile-copy span { font-size: 12px; }
+.teacher-interface .teacher-dashboard-actions { min-width: 0; }
+@media (max-width: 650px) { .teacher-interface .heading-actions { flex-wrap: wrap; } }

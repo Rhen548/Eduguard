@@ -1,0 +1,14 @@
+{% extends "eduguard/base.html" %}{% load static %}
+{% block extra_styles %}{% if role == 'ict' and resource == 'students' %}<link rel="stylesheet" href="{% static 'eduguard/css/ict_students.css' %}?v=1">{% endif %}{% if resource == 'subjects' or resource == 'teaching-assignments' %}<link rel="stylesheet" href="{% static 'eduguard/css/subject_setup.css' %}">{% endif %}{% endblock %}
+{% block page_heading %}{% if role == 'ict' and resource == 'students' %}{% include 'eduguard/includes/ict_student_heading.html' %}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block heading_actions %}<a class="button button-light" href="{% url 'academic:school_setup' resource %}">Back to list</a>{% endblock %}
+{% block content %}
+<div class="surface-card admin-form-card{% if role == 'ict' and resource == 'students' %} sd-editor{% endif %}"><div class="card-header"><div><h3>Record details</h3><p>Enter the information below. Existing records are kept when you save changes.</p></div></div>
+<form method="post" class="admin-form"{% if resource == 'teaching-assignments' %} data-subject-options="{% url 'academic:assignment_subject_options' %}" data-assignment="{{ instance.pk|default:'' }}"{% endif %}>{% csrf_token %}
+{% include "eduguard/includes/admin_form_fields.html" %}
+{% if resource == 'school-years' %}<p class="modal-tip">Save the year first, then use Activate in the list to switch the active year. This form does not change which year is active.</p>{% endif %}
+{% if resource == 'teaching-assignments' %}<p class="modal-tip">Select an active Teacher account. Access is effective only while the assignment, subject, account, and school year are active.</p>{% endif %}
+<div class="admin-form-actions"><a class="button button-light" href="{% url 'academic:school_setup' resource %}">Cancel</a><button class="button button-primary" type="submit">{% if instance %}Save changes{% else %}Save record{% endif %}</button></div>
+</form></div>
+{% if resource == 'teaching-assignments' %}<script src="{% static 'eduguard/js/subject_assignment.js' %}" defer></script>{% endif %}
+{% endblock %}

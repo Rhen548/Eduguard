@@ -1,0 +1,22 @@
+{% extends "eduguard/account_unlock_shell.html" %}
+{% load static %}
+{% block title %}Verify Unlock Code{% endblock %}
+{% block recovery_content %}
+<section class="recovery-stage" aria-labelledby="unlockVerifyTitle">
+<div class="stage-icon" aria-hidden="true">✉</div>
+<h2 id="unlockVerifyTitle">Verify your unlock code</h2>
+<p class="stage-description">If your details match an eligible locked account, we sent a six-digit unlock code. Check your inbox or spam folder. Use the latest unlock email; its code expires after 5 minutes.</p>
+<form method="post" autocomplete="off">{% csrf_token %}
+{% for field in form %}<div class="unlock-field"><label class="field-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<p class="field-error" id="{{ field.auto_id }}_error" role="alert">{{ field.errors|striptags }}</p>{% endif %}</div>{% endfor %}
+{% if error %}<p class="field-error" role="alert">{{ error }}</p>{% endif %}
+<button class="recovery-button" type="submit">Verify and unlock <span aria-hidden="true">→</span></button>
+</form>
+{% if resend_username and resend_email %}<form method="post" action="{% url 'academic:unlock_request' %}" class="recovery-secondary-action">{% csrf_token %}
+<input type="hidden" name="username" value="{{ resend_username }}"><input type="hidden" name="email" value="{{ resend_email }}">
+<button class="unlock-resend-button" type="submit" data-unlock-resend data-seconds="{{ resend_seconds }}"{% if resend_seconds %} disabled{% endif %}>Request a new unlock code{% if resend_seconds %} ({{ resend_seconds }}s){% endif %}</button>
+<noscript><p>Refresh this page after 60 seconds to request another code.</p></noscript>
+</form>{% endif %}
+<p class="recovery-secondary-action"><a href="{% url 'academic:unlock_request' %}">Use different account details</a></p>
+</section>
+<script defer src="{% static 'eduguard/js/account_unlock.js' %}?v=1"></script>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "eduguard/base.html" %}
+{% block heading_actions %}
+<a class="button button-light" href="{% url 'academic:admin_reports' %}{% if summary_query %}?{{ summary_query }}{% endif %}">Reports</a>
+{% if role == 'ict' %}
+<a class="button button-light" href="{% url 'academic:school_setup' 'school-years' %}">School Setup</a>
+<a class="button button-primary" href="{% url 'academic:admin_account_create' %}">Create user</a>
+{% else %}
+<a class="button button-light" href="{% url 'academic:lesson_schedules' %}">Submission schedules</a>
+<a class="button button-primary" href="{% url 'academic:lesson_plans' %}">Review lesson plans</a>
+{% endif %}
+{% endblock %}
+{% block content %}
+{% block overview_summary %}
+{% include 'eduguard/includes/principal_summary_controls.html' %}
+{% for message in messages %}<p class="demo-banner{% if message.tags %} eg-message-{{ message.tags }}{% endif %}" role="status">{{ message }}</p>{% endfor %}
+{% if role == 'ict' %}<p class="admin-note">Manage accounts, school setup and login security.</p>{% endif %}
+<div class="admin-note"><strong>Active school year</strong>
+{% for year in active_years %}<p>{{ year.name }}</p>{% empty %}<p>No active school year. {% if role == 'ict' %}Activate one in School Setup before assigning current-year class work.{% else %}Ask the ICT Coordinator to activate the school year, or use Advanced Administration when recovery support is needed.{% endif %}</p>{% endfor %}
+{% if active_years|length > 1 %}<p>Multiple years are active. Use Activate in School Setup to select exactly one.</p>{% endif %}
+</div>
+<section class="section-head"><div><h3>School at a glance</h3><p>Live counts from your saved records.</p></div></section>
+<section class="metric-grid" aria-label="Actual school records">
+{% for label,value in statistics|slice:':4' %}<div class="compact-metric"><div><small>{{ label }}</small><strong>{{ value }}</strong></div></div>{% endfor %}
+</section>
+{% if principal_summary and summary_valid %}
+<section class="section-head"><div><h3>Attendance and academic monitoring</h3><p>Records for the selected school year and date.</p></div></section>
+<section class="metric-grid" aria-label="Saved attendance and grade records">{% for metric in monitoring_metrics %}<a class="compact-metric" href="{{ metric.url }}"><div><small>{{ metric.label }}</small><strong>{{ metric.value }}</strong><span class="admin-help">Open records &rarr;</span></div></a>{% endfor %}</section>
+{% endif %}
+{% if role == 'ict' %}<section class="section-head"><div><h3>School management</h3><p>Manage school records, user accounts, and assigned roles inside EduGuard.</p></div></section>
+<div class="report-grid">
+{% for key,title,description in setup_cards %}<article class="surface-card report-card"><h3>{{ title }}</h3><p>{{ description }}</p><a class="button button-outline" href="{% url 'academic:school_setup' key %}">Manage {{ title|lower }}</a></article>{% endfor %}
+<article class="surface-card report-card"><h3>User accounts</h3><p>Create accounts, assign roles, reset passwords, and manage active status.</p><a class="button button-outline" href="{% url 'academic:admin_accounts' %}">Manage accounts</a></article>
+<article class="surface-card report-card"><h3>Login security</h3><p>Review failed attempts and reset a selected username/IP lockout.</p><a class="button button-outline" href="{% url 'academic:admin_login_security' %}">Open login security</a></article>
+</div>
+{% endif %}
+<section class="section-head"><div><h3>More school records</h3><p>Account, teaching, and instructional-monitoring totals.</p></div></section>
+<section class="metric-grid" aria-label="Saved monitoring totals">{% if principal_summary %}{% for label,value in additional_statistics %}<div class="compact-metric"><div><small>{{ label }}</small><strong>{{ value }}</strong></div></div>{% endfor %}{% else %}{% for label,value in statistics|slice:'4:' %}<div class="compact-metric"><div><small>{{ label }}</small><strong>{{ value }}</strong></div></div>{% endfor %}{% endif %}</section>
+{% endblock %}
+{% if role == 'admin' %}
+{% block module_readiness %}
+<section class="section-head"><div><h3>Module readiness</h3><p>Open school monitoring tools.</p></div></section>
+<div class="report-grid">{% for label,status,description,route in module_statuses %}<article class="surface-card report-card"><h3>{{ label }}</h3><p>{{ description }}</p><a class="button button-outline" href="{% url 'academic:'|add:route %}">Open {{ label }}</a></article>{% endfor %}</div>
+{% endblock %}
+<section class="section-head"><div><h3>Instructional monitoring</h3><p>These modules use saved records and authorized downloads.</p></div></section>
+<div class="heading-actions">
+<a class="button button-light" href="{% url 'academic:learning_materials' %}">Learning materials</a>
+<a class="button button-light" href="{% url 'academic:lesson_plans' %}">Lesson-plan submissions</a>
+<a class="button button-light" href="{% url 'academic:lesson_schedules' %}">Lesson-plan schedules</a>
+<a class="button button-light" href="{% url 'academic:requirements' %}">Requirement statuses</a>
+</div>
+{% block school_oversight %}
+<section class="section-head"><div><h3>School oversight</h3><p>Manage administrator access and review school activity.</p></div></section>
+<div class="report-grid">
+<article class="surface-card report-card"><h3>Administrator accounts</h3><p>Authorize Principal and ICT Coordinator access.</p><a class="button button-outline" href="{% url 'academic:principal_administrators' %}">Manage administrators</a></article>
+<article class="surface-card report-card"><h3>Activity log</h3><p>Review recorded account, school setup, and academic monitoring actions.</p><a class="button button-outline" href="{% url 'academic:admin_activity' %}">Review activity</a></article>
+<article class="surface-card report-card"><h3>Advanced Administration</h3><p>Open school setup and technical recovery controls when ICT support is unavailable.</p><a class="button button-outline" href="{% url 'academic:advanced_administration' %}">Open advanced controls</a></article>
+</div>
+{% endblock %}
+{% endif %}
+{% block recent_administrator_activity %}
+<div class="surface-card table-card">
+<div class="card-header"><div><h3>Recent administrator activity</h3><p>Recorded account, school-setup, attendance, lesson-review and grading actions.</p></div></div>
+<div class="table-overflow" tabindex="0" role="region" aria-label="Recent administrator activity"><table class="data-table"><caption class="admin-sr-only">Recent administrator activity</caption><thead><tr><th scope="col">WHEN</th><th scope="col">ACCOUNT</th><th scope="col">RECORD</th><th scope="col">ACTION</th></tr></thead><tbody>
+{% for entry in recent_activity %}<tr><td>{{ entry.action_time|date:'M d, Y g:i A' }}</td><td>{{ entry.user }}</td><td>{{ entry.object_repr }}</td><td>{{ entry.get_change_message }}</td></tr>{% empty %}<tr><td class="admin-empty-cell" colspan="4">No administrator actions recorded yet. Saved account and setup changes will appear here.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
+{% endblock %}

@@ -1,0 +1,62 @@
+{
+  "model_version": "OULAD final research candidate / 20261113_211916_705867_e49d42",
+  "artifact": "final_model/model.joblib",
+  "artifact_sha256": "42b9ed01a1318b172fafeaac5755955a4a30af87fcb15516897beb7caeea608c",
+  "source_run": "20261113_211916_705867_e49d42",
+  "training_dataset": "OULAD",
+  "cutoff_day": 56,
+  "features": [
+    "early_assessments_due",
+    "early_submissions_completed",
+    "early_completion_rate",
+    "days_since_last_submission",
+    "early_on_time_completion_rate",
+    "early_mean_submission_delay",
+    "early_submission_day_span"
+  ],
+  "threshold": 0.4600246696484833,
+  "positive_outcomes": [
+    "Fail",
+    "Withdrawn"
+  ],
+  "negative_outcomes": [
+    "Pass",
+    "Distinction"
+  ],
+  "reference_ranges": {
+    "early_assessments_due": {
+      "min": 1.0,
+      "max": 4.0
+    },
+    "early_submissions_completed": {
+      "min": 0.0,
+      "max": 4.0
+    },
+    "early_completion_rate": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "days_since_last_submission": {
+      "min": 0.0,
+      "max": 55.0
+    },
+    "early_on_time_completion_rate": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "early_mean_submission_delay": {
+      "min": -23.0,
+      "max": 36.0
+    },
+    "early_submission_day_span": {
+      "min": 0.0,
+      "max": 65.0
+    }
+  },
+  "reference_partition": "Model-development rows only",
+  "scope": "OULAD research prototype",
+  "school_validated": false,
+  "automatic_school_action": false,
+  "integration_status": "not integrated",
+  "input_aggregation": "Backend adapter not connected; same cutoff/feature rules are required."
+}

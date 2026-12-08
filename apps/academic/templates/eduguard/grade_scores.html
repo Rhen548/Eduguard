@@ -1,0 +1,35 @@
+{% extends "eduguard/base.html" %}{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'eduguard/css/grades.css' %}?v=5">{% endblock %}
+{% block heading_actions %}<a class="button button-light" href="{% url 'academic:gradebook_detail' book.pk %}">Back to gradebook</a>{% endblock %}
+{% block content %}
+<div class="gr-workspace"><section class="surface-card gr-card">
+<h3>{{ assessment.title }} &middot; {{ assessment_label }}</h3>
+<p>Maximum score: <strong>{{ assessment.max_score }}</strong>. Date: {{ assessment.assessment_date|date:'M d, Y' }}. Due: {{ assessment.due_date|date:'M d, Y' }}.</p>
+<p class="gr-note">Enter earned raw scores, e.g. 18 for a quiz with maximum 20. Blank means unrecorded; 0 means a recorded zero. Submission tracking is separate from grading: select Unknown / not reviewed, Submitted with its actual date, or Confirmed not submitted with an as-of date. Only the displayed page is saved.</p>
+{% if not readonly %}<form method="post" data-grade-form>{% csrf_token %}{{ form.version }}{% endif %}
+{% if form.errors %}<div class="gr-error" role="alert"><strong>Please correct the score sheet.</strong>{{ form.non_field_errors }}{% if form.version.errors %}<p>Reload this page before saving.</p>{% endif %}</div>{% endif %}
+<div class="table-overflow"><table class="data-table gr-assessments">
+<thead><tr><th scope="col">Student / LRN</th><th scope="col">Raw score</th><th scope="col">Submission tracking</th></tr></thead>
+<tbody>{% for row in score_rows %}<tr>
+<td>{{ row.student.last_name }}, {{ row.student.first_name }}<small>{{ row.student.lrn }}</small></td>
+<td>{% if readonly %}{{ row.raw_display }}{% else %}
+<label class="gr-sr-only" for="{{ row.score.id_for_label }}">{{ row.score.label }}</label>{{ row.score }}
+{% if row.score.errors %}<div id="{{ row.score.auto_id }}_error" class="gr-error">{{ row.score.errors }}</div>{% endif %}
+{% endif %}</td>
+<td>{% if readonly %}{{ row.submission_label }}
+{% if row.submitted_on %}<small>Submitted: {{ row.submitted_on|date:'M d, Y' }}</small>{% endif %}
+{% if row.submission_as_of %}<small>Not submitted as of {{ row.submission_as_of|date:'M d, Y' }}</small>{% endif %}
+{% else %}<div data-submission-cell>
+<label for="{{ row.status.id_for_label }}">Submission status</label>{{ row.status }}{{ row.status.errors }}
+<div data-submission-date><label for="{{ row.submitted.id_for_label }}">Actual submission date</label>{{ row.submitted }}
+{% if row.submitted.errors %}<div id="{{ row.submitted.auto_id }}_error" class="gr-error">{{ row.submitted.errors }}</div>{% endif %}</div>
+<div data-submission-asof><label for="{{ row.asof.id_for_label }}">Confirmed not submitted as of</label>{{ row.asof }}{{ row.asof.errors }}</div>
+</div>{% endif %}</td>
+</tr>{% endfor %}</tbody></table></div>
+{% if not readonly %}
+<div class="gr-field"><label for="{{ form.reason.id_for_label }}">{{ form.reason.label }} *</label>{{ form.reason }}{% if form.reason.errors %}<div id="{{ form.reason.auto_id }}_error" class="gr-error">{{ form.reason.errors }}</div>{% endif %}</div>
+<button class="button button-primary" type="submit">Save this page of scores</button></form>
+{% else %}<p class="gr-note">Read-only assessment review. Only the active subject Teacher can change scores.</p>{% endif %}
+<div class="gr-actions"><span>Page {{ score_page.number }} of {{ score_page.paginator.num_pages }}</span>{% if score_page.has_previous %}<a href="?page={{ score_page.previous_page_number }}">Previous page</a>{% endif %}{% if score_page.has_next %}<a href="?page={{ score_page.next_page_number }}">Next page</a>{% endif %}</div>
+</section></div>{% endblock %}
+{% block scripts %}<script src="{% static 'eduguard/js/grade_forms.js' %}?v=1" defer></script><script src="{% static 'eduguard/js/submission_tracking.js' %}?v=1" defer></script>{% endblock %}

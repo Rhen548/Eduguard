@@ -1,0 +1,6 @@
+body .admin-form-fields .subject-grade-field { grid-column: 1 / -1; margin: 0; padding: 18px; border: 1px solid #d6e1eb; border-radius: 10px; min-width: 0; }
+body .subject-grade-field legend { padding: 0 7px; font-size: 14px; font-weight: 650; color: #173b50; }
+body .subject-grade-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 10px 18px; }
+body .subject-grade-options label { display: flex; align-items: center; gap: 9px; margin: 0; min-height: 36px; font-weight: 500; }
+body .subject-grade-options input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: 0 0 auto; accent-color: #087e78; }
+.subject-options-status { margin: 7px 0 0; font-size: 13px; line-height: 1.6; color: #526579; }

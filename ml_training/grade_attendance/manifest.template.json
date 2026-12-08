@@ -1,0 +1,14 @@
+{
+  "target": "next_subject_grade_below_75",
+  "source_url": "",
+  "license": "",
+  "population": "",
+  "synthetic": null,
+  "attendance_definition": "",
+  "attendance_window_verified": false,
+  "grade_windows_verified": false,
+  "temporal_evidence": "",
+  "grade_scale": "subject_grade_0_100",
+  "grade_scale_reference": "",
+  "dataset_sha256": ""
+}

@@ -1,0 +1,20 @@
+{% extends "eduguard/base.html" %}{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'eduguard/css/grades.css' %}?v=5">{% endblock %}
+{% block content %}<div class="gr-workspace"><section class="surface-card gr-card"><h3>{% if role == 'teacher' %}{% if form.title %}Assessment details{% elif form.assignment %}Class record setup{% elif form.student %}Student selection{% else %}Review record details{% endif %}{% else %}{{ page_title }}{% endif %}</h3>
+{% if book %}<p>{{ book.subject }} &middot; {{ book.section }} &middot; {{ book.period.name }}</p>{% endif %}
+<p class="gr-note">{% if kindergarten %}Kindergarten uses competency ratings and observations: Beginning, Developing, or Consistent.{% elif policy_form %}Create a version of the school's confirmed grading policy. Leave Transmutation as [] while unconfirmed. Existing class records keep their current policy until the Teacher explicitly applies a new version.{% elif mapping_form %}Map this subject to its confirmed grading group. This controls new records; existing class records keep their saved group until explicitly corrected.{% elif book %}Applied to this record: {% for label, weight in weights %}{{ label }} {{ weight }}%{% if not forloop.last %} &middot; {% endif %}{% endfor %}. These weights come from this record's retained grading policy. {{ period_grade_label }} results require a confirmed transmutation policy.{% else %}Grades 4-10: all subjects use Written Works 20%, Performance Tasks 50%, Examination 30%. Grades 1-3 retain their configured subject-specific weights. Term/Quarter Grades require a confirmed transmutation policy.{% endif %}</p>
+<form method="post" data-grade-form>{% csrf_token %}{% if form.errors %}<div class="gr-error" role="alert"><strong>Please correct the form.</strong>{{ form.non_field_errors }}{% for field in form.hidden_fields %}{% if field.errors %}<p>Reload this page before trying again.</p>{% endif %}{% endfor %}</div>{% endif %}
+<div class="gr-form-grid">{% for field in form %}
+{% if field.is_hidden %}{{ field }}{% else %}
+<div class="gr-field gr-field-{{ field.name }}{% if field.field.widget.input_type == 'checkbox' %} gr-field-checkbox{% endif %}">
+{% if field.field.widget.input_type == 'checkbox' %}{{ field }}{% endif %}
+<label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+{% if field.field.widget.input_type != 'checkbox' %}{{ field }}{% endif %}
+{% if field.help_text %}<p id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+{% if field.errors %}<div class="gr-error" id="{{ field.auto_id }}_error">{{ field.errors }}</div>{% endif %}
+</div>
+{% endif %}{% endfor %}</div>
+<p class="gr-help">{% if policy_form %}Weights format: {"LANGUAGE": [30, 50, 20], "MATH_SCIENCE": [40, 40, 20], "SKILLS": [20, 60, 20], "GRADE_4_10": [20, 50, 30]}. Each group must total 100. GRADE_4_10 overrides subject groups only for Grades 4-10. Transmutation uses increasing minimum/grade thresholds starting at 0. Enter only school-confirmed ranges and cite the source in Reference.{% elif mapping_form %}Languages/AP/EsP, Math/Science, or MAPEH/EPP/TLE must match the actual subject. Custom subjects require school confirmation.{% else %}Only the assigned Teacher can edit an active subject class record. Advisership alone does not authorize subject grading. Student identities come from the Student Directory; removing a class-record entry retains its scores for restoration.{% endif %}</p>
+<div class="gr-actions"><a class="button button-light" href="{% if book %}{% url 'academic:gradebook_detail' book.pk %}{% else %}{% url 'academic:grades' %}{% endif %}">Cancel</a><button class="button button-primary" type="submit">Save</button></div></form></section></div>{% endblock %}
+
+{% block scripts %}<script src="{% static 'eduguard/js/grade_forms.js' %}?v=1" defer></script>{% endblock %}
